@@ -186,15 +186,30 @@ def test_timescale_writer_rejects_unsafe_table_name():
     with pytest.raises(ValueError, match="Invalid SQL table"):
         TimescaleFeatureWriter("postgresql://unused", "features; DROP TABLE features")
 
+    with pytest.raises(ValueError, match="Invalid SQL table"):
+        TimescaleFeatureWriter(
+            "postgresql://unused",
+            raw_table_name="ticks; DROP TABLE ticks",
+        )
+
 
 class RecordingWriter:
     def __init__(self):
         self.rows = []
+        self.ticks = []
 
     def write_rows(self, rows):
         batch = list(rows)
         self.rows.extend(batch)
         return len(batch)
+
+    def write_ticks(self, ticks):
+        batch = list(ticks)
+        self.ticks.extend(batch)
+        return len(batch)
+
+    def write_batch(self, ticks, rows):
+        return self.write_ticks(ticks), self.write_rows(rows)
 
 
 class RecordingRedis:
@@ -240,12 +255,38 @@ def test_redis_ack_waits_until_source_row_is_durable():
         )
 
     assert writer.rows == []
+    assert writer.ticks == [make_tick(idx) for idx in range(5)]
     assert redis.acknowledged == []
 
     worker._process_messages(redis, [("5-0", stream_fields_for(make_tick(5)))])
 
     assert len(writer.rows) == 1
+    assert writer.ticks == [make_tick(idx) for idx in range(6)]
     assert redis.acknowledged == ["0-0"]
+
+
+def test_redis_does_not_ack_when_durable_write_fails():
+    class FailingWriter(RecordingWriter):
+        def write_batch(self, ticks, rows):
+            raise RuntimeError("database unavailable")
+
+    redis = RecordingRedis()
+    worker = RedisFeatureConsumer(
+        FeatureConsumerConfig(
+            redis_url="redis://unused",
+            postgres_dsn="postgresql://unused",
+            flat_band_pct={"ENCHANTED_IRON": 0.005},
+        ),
+        FailingWriter(),
+    )
+
+    with pytest.raises(RuntimeError, match="database unavailable"):
+        worker._process_messages(
+            redis,
+            [("0-0", stream_fields_for(make_tick(0)))],
+        )
+
+    assert redis.acknowledged == []
 
 
 def test_restart_recovery_restores_twenty_acknowledged_history_ticks():

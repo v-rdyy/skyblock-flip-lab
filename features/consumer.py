@@ -31,7 +31,18 @@ from features.compute import (
 STREAM_KEY = "stream:bazaar"
 DEFAULT_GROUP = "features"
 DEFAULT_FEATURE_TABLE = "bazaar_features"
+DEFAULT_RAW_TICK_TABLE = "bazaar_ticks"
 DEFAULT_THRESHOLDS_PATH = Path(__file__).resolve().parent.parent / "data" / "thresholds.json"
+RAW_TICK_COLUMNS = (
+    "product_id",
+    "timestamp",
+    "buy_price",
+    "sell_price",
+    "buy_volume",
+    "sell_volume",
+    "buy_orders",
+    "sell_orders",
+)
 FEATURE_COLUMNS = (
     "product_id",
     "timestamp",
@@ -53,6 +64,18 @@ class LookaheadViolation(AssertionError):
 class FeatureRowWriter(Protocol):
     def write_rows(self, rows: Iterable[Mapping[str, Any]]) -> int:
         """Persist feature rows and return the number written."""
+
+
+class FeatureStoreWriter(FeatureRowWriter, Protocol):
+    def write_ticks(self, ticks: Iterable[RawTick]) -> int:
+        """Persist raw ticks and return the number written."""
+
+    def write_batch(
+        self,
+        ticks: Iterable[RawTick],
+        rows: Iterable[Mapping[str, Any]],
+    ) -> tuple[int, int]:
+        """Persist raw ticks and completed features in one transaction."""
 
 
 @dataclass(frozen=True)
@@ -297,62 +320,117 @@ class FeatureStreamProcessor:
 
 
 class TimescaleFeatureWriter:
-    """Writes Layer 3 feature rows to TimescaleDB via psycopg."""
+    """Writes raw ticks and Layer 3 feature rows to TimescaleDB."""
 
-    def __init__(self, postgres_dsn: str, table_name: str = DEFAULT_FEATURE_TABLE) -> None:
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", table_name):
-            raise ValueError(f"Invalid SQL table name: {table_name!r}")
+    def __init__(
+        self,
+        postgres_dsn: str,
+        table_name: str = DEFAULT_FEATURE_TABLE,
+        raw_table_name: str = DEFAULT_RAW_TICK_TABLE,
+    ) -> None:
+        for candidate in (table_name, raw_table_name):
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", candidate):
+                raise ValueError(f"Invalid SQL table name: {candidate!r}")
         self.postgres_dsn = postgres_dsn
         self.table_name = table_name
+        self.raw_table_name = raw_table_name
 
     def write_rows(self, rows: Iterable[Mapping[str, Any]]) -> int:
-        batch = list(rows)
-        if not batch:
-            return 0
+        return self.write_batch([], rows)[1]
+
+    def write_ticks(self, ticks: Iterable[RawTick]) -> int:
+        return self.write_batch(ticks, [])[0]
+
+    def write_batch(
+        self,
+        ticks: Iterable[RawTick],
+        rows: Iterable[Mapping[str, Any]],
+    ) -> tuple[int, int]:
+        tick_batch = list(ticks)
+        row_batch = list(rows)
+        if not tick_batch and not row_batch:
+            return 0, 0
 
         import psycopg
         from psycopg import sql
 
-        placeholders = sql.SQL(", ").join(sql.Placeholder() for _ in FEATURE_COLUMNS)
-        columns_sql = sql.SQL(", ").join(sql.Identifier(col) for col in FEATURE_COLUMNS)
+        raw_query = self._upsert_query(
+            sql,
+            self.raw_table_name,
+            RAW_TICK_COLUMNS,
+        )
+        feature_query = self._upsert_query(
+            sql,
+            self.table_name,
+            FEATURE_COLUMNS,
+        )
+        tick_values = [
+            (
+                tick.product_id,
+                tick.timestamp,
+                tick.buy_price,
+                tick.sell_price,
+                tick.buy_volume,
+                tick.sell_volume,
+                tick.buy_orders,
+                tick.sell_orders,
+            )
+            for tick in tick_batch
+        ]
+        row_values = [
+            tuple(row[column] for column in FEATURE_COLUMNS)
+            for row in row_batch
+        ]
+
+        with psycopg.connect(self.postgres_dsn) as conn:
+            with conn.cursor() as cur:
+                if tick_values:
+                    cur.executemany(raw_query, tick_values)
+                if row_values:
+                    cur.executemany(feature_query, row_values)
+            conn.commit()
+        return len(tick_batch), len(row_batch)
+
+    @staticmethod
+    def _upsert_query(
+        sql: Any,
+        table_name: str,
+        columns: tuple[str, ...],
+    ) -> Any:
+        placeholders = sql.SQL(", ").join(sql.Placeholder() for _ in columns)
+        columns_sql = sql.SQL(", ").join(sql.Identifier(col) for col in columns)
         updates_sql = sql.SQL(", ").join(
             sql.SQL("{} = EXCLUDED.{}").format(sql.Identifier(col), sql.Identifier(col))
-            for col in FEATURE_COLUMNS
+            for col in columns
             if col not in {"product_id", "timestamp"}
         )
-        query = sql.SQL(
+        return sql.SQL(
             "INSERT INTO {} ({}) VALUES ({}) "
             "ON CONFLICT (product_id, timestamp) DO UPDATE SET {}"
         ).format(
-            sql.Identifier(self.table_name),
+            sql.Identifier(table_name),
             columns_sql,
             placeholders,
             updates_sql,
         )
-        values = [tuple(row[col] for col in FEATURE_COLUMNS) for row in batch]
-
-        with psycopg.connect(self.postgres_dsn) as conn:
-            with conn.cursor() as cur:
-                cur.executemany(query, values)
-            conn.commit()
-        return len(batch)
 
 
 class RedisFeatureConsumer:
     """
     Redis I/O shell around FeatureStreamProcessor.
 
-    Source messages are acknowledged only when their corresponding feature
-    rows have been committed. The newest five messages per product therefore
-    stay pending until their forward labels can be computed. On restart, the
-    worker claims those pending messages and reloads the preceding 20
-    acknowledged ticks from the stream before reading new entries.
+    Accepted source messages are archived as raw ticks immediately and are
+    acknowledged only when their corresponding feature rows have also been
+    committed. The newest five messages per product therefore stay pending
+    until their forward labels can be computed. On restart, the worker claims
+    those pending messages and reloads the preceding 20 acknowledged ticks
+    from the stream before reading new entries.
     """
 
     def __init__(
         self,
         config: FeatureConsumerConfig,
-        writer: FeatureRowWriter,
+        writer: FeatureStoreWriter,
     ) -> None:
         self.config = config
         self.writer = writer
@@ -383,6 +461,7 @@ class RedisFeatureConsumer:
                 self._process_messages(client, messages)
 
     def _process_messages(self, client: Any, messages: Iterable[tuple[Any, Any]]) -> int:
+        raw_ticks: list[RawTick] = []
         rows: list[dict[str, Any]] = []
         immediate_ack_ids: list[Any] = []
         durable_sources: list[tuple[str, int, Any]] = []
@@ -403,6 +482,7 @@ class RedisFeatureConsumer:
                 continue
 
             product_pending[tick.timestamp] = message_id
+            raw_ticks.append(tick)
             emitted = self.processor.process_tick(tick)
             rows.extend(emitted)
 
@@ -417,7 +497,7 @@ class RedisFeatureConsumer:
                     ) from exc
                 durable_sources.append((tick.product_id, timestamp, source_id))
 
-        written = self.writer.write_rows(rows)
+        _ticks_written, written = self.writer.write_batch(raw_ticks, rows)
         ack_ids = immediate_ack_ids + [source_id for _, _, source_id in durable_sources]
         if ack_ids:
             client.xack(self.config.stream_key, self.config.group_name, *ack_ids)
@@ -512,7 +592,12 @@ class RedisFeatureConsumer:
                 for row in emitted
             )
 
-        self.writer.write_rows(rows)
+        pending_ticks = [
+            tick
+            for entries in pending_by_product.values()
+            for _message_id, tick in entries
+        ]
+        self.writer.write_batch(pending_ticks, rows)
         ack_ids = [source_id for _, _, source_id in durable_sources]
         if ack_ids:
             client.xack(self.config.stream_key, self.config.group_name, *ack_ids)
@@ -619,6 +704,10 @@ def main() -> None:
     parser.add_argument("--consumer-name", default=os.environ.get("FEATURE_CONSUMER_NAME", socket.gethostname()))
     parser.add_argument("--table-name", default=os.environ.get("FEATURE_TABLE", DEFAULT_FEATURE_TABLE))
     parser.add_argument(
+        "--raw-table-name",
+        default=os.environ.get("RAW_TICK_TABLE", DEFAULT_RAW_TICK_TABLE),
+    )
+    parser.add_argument(
         "--max-gap-seconds",
         type=int,
         default=int(os.environ.get("MAX_GAP_SECONDS", "60")),
@@ -648,7 +737,11 @@ def main() -> None:
     )
     consumer = RedisFeatureConsumer(
         config,
-        TimescaleFeatureWriter(args.postgres_dsn, table_name=args.table_name),
+        TimescaleFeatureWriter(
+            args.postgres_dsn,
+            table_name=args.table_name,
+            raw_table_name=args.raw_table_name,
+        ),
     )
     try:
         consumer.run_forever()

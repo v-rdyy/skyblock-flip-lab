@@ -11,8 +11,9 @@ from typing import Iterable, Mapping
 from features.compute import RawTick
 from features.consumer import (
     DEFAULT_FEATURE_TABLE,
+    DEFAULT_RAW_TICK_TABLE,
     DEFAULT_THRESHOLDS_PATH,
-    FeatureRowWriter,
+    FeatureStoreWriter,
     FeatureStreamProcessor,
     TimescaleFeatureWriter,
     load_thresholds,
@@ -62,7 +63,7 @@ def compute_rows(
 def backfill_directory(
     data_dir: str | Path,
     thresholds: Mapping[str, float],
-    writer: FeatureRowWriter,
+    writer: FeatureStoreWriter,
     batch_size: int = 1_000,
     max_gap_ms: int | None = 60_000,
 ) -> dict[str, int]:
@@ -76,7 +77,11 @@ def backfill_directory(
         if not path.exists():
             raise FileNotFoundError(f"Missing tick history for configured product: {path}")
 
-        rows = compute_rows(load_raw_ticks(path), threshold, max_gap_ms=max_gap_ms)
+        ticks = load_raw_ticks(path)
+        for start in range(0, len(ticks), batch_size):
+            writer.write_ticks(ticks[start : start + batch_size])
+
+        rows = compute_rows(ticks, threshold, max_gap_ms=max_gap_ms)
         written = 0
         for start in range(0, len(rows), batch_size):
             written += writer.write_rows(rows[start : start + batch_size])
@@ -90,6 +95,10 @@ def main() -> None:
     parser.add_argument("--thresholds-file", default=str(DEFAULT_THRESHOLDS_PATH))
     parser.add_argument("--postgres-dsn", default=os.environ.get("POSTGRES_DSN"))
     parser.add_argument("--table-name", default=os.environ.get("FEATURE_TABLE", DEFAULT_FEATURE_TABLE))
+    parser.add_argument(
+        "--raw-table-name",
+        default=os.environ.get("RAW_TICK_TABLE", DEFAULT_RAW_TICK_TABLE),
+    )
     parser.add_argument("--batch-size", type=int, default=1_000)
     parser.add_argument("--max-gap-seconds", type=int, default=60)
     args = parser.parse_args()
@@ -100,7 +109,11 @@ def main() -> None:
         raise SystemExit("--max-gap-seconds must be non-negative")
 
     max_gap_ms = None if args.max_gap_seconds == 0 else args.max_gap_seconds * 1_000
-    writer = TimescaleFeatureWriter(args.postgres_dsn, table_name=args.table_name)
+    writer = TimescaleFeatureWriter(
+        args.postgres_dsn,
+        table_name=args.table_name,
+        raw_table_name=args.raw_table_name,
+    )
     counts = backfill_directory(
         args.data_dir,
         load_thresholds(args.thresholds_file),
@@ -108,7 +121,10 @@ def main() -> None:
         batch_size=args.batch_size,
         max_gap_ms=max_gap_ms,
     )
-    print(f"Wrote {sum(counts.values()):,} feature rows for {len(counts)} products")
+    print(
+        f"Archived raw ticks and wrote {sum(counts.values()):,} feature rows "
+        f"for {len(counts)} products"
+    )
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ This is a research and backtesting system. It does not place live orders.
 
 ## Project status
 
-All eight stages in `SPEC.md` are implemented:
+All eight stages in `SPEC.md` have implementation scaffolding:
 
 1. Tradability screening
 2. Backtest and fill simulation
@@ -19,7 +19,10 @@ All eight stages in `SPEC.md` are implemented:
 7. Held-out strategy leaderboard
 8. Read-only results dashboard
 
-The checked-in artifacts cover the 20-item working set in `data/products.json`.
+Generated data and model artifacts are deliberately not checked in. The prior
+July/August artifacts are stale and are not valid evidence of model performance.
+A fresh evaluation will be published only after a continuous multi-week sample
+has been collected and the strengthened walk-forward methodology is complete.
 
 ## Architecture
 
@@ -28,11 +31,15 @@ Hypixel Bazaar API
         |
         v
 Rust ingestor --> Redis stream:bazaar --> Python feature consumer --> TimescaleDB
-                         |                         |
-                         v                         v
-                    tick export              feature rows
-                         |                         |
-                         +------------+------------+
+                                                   |                 |         |
+                                                   |             raw ticks  features
+                                                   |                 |
+                                                   +-----------------+
+                                                                     |
+                                                                     v
+                                                               tick export
+                                                                     |
+                         +-------------------------------------------+
                                       v
                        per-item LightGBM + MLflow
                                       |
@@ -74,6 +81,8 @@ docker compose up -d
 export POSTGRES_DSN='postgresql://skyblock:skyblock@127.0.0.1:5433/skyblock'
 docker compose exec -T timescaledb \
   psql -U skyblock -d skyblock < db/migrations/001_bazaar_features.sql
+docker compose exec -T timescaledb \
+  psql -U skyblock -d skyblock < db/migrations/002_bazaar_ticks.sql
 ```
 
 The defaults are documented in `.env.example`. Redis is available at
@@ -106,11 +115,18 @@ cargo run --release --manifest-path ingest/Cargo.toml
 ```
 
 It polls the Bazaar API every 20 seconds and appends Layer 2 messages to
-`stream:bazaar`. Export accumulated history when enough ticks are available:
+`stream:bazaar`. The feature consumer archives selected raw ticks in the
+`bazaar_ticks` hypertable before acknowledging their eventual feature rows, so
+history survives Redis stream trimming. Export the durable history when enough
+ticks are available:
 
 ```bash
-.venv/bin/python scripts/export_ticks.py
+.venv/bin/python scripts/export_timescale_ticks.py \
+  --postgres-dsn "$POSTGRES_DSN"
 ```
+
+`scripts/export_ticks.py` remains available only as a short-window Redis
+recovery/export tool.
 
 ### 3. Fit label thresholds
 
@@ -125,7 +141,7 @@ fallback threshold.
 
 ### 4. Populate and maintain TimescaleDB
 
-Backfill the feature table from exported CSV history:
+Backfill both the raw-tick archive and feature table from existing CSV history:
 
 ```bash
 .venv/bin/python -m features.backfill --postgres-dsn "$POSTGRES_DSN"
@@ -138,13 +154,15 @@ POSTGRES_DSN="$POSTGRES_DSN" .venv/bin/python -m features.consumer
 ```
 
 The consumer buffers by item until the five future ticks required by the label
-exist. Redis entries are acknowledged only after their dependent feature rows
-are durable. After a restart it claims pending messages and reloads the prior
-20 acknowledged ticks from the stream before resuming rolling features.
+exist. Accepted raw ticks are written immediately; Redis entries are
+acknowledged only after their dependent feature rows are also durable. Raw and
+feature writes for each batch share one database transaction. After a restart
+the consumer claims pending messages and reloads the prior 20 acknowledged
+ticks from the stream before resuming rolling features.
 
 Useful consumer settings are `REDIS_URL`, `BAZAAR_STREAM`,
 `FEATURE_CONSUMER_GROUP`, `FEATURE_CONSUMER_NAME`, `FEATURE_TABLE`,
-`FEATURE_THRESHOLDS_PATH`, and `MAX_GAP_SECONDS`.
+`RAW_TICK_TABLE`, `FEATURE_THRESHOLDS_PATH`, and `MAX_GAP_SECONDS`.
 
 ### 5. Train models
 
@@ -197,9 +215,11 @@ does not write data or expose strategy-building controls.
 cargo test --manifest-path ingest/Cargo.toml
 ```
 
-The tests cover screening, fill semantics, metrics, feature and label timing,
-Redis buffering/recovery, Timescale writes, chronological splits, model
-artifacts, leaderboard assembly, and dashboard endpoints.
+The Python tests cover screening, fill semantics, metrics, feature and label
+timing, Redis buffering/recovery, Timescale writes, chronological splits, model
+artifacts, leaderboard assembly, and dashboard endpoints. Rust ingestion tests
+are still being added; until then, `cargo test` compiling with zero cases is not
+treated as test coverage.
 
 ## Backtest limitation
 
@@ -222,3 +242,6 @@ Three contradictions or omissions are implemented explicitly rather than hidden:
   top 20 ranked survivors for the current working set.
 - Section 3 defines Layer 3 columns but no table name. Migration 001 establishes
   `bazaar_features` as the project table, configurable through `FEATURE_TABLE`.
+  Durable Layer 1 retention is an operational extension requested after the
+  locked spec; migration 002 establishes `bazaar_ticks`, configurable through
+  `RAW_TICK_TABLE`.

@@ -63,10 +63,16 @@ def test_compute_rows_uses_five_tick_label_delay():
 class RecordingWriter:
     def __init__(self):
         self.batches = []
+        self.raw_batches = []
 
     def write_rows(self, rows):
         batch = list(rows)
         self.batches.append(batch)
+        return len(batch)
+
+    def write_ticks(self, ticks):
+        batch = list(ticks)
+        self.raw_batches.append(batch)
         return len(batch)
 
 
@@ -82,6 +88,7 @@ def test_backfill_directory_batches_rows(tmp_path):
     )
 
     assert counts == {"ITEM_A": 11}
+    assert [len(batch) for batch in writer.raw_batches] == [4, 4, 4, 4]
     assert [len(batch) for batch in writer.batches] == [4, 4, 3]
 
 
