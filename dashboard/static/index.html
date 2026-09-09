@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <title>Bazaar ML Console</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell" aria-busy="true">
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Bazaar ML Console</h1>
+          <p>Held-out market-making results</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <label for="mobile-item-select">Item</label>
+        <select id="mobile-item-select" aria-label="Select Bazaar item"></select>
+        <div class="run-facts" aria-label="Backtest settings">
+          <span id="fact-horizon">5 tick horizon</span>
+          <span id="fact-tax">1.25% sell tax</span>
+        </div>
+      </div>
+    </header>
+
+    <aside class="item-rail" aria-label="Item leaderboard">
+      <div class="rail-heading">
+        <span>Leaderboard</span>
+        <span id="item-count">0 items</span>
+      </div>
+      <div id="leaderboard-list" class="leaderboard-list"></div>
+    </aside>
+
+    <main class="workspace">
+      <section class="item-heading" aria-labelledby="item-title">
+        <div>
+          <p id="item-rank" class="eyebrow">Rank</p>
+          <h2 id="item-title">Loading</h2>
+        </div>
+        <div class="date-range">
+          <span>Held-out window</span>
+          <strong id="test-range">Loading</strong>
+        </div>
+      </section>
+
+      <section class="metric-strip" aria-label="ML-gated backtest summary">
+        <div class="metric"><span>Sharpe-like</span><strong id="metric-sharpe">--</strong></div>
+        <div class="metric"><span>Net profit</span><strong id="metric-profit">--</strong></div>
+        <div class="metric"><span>Max drawdown</span><strong id="metric-drawdown">--</strong></div>
+        <div class="metric"><span>Fill rate</span><strong id="metric-fill">--</strong></div>
+        <div class="metric"><span>Filled hit rate</span><strong id="metric-hit">--</strong></div>
+        <div class="metric"><span>Attempts</span><strong id="metric-trades">--</strong></div>
+      </section>
+
+      <section class="chart-section price-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Market</p>
+            <h3>Mid-price and model signal</h3>
+          </div>
+          <div class="legend" aria-label="Prediction legend">
+            <span><i class="dot up"></i>Up</span>
+            <span><i class="dot flat"></i>Flat</span>
+            <span><i class="dot down"></i>Down</span>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="price-chart" height="310" aria-label="Held-out mid-price chart"></canvas>
+          <div id="price-tooltip" class="chart-tooltip" hidden></div>
+        </div>
+      </section>
+
+      <section class="comparison-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Execution</p>
+            <h3>Strategy comparison</h3>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Sharpe-like</th>
+                <th>Net profit</th>
+                <th>Drawdown</th>
+                <th>Fill rate</th>
+                <th>Hit rate</th>
+                <th>Failed exits</th>
+                <th>Attempts</th>
+              </tr>
+            </thead>
+            <tbody id="strategy-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="chart-section performance-section">
+        <div class="section-heading performance-heading">
+          <div>
+            <p class="eyebrow">Performance</p>
+            <h3 id="performance-title">Equity curve</h3>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Performance chart">
+            <button id="tab-equity" class="segment active" role="tab" aria-selected="true">Equity</button>
+            <button id="tab-drawdown" class="segment" role="tab" aria-selected="false">Drawdown</button>
+          </div>
+        </div>
+        <div id="drawdown-strategies" class="strategy-switch" hidden aria-label="Drawdown strategy"></div>
+        <div class="canvas-wrap">
+          <canvas id="performance-chart" height="310" aria-label="Backtest performance chart"></canvas>
+        </div>
+      </section>
+
+      <section class="model-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Model diagnostic</p>
+            <h3>Held-out classification</h3>
+          </div>
+          <span id="run-id" class="run-id"></span>
+        </div>
+        <div class="model-metrics">
+          <div><span>Macro F1</span><strong id="model-f1">--</strong></div>
+          <div><span>Accuracy</span><strong id="model-accuracy">--</strong></div>
+          <div><span>Log loss</span><strong id="model-logloss">--</strong></div>
+          <div><span>Flat band</span><strong id="model-band">--</strong></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="error-state" class="error-state" hidden role="alert">
+    <strong>Dashboard data unavailable</strong>
+    <span>Generate the leaderboard artifacts and reload this page.</span>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

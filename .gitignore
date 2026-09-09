@@ -1,0 +1,38 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+**/__pycache__/
+*.py[cod]
+
+# Rust
+ingest/target/
+
+# Raw and generated market data
+data/ticks/
+data/thresholds.json
+screen/snapshot.json
+
+# Models, experiment tracking, and generated reports
+artifacts/
+mlruns/
+mlartifacts/
+mlflow.db
+*.sqlite
+*.sqlite3
+
+# Local process output
+*.log
+*.pid
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
