@@ -30,18 +30,13 @@ has been collected and the strengthened walk-forward methodology is complete.
 Hypixel Bazaar API
         |
         v
-Rust ingestor --> Redis stream:bazaar --> Python feature consumer --> TimescaleDB
-                                                   |                 |         |
-                                                   |             raw ticks  features
-                                                   |                 |
-                                                   +-----------------+
-                                                                     |
-                                                                     v
-                                                               tick export
-                                                                     |
-                         +-------------------------------------------+
-                                      v
-                       per-item LightGBM + MLflow
+Rust ingestor --> Redis stream:bazaar --> raw-tick archiver --> TimescaleDB raw ticks
+                         |
+                         +----------------> feature consumer --> TimescaleDB features
+                                                                  |
+                         TimescaleDB raw ticks --> tick export -----+
+                                                                  v
+                                                   per-item LightGBM + MLflow
                                       |
                                       v
                        held-out strategy backtests
@@ -62,7 +57,7 @@ model confidence.
 
 - Python 3.12
 - Rust stable toolchain
-- Docker Desktop (for the included Redis and TimescaleDB services)
+- Docker Desktop (for the supervised collection stack)
 - `libomp` on macOS for LightGBM (`brew install libomp`)
 
 Create the Python environment:
@@ -72,22 +67,43 @@ python3.12 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 ```
 
-Start the local services and create the Layer 3 table. If Redis is already
-running on port 6379, start only TimescaleDB with
-`docker compose up -d timescaledb`:
+Build and start the supervised core collection stack:
 
 ```bash
+docker compose build ingestor raw-archiver
 docker compose up -d
 export POSTGRES_DSN='postgresql://skyblock:skyblock@127.0.0.1:5433/skyblock'
-docker compose exec -T timescaledb \
-  psql -U skyblock -d skyblock < db/migrations/001_bazaar_features.sql
-docker compose exec -T timescaledb \
-  psql -U skyblock -d skyblock < db/migrations/002_bazaar_ticks.sql
 ```
 
-The defaults are documented in `.env.example`. Redis is available at
-`redis://127.0.0.1:6379`; this project's TimescaleDB is on port 5433 to avoid
-colliding with a conventional PostgreSQL instance on 5432.
+This starts Redis, TimescaleDB, idempotent migrations, the Rust ingestor, and a
+threshold-independent raw-tick archiver. Each long-running service has an
+expiring heartbeat, a dependency-aware health check, and
+`restart: unless-stopped`. Migrations run before database consumers start.
+
+The defaults are documented in `.env.example`. Redis is exposed at
+`redis://127.0.0.1:6380` to avoid colliding with a conventional local Redis;
+this project's TimescaleDB is on port 5433 to avoid PostgreSQL on 5432. Docker
+Desktop and the host must remain running and awake for a genuinely continuous
+sample.
+
+Check service health with:
+
+```bash
+docker compose ps --all
+```
+
+Before regenerating any thresholds or model artifacts, run the collection gate
+with the timestamp at which the uninterrupted collection window began:
+
+```bash
+.venv/bin/python scripts/check_collection.py \
+  --postgres-dsn "$POSTGRES_DSN" \
+  --start-timestamp-ms <fresh-window-start>
+```
+
+The default gate requires at least 14 days, all 20 products, no gaps over 60
+seconds, and a newest tick no more than 120 seconds old. A failed gate exits
+nonzero; do not run the artifact pipeline around it.
 
 ## Run the pipeline
 
@@ -108,10 +124,12 @@ Inspect the saved snapshot with the locked literal thresholds:
 
 ### 2. Collect ticks
 
-Start Redis, then run the ingestor from the repository root:
+The default Compose stack runs the ingestor continuously. For a manual local
+run instead:
 
 ```bash
-cargo run --release --manifest-path ingest/Cargo.toml
+REDIS_URL=redis://127.0.0.1:6380 \
+  cargo run --release --manifest-path ingest/Cargo.toml
 ```
 
 It polls the Bazaar API every 20 seconds and appends Layer 2 messages to
@@ -147,10 +165,10 @@ Backfill both the raw-tick archive and feature table from existing CSV history:
 .venv/bin/python -m features.backfill --postgres-dsn "$POSTGRES_DSN"
 ```
 
-Then keep it current from Redis Streams:
+Then enable the supervised feature consumer:
 
 ```bash
-POSTGRES_DSN="$POSTGRES_DSN" .venv/bin/python -m features.consumer
+docker compose --profile features up -d feature-consumer
 ```
 
 The consumer buffers by item until the five future ticks required by the label
@@ -159,6 +177,10 @@ acknowledged only after their dependent feature rows are also durable. Raw and
 feature writes for each batch share one database transaction. After a restart
 the consumer claims pending messages and reloads the prior 20 acknowledged
 ticks from the stream before resuming rolling features.
+
+Do not enable this profile with old thresholds. Raw collection does not depend
+on this service and continues through the independent `raw-archiver` while a
+fresh sample accumulates.
 
 Useful consumer settings are `REDIS_URL`, `BAZAAR_STREAM`,
 `FEATURE_CONSUMER_GROUP`, `FEATURE_CONSUMER_NAME`, `FEATURE_TABLE`,
@@ -201,8 +223,11 @@ ML-gated Sharpe-like score, then net profit, then lower drawdown.
 
 ### 7. Open the dashboard
 
+After fresh, validated leaderboard artifacts exist, start the supervised
+dashboard profile:
+
 ```bash
-.venv/bin/uvicorn dashboard.app:app --host 127.0.0.1 --port 8000
+docker compose --profile results up -d dashboard
 ```
 
 Open `http://127.0.0.1:8000`. The dashboard reads generated artifacts only; it

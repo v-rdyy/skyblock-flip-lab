@@ -5,7 +5,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
     volumes:
       - redis-data:/data
     healthcheck:
@@ -30,6 +30,153 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+  migrate:
+    image: timescale/timescaledb:latest-pg16@sha256:252a443e2936039b83dd8da1373d01e59e932d1054fa6adf1bc061f1d56ae60a
+    restart: "no"
+    environment:
+      PGHOST: timescaledb
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-skyblock}
+      PGUSER: ${POSTGRES_USER:-skyblock}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-skyblock}
+    volumes:
+      - ./db/migrations:/migrations:ro
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        for migration in /migrations/*.sql; do
+          psql --set ON_ERROR_STOP=1 --file "$${migration}"
+        done
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+
+  ingestor:
+    build:
+      context: ./ingest
+    restart: unless-stopped
+    environment:
+      REDIS_URL: redis://redis:6379
+      INGEST_HEARTBEAT_KEY: health:ingestor
+      RUST_LOG: ${RUST_LOG:-ingest=info}
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/ingest", "--healthcheck"]
+      interval: 20s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
+
+  raw-archiver:
+    image: skyblocktrader-python:local
+    build:
+      context: .
+    restart: unless-stopped
+    environment:
+      REDIS_URL: redis://redis:6379
+      POSTGRES_DSN: postgresql://${POSTGRES_USER:-skyblock}:${POSTGRES_PASSWORD:-skyblock}@timescaledb:5432/${POSTGRES_DB:-skyblock}
+      RAW_ARCHIVE_HEARTBEAT_KEY: health:raw-archive
+      RAW_ARCHIVE_CONSUMER: raw-archiver-1
+      RAW_TICK_TABLE: bazaar_ticks
+    command: ["python", "-m", "features.raw_archiver"]
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-m",
+          "features.healthcheck",
+          "--heartbeat-key",
+          "health:raw-archive",
+        ]
+      interval: 20s
+      timeout: 8s
+      retries: 4
+      start_period: 30s
+
+  feature-consumer:
+    profiles: ["features"]
+    image: skyblocktrader-python:local
+    build:
+      context: .
+    restart: unless-stopped
+    environment:
+      REDIS_URL: redis://redis:6379
+      POSTGRES_DSN: postgresql://${POSTGRES_USER:-skyblock}:${POSTGRES_PASSWORD:-skyblock}@timescaledb:5432/${POSTGRES_DB:-skyblock}
+      FEATURE_THRESHOLDS_PATH: /app/data/thresholds.json
+      FEATURE_CONSUMER_HEARTBEAT_KEY: health:feature-consumer
+      FEATURE_CONSUMER_NAME: feature-consumer-1
+      FEATURE_TABLE: bazaar_features
+      RAW_TICK_TABLE: bazaar_ticks
+      MAX_GAP_SECONDS: ${MAX_GAP_SECONDS:-60}
+    volumes:
+      - type: bind
+        source: ./data/thresholds.json
+        target: /app/data/thresholds.json
+        read_only: true
+        bind:
+          create_host_path: false
+    command: ["python", "-m", "features.consumer"]
+    depends_on:
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-m",
+          "features.healthcheck",
+          "--heartbeat-key",
+          "health:feature-consumer",
+        ]
+      interval: 20s
+      timeout: 8s
+      retries: 4
+      start_period: 30s
+
+  dashboard:
+    profiles: ["results"]
+    image: skyblocktrader-python:local
+    build:
+      context: .
+    restart: unless-stopped
+    environment:
+      LEADERBOARD_ARTIFACT_DIR: /app/artifacts/leaderboard
+    volumes:
+      - type: bind
+        source: ./artifacts/leaderboard
+        target: /app/artifacts/leaderboard
+        read_only: true
+        bind:
+          create_host_path: false
+    command:
+      ["uvicorn", "dashboard.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
 
 volumes:
   redis-data:

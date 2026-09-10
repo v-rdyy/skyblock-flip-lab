@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import re
 import socket
@@ -26,12 +27,15 @@ from features.compute import (
     compute_feature_row,
     max_gap_ms_in_window,
 )
+from features.healthcheck import mark_heartbeat
 
 
 STREAM_KEY = "stream:bazaar"
 DEFAULT_GROUP = "features"
 DEFAULT_FEATURE_TABLE = "bazaar_features"
 DEFAULT_RAW_TICK_TABLE = "bazaar_ticks"
+DEFAULT_HEARTBEAT_KEY = "health:feature-consumer"
+LOGGER = logging.getLogger(__name__)
 DEFAULT_THRESHOLDS_PATH = Path(__file__).resolve().parent.parent / "data" / "thresholds.json"
 RAW_TICK_COLUMNS = (
     "product_id",
@@ -89,6 +93,8 @@ class FeatureConsumerConfig:
     batch_count: int = 500
     block_ms: int = 5_000
     max_gap_seconds: int = 60
+    heartbeat_key: str = DEFAULT_HEARTBEAT_KEY
+    heartbeat_ttl_seconds: int = 90
 
     def __post_init__(self) -> None:
         _validate_thresholds(self.flat_band_pct)
@@ -98,6 +104,8 @@ class FeatureConsumerConfig:
             raise ValueError("batch_count must be positive")
         if self.block_ms < 0:
             raise ValueError("block_ms must be non-negative")
+        if self.heartbeat_ttl_seconds <= 0:
+            raise ValueError("heartbeat TTL must be positive")
 
 
 @dataclass
@@ -448,6 +456,12 @@ class RedisFeatureConsumer:
         client = redis.Redis.from_url(self.config.redis_url)
         self._ensure_group(client)
         self._recover_pending(client)
+        self._heartbeat(client)
+        LOGGER.info(
+            "Feature consumer started on %s with group %s",
+            self.config.stream_key,
+            self.config.group_name,
+        )
 
         while True:
             batches = client.xreadgroup(
@@ -458,7 +472,10 @@ class RedisFeatureConsumer:
                 block=self.config.block_ms,
             )
             for _stream, messages in batches:
-                self._process_messages(client, messages)
+                written = self._process_messages(client, messages)
+                if written:
+                    LOGGER.info("Committed %d feature rows", written)
+            self._heartbeat(client)
 
     def _process_messages(self, client: Any, messages: Iterable[tuple[Any, Any]]) -> int:
         raw_ticks: list[RawTick] = []
@@ -653,6 +670,13 @@ class RedisFeatureConsumer:
             if "busygroup" not in message:
                 raise
 
+    def _heartbeat(self, client: Any) -> None:
+        mark_heartbeat(
+            client,
+            self.config.heartbeat_key,
+            self.config.heartbeat_ttl_seconds,
+        )
+
 
 def _configured_thresholds(
     flat_band_pct: Optional[float],
@@ -685,10 +709,18 @@ def config_from_env() -> FeatureConsumerConfig:
         group_name=os.environ.get("FEATURE_CONSUMER_GROUP", DEFAULT_GROUP),
         consumer_name=os.environ.get("FEATURE_CONSUMER_NAME", socket.gethostname()),
         max_gap_seconds=max_gap_seconds,
+        heartbeat_key=os.environ.get(
+            "FEATURE_CONSUMER_HEARTBEAT_KEY",
+            DEFAULT_HEARTBEAT_KEY,
+        ),
     )
 
 
 def main() -> None:
+    logging.basicConfig(
+        level=os.environ.get("LOG_LEVEL", "INFO"),
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    )
     parser = argparse.ArgumentParser(description="Consume Bazaar ticks into Timescale features")
     parser.add_argument("--redis-url", default=os.environ.get("REDIS_URL", "redis://127.0.0.1:6379"))
     parser.add_argument("--postgres-dsn", default=os.environ.get("POSTGRES_DSN"))
@@ -706,6 +738,13 @@ def main() -> None:
     parser.add_argument(
         "--raw-table-name",
         default=os.environ.get("RAW_TICK_TABLE", DEFAULT_RAW_TICK_TABLE),
+    )
+    parser.add_argument(
+        "--heartbeat-key",
+        default=os.environ.get(
+            "FEATURE_CONSUMER_HEARTBEAT_KEY",
+            DEFAULT_HEARTBEAT_KEY,
+        ),
     )
     parser.add_argument(
         "--max-gap-seconds",
@@ -734,6 +773,7 @@ def main() -> None:
         group_name=args.group_name,
         consumer_name=args.consumer_name,
         max_gap_seconds=args.max_gap_seconds,
+        heartbeat_key=args.heartbeat_key,
     )
     consumer = RedisFeatureConsumer(
         config,

@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+.pytest_cache
+**/__pycache__
+**/*.pyc
+artifacts
+data/ticks
+data/thresholds.json
+ingest/target
+mlruns
+mlartifacts
+mlflow.db
+*.log
+*.pid

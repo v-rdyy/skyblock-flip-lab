@@ -34,6 +34,7 @@ def test_dashboard_serves_index_and_artifacts(tmp_path):
     client = TestClient(create_app(make_artifacts(tmp_path)))
 
     assert client.get("/").status_code == 200
+    assert client.get("/health").json() == {"status": "ok"}
     assert "Bazaar ML Console" in client.get("/").text
     assert client.get("/api/leaderboard").json()["items"][0]["product_id"] == "ITEM_A"
     assert client.get("/api/items/ITEM_A").json()["product_id"] == "ITEM_A"
