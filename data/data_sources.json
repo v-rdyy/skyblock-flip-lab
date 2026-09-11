@@ -1,0 +1,19 @@
+{
+  "cutover_timestamp": "2026-09-09T23:00:21.002Z",
+  "cutover_timestamp_ms": 1788994821002,
+  "evaluation_cadence_ms": 7200000,
+  "historical": {
+    "end_exclusive_ms": 1788994821002,
+    "order_counts_observed": false,
+    "source": "coflnet",
+    "source_docs": "https://sky.coflnet.com/wiki/api",
+    "source_endpoint": "https://sky.coflnet.com/api/bazaar/{product_id}/history",
+    "start_inclusive": "2026-06-12T00:00:00Z",
+    "start_inclusive_ms": 1781222400000
+  },
+  "live": {
+    "order_counts_observed": true,
+    "source": "hypixel_live",
+    "start_inclusive_ms": 1788994821002
+  }
+}

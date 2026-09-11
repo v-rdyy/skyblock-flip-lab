@@ -24,6 +24,23 @@ July/August artifacts are stale and are not valid evidence of model performance.
 A fresh evaluation will be published only after a continuous multi-week sample
 has been collected and the strengthened walk-forward methodology is complete.
 
+## Data provenance
+
+The versioned source boundary is recorded in `data/data_sources.json`. Evaluation
+history before `2026-09-09T23:00:21.002Z` is sourced from the
+[SkyCofl/Coflnet Bazaar history API](https://sky.coflnet.com/wiki/api); ticks at
+or after that cutover are collected directly from Hypixel by this repository's
+Rust ingestor. Source provenance is stored with each TimescaleDB tick.
+
+Coflnet's public history response is not equivalent to a native raw Hypixel
+snapshot: for the requested historical range it is aggregated to two-hour
+intervals, omits order counts, and returns timestamps without an explicit UTC
+suffix. Imported rows therefore set both order counts to zero and mark
+`order_counts_observed = false`; those fields are not model inputs. Evaluation
+uses one fixed two-hour cadence on both sides of the cutover rather than mixing
+two-hour history with 20-second live ticks. The detailed Coflnet export requires
+an authenticated Premium account and is not used.
+
 ## Architecture
 
 ```text
@@ -145,6 +162,30 @@ ticks are available:
 
 `scripts/export_ticks.py` remains available only as a short-window Redis
 recovery/export tool.
+
+Backfill the versioned historical range and write a data-quality report with:
+
+```bash
+.venv/bin/python -m scripts.backfill_coflnet \
+  --postgres-dsn "$POSTGRES_DSN"
+```
+
+Responses are cached under ignored `data/coflnet-cache/`. The importer validates
+timestamps, price orientation, duplicates, expected-cadence gaps, and nearest
+live observations in the overlap window before its output is eligible for model
+evaluation. The generated report is written to
+`artifacts/backfill/coflnet_quality.json`.
+
+Export the source-policy-compliant fixed-cadence dataset with:
+
+```bash
+.venv/bin/python -m scripts.export_evaluation_ticks \
+  --postgres-dsn "$POSTGRES_DSN"
+```
+
+By default this ends at the source cutover, producing the historical-only input
+for the isolated baseline. A later end timestamp includes only full two-hour
+live bins after the cutover; stale local rows before the cutover are excluded.
 
 ### 3. Fit label thresholds
 

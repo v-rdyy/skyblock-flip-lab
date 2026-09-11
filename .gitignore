@@ -17,6 +17,8 @@ ingest/target/
 
 # Raw and generated market data
 data/ticks/
+data/evaluation-ticks/
+data/coflnet-cache/
 data/thresholds.json
 screen/snapshot.json
 
