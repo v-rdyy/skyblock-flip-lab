@@ -95,7 +95,7 @@ async fn main() -> anyhow::Result<()> {
         poll_interval.as_secs()
     );
 
-    let mut last_updated: i64 = 0;
+    let mut snapshot_cursor = api::SnapshotCursor::default();
     let mut consecutive_api_failures: u32 = 0;
 
     loop {
@@ -109,13 +109,12 @@ async fn main() -> anyhow::Result<()> {
             }
             Ok(resp) => {
                 consecutive_api_failures = 0;
-                if resp.last_updated == last_updated {
+                if !snapshot_cursor.should_publish(resp.last_updated) {
                     info!(
-                        "Snapshot unchanged (lastUpdated={}), skipping",
+                        "Snapshot unchanged, stale, or invalid (lastUpdated={}), skipping",
                         resp.last_updated
                     );
                 } else {
-                    last_updated = resp.last_updated;
                     let ts = resp.last_updated;
                     let mut published: u32 = 0;
                     let mut skipped: u32 = 0;

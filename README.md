@@ -33,6 +33,13 @@ history before `2026-09-09T23:00:21.002Z` is sourced from the
 or after that cutover are collected directly from Hypixel by this repository's
 Rust ingestor. Source provenance is stored with each TimescaleDB tick.
 
+The current candidate start for a gap-clean native live window is
+`2026-09-15T05:52:01.037Z`, recorded separately from the source cutover in
+`data/data_sources.json`. Earlier live ticks remain durable, but the continuity
+gate found host-level outages and excludes them from a future continuous-window
+claim. If the host or Docker stops again, this candidate must be reset to the
+first complete snapshot after the latest outage.
+
 Coflnet's public history response is not equivalent to a native raw Hypixel
 snapshot: for the requested historical range it is aggregated to two-hour
 intervals, omits order counts, and returns timestamps without an explicit UTC
@@ -332,9 +339,10 @@ cargo test --manifest-path ingest/Cargo.toml
 
 The Python tests cover screening, fill semantics, metrics, feature and label
 timing, Redis buffering/recovery, Timescale writes, chronological splits, model
-artifacts, leaderboard assembly, and dashboard endpoints. Rust ingestion tests
-are still being added; until then, `cargo test` compiling with zero cases is not
-treated as test coverage.
+artifacts, walk-forward evaluation, causal event features, leaderboard assembly,
+and dashboard endpoints. Rust tests cover tick conversion, invalid products,
+unchanged or stale snapshots, JSON serialization, and the bounded Redis Streams
+publish command.
 
 ## Backtest limitation
 

@@ -12,6 +12,8 @@
     "start_inclusive_ms": 1781222400000
   },
   "live": {
+    "continuous_window_candidate_start": "2026-09-15T05:52:01.037Z",
+    "continuous_window_candidate_start_ms": 1789451521037,
     "order_counts_observed": true,
     "source": "hypixel_live",
     "start_inclusive_ms": 1788994821002

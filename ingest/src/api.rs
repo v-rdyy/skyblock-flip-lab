@@ -17,6 +17,21 @@ use std::collections::HashMap;
 
 pub const BAZAAR_API: &str = "https://api.hypixel.net/skyblock/bazaar";
 
+#[derive(Debug, Default)]
+pub struct SnapshotCursor {
+    last_updated: Option<i64>,
+}
+
+impl SnapshotCursor {
+    pub fn should_publish(&mut self, timestamp: i64) -> bool {
+        if timestamp <= 0 || self.last_updated.is_some_and(|last| timestamp <= last) {
+            return false;
+        }
+        self.last_updated = Some(timestamp);
+        true
+    }
+}
+
 #[derive(Debug, Deserialize)]
 pub struct BazaarResponse {
     pub success: bool,
@@ -61,4 +76,27 @@ pub async fn fetch_bazaar(client: &reqwest::Client) -> anyhow::Result<BazaarResp
         anyhow::bail!("API returned success=false");
     }
     Ok(resp)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SnapshotCursor;
+
+    #[test]
+    fn snapshot_cursor_accepts_newer_and_skips_unchanged_or_older_snapshots() {
+        let mut cursor = SnapshotCursor::default();
+
+        assert!(cursor.should_publish(1_000));
+        assert!(!cursor.should_publish(1_000));
+        assert!(!cursor.should_publish(999));
+        assert!(cursor.should_publish(1_001));
+    }
+
+    #[test]
+    fn snapshot_cursor_rejects_non_positive_timestamps() {
+        let mut cursor = SnapshotCursor::default();
+
+        assert!(!cursor.should_publish(0));
+        assert!(!cursor.should_publish(-1));
+    }
 }
