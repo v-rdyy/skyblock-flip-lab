@@ -21,8 +21,9 @@ All eight stages in `SPEC.md` have implementation scaffolding:
 
 Generated data and model artifacts are deliberately not checked in. The prior
 July/August artifacts are stale and are not valid evidence of model performance.
-A fresh evaluation will be published only after a continuous multi-week sample
-has been collected and the strengthened walk-forward methodology is complete.
+The checked-in reports use the strengthened walk-forward methodology on the
+validated Coflnet backfill. Native 20-second evaluation remains pending while a
+continuous live sample accumulates.
 
 ## Data provenance
 
@@ -65,10 +66,40 @@ Rust ingestor --> Redis stream:bazaar --> raw-tick archiver --> TimescaleDB raw 
                            read-only dashboard
 ```
 
-Each item is split chronologically into 60% train, 20% validation, and 20% test.
-A five-tick purge separates the partitions. Flat-band thresholds are fitted only
-on training returns, and ranking uses held-out backtest performance rather than
-model confidence.
+The production trainer uses a chronological 60% train, 20% validation, and 20%
+test split. The published long-history experiments use expanding walk-forward
+training with fixed seven-day validation and test windows at the two-hour source
+cadence. Both paths purge the five-tick label horizon. Flat-band thresholds are
+fitted only on training returns, and ranking uses held-out backtest performance
+rather than model confidence.
+
+## Current research result
+
+The fixed-cadence backfill contains 19,118 accepted rows from June 12 through
+September 9, 2026. Three malformed source rows were rejected, 739 product-level
+gaps exceeded three hours, and the longest common outage was 146 hours. The
+public Coflnet history is a two-hour aggregate, not native 20-second tick data,
+so this experiment changes both sample length and the real-time meaning of the
+five-tick target. It cannot isolate data volume alone. See
+[`reports/backfill_data_quality.md`](reports/backfill_data_quality.md).
+
+The unchanged seven-feature baseline produced 5,601 held-out predictions across
+20 products: macro-F1 0.4368 and accuracy 0.5412, versus 0.2303 and 0.5278 for a
+train-fold majority classifier. ML-gated market making beat plain market making
+on 6/20 products and momentum on 14/20 after the minimum 30-trade filter. No
+product had a positive 95% bootstrap interval for ML minus plain market-making
+mean return. Aggregate one-unit P&L was 210,406.14 for ML gating and 216,900.05
+for plain market making. See
+[`reports/baseline_7feature.md`](reports/baseline_7feature.md).
+
+Adding the source-cited event calendar reduced macro-F1 to 0.4176 and accuracy to
+0.5356. It still beat plain market making on 6/20 products, with zero statistically
+positive item-level advantages. Its aggregate P&L exceeded plain market making by
+25,931.73, but Kismet Feather alone contributed 143,237.89 of advantage; excluding
+that single largest contribution, the event model trailed plain market making by
+117,306.15. The honest conclusion is that neither model currently demonstrates
+dependable value over plain market making. See
+[`reports/event_features.md`](reports/event_features.md).
 
 ## Prerequisites
 
@@ -186,6 +217,24 @@ Export the source-policy-compliant fixed-cadence dataset with:
 By default this ends at the source cutover, producing the historical-only input
 for the isolated baseline. A later end timestamp includes only full two-hour
 live bins after the cutover; stale local rows before the cutover are excluded.
+
+Run the locked seven-feature walk-forward baseline with:
+
+```bash
+.venv/bin/python -m modeling.evaluate
+```
+
+The versioned event calendar is `data/events.json`. Each entry records the exact
+official announcement timestamp, affected product IDs, rationale, and source URL.
+Event features are unavailable before `published_at`, even if an event is later
+known to have been effective. Run the controlled event-feature comparison with:
+
+```bash
+.venv/bin/python -m modeling.evaluate_events
+```
+
+The event runner reads the baseline protocol and fails if products, folds,
+thresholds, model settings, tax, plain market making, or momentum outputs change.
 
 ### 3. Fit label thresholds
 

@@ -84,6 +84,11 @@ class ModelBackend(Protocol):
 
 
 class LightGBMBackend:
+    def __init__(self, feature_names: Sequence[str] = MODEL_FEATURES) -> None:
+        if not feature_names or len(feature_names) != len(set(feature_names)):
+            raise ValueError("feature_names must be non-empty and unique")
+        self.feature_names = tuple(feature_names)
+
     def fit(
         self,
         train_x: Sequence[Sequence[float]],
@@ -98,13 +103,13 @@ class LightGBMBackend:
         training = lgb.Dataset(
             np.asarray(train_x, dtype=float),
             label=np.asarray(train_y, dtype=int),
-            feature_name=list(MODEL_FEATURES),
+            feature_name=list(self.feature_names),
         )
         validation = lgb.Dataset(
             np.asarray(validation_x, dtype=float),
             label=np.asarray(validation_y, dtype=int),
             reference=training,
-            feature_name=list(MODEL_FEATURES),
+            feature_name=list(self.feature_names),
         )
         return lgb.train(
             config.lightgbm_params(),

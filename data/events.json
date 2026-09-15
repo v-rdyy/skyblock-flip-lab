@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "2026-06-11-skyblock-seventh-anniversary",
+      "name": "SkyBlock Seventh Anniversary Boost",
+      "event_type": "global_boost",
+      "published_at": "2026-06-11T15:45:08Z",
+      "effective_at": "2026-06-11T15:45:08Z",
+      "affected_product_ids": [
+        "ENCHANTED_SLIME_BLOCK",
+        "ENCHANTED_SULPHUR_CUBE",
+        "SUMMONING_EYE",
+        "GRIFFIN_FEATHER",
+        "TARANTULA_SILK"
+      ],
+      "source_url": "https://hypixel.net/threads/skyblocks-7th-anniversary-skyblock-resource-pack-news.6108272/",
+      "source_title": "SkyBlock's 7th Anniversary + SkyBlock Resource Pack News!",
+      "rationale": "The official announcement enabled a week-long Magic Find and Skill XP boost, plausibly changing supply of tracked mob and combat drops."
+    },
+    {
+      "event_id": "2026-06-19-grand-feast-perk-removal",
+      "name": "Grand Feast Perk Removal",
+      "event_type": "farming_change",
+      "published_at": "2026-06-19T21:47:27Z",
+      "effective_at": "2026-06-19T21:47:27Z",
+      "affected_product_ids": [
+        "ENCHANTED_MELON_BLOCK",
+        "MUTANT_NETHER_STALK",
+        "CROPIE",
+        "ENCHANTED_WHEAT",
+        "COMPOST",
+        "BOX_OF_SEEDS"
+      ],
+      "source_url": "https://hypixel.net/threads/june-19-skyblock-patch-notes.6112344/",
+      "source_title": "[June 19] SkyBlock Patch Notes",
+      "rationale": "The patch removed Grand Feast from Finnegan during Jerry's Perkpocalypse, plausibly changing Harvest Feast participation and crop demand."
+    },
+    {
+      "event_id": "2026-07-02-year-500-celebration",
+      "name": "Year 500 Century Celebration",
+      "event_type": "global_boost",
+      "published_at": "2026-07-02T00:26:33Z",
+      "effective_at": "2026-07-02T00:26:33Z",
+      "affected_product_ids": [
+        "ENCHANTED_SLIME_BLOCK",
+        "ENCHANTED_SULPHUR_CUBE",
+        "CRYSTAL_FRAGMENT",
+        "SHARD_HIDEONLEAF",
+        "SUMMONING_EYE",
+        "GRIFFIN_FEATHER",
+        "TARANTULA_SILK"
+      ],
+      "source_url": "https://hypixel.net/threads/skyblock-year-500-century-celebration.6114883/",
+      "source_title": "SkyBlock - Year 500 Century Celebration",
+      "rationale": "The live celebration added Skill XP, Slayer XP, Magic Find, and Tracking boosts, plausibly changing supply of tracked combat, hunting, and rare-drop products."
+    },
+    {
+      "event_id": "2026-07-22-skyblock-0-26-1",
+      "name": "SkyBlock 0.26.1 Farming and Harvest Feast Changes",
+      "event_type": "farming_change",
+      "published_at": "2026-07-22T15:12:35Z",
+      "effective_at": "2026-07-22T15:12:35Z",
+      "affected_product_ids": [
+        "ENCHANTED_MELON_BLOCK",
+        "ENCHANTED_IRON_BLOCK",
+        "MUTANT_NETHER_STALK",
+        "CROPIE",
+        "ENCHANTED_WHEAT",
+        "COMPOST",
+        "BOX_OF_SEEDS"
+      ],
+      "source_url": "https://hypixel.net/threads/hypixel-skyblock-0-26-1-new-player-improvements-harvest-feast-changes-healing-revamp-and-more.6127383/",
+      "source_title": "Hypixel SkyBlock 0.26.1 - New Player Improvements, Harvest Feast Changes, Healing Revamp, and more!",
+      "rationale": "The release changed farming progression, Farming Fortune, Harvest Feast rewards, and a recipe consuming Enchanted Iron Blocks."
+    },
+    {
+      "event_id": "2026-08-04-skyblock-0-27",
+      "name": "SkyBlock 0.27 Torrhus Canyon and Critter Safari",
+      "event_type": "content_release",
+      "published_at": "2026-08-04T15:14:01Z",
+      "effective_at": "2026-08-04T15:14:01Z",
+      "affected_product_ids": [
+        "SHARD_HIDEONLEAF",
+        "SUMMONING_EYE"
+      ],
+      "source_url": "https://hypixel.net/threads/hypixel-skyblock-0-27-torrhus-canyon-critter-safari.6132090/",
+      "source_title": "Hypixel SkyBlock 0.27 - Torrhus Canyon & Critter Safari",
+      "rationale": "The release changed the hunting and shard ecosystem, explicitly classified Hideonleaf, and changed Summoning Eye recombobulation mechanics."
+    },
+    {
+      "event_id": "2026-08-20-greenhouse-balance",
+      "name": "Greenhouse Crop and Mutation Balance Patch",
+      "event_type": "farming_change",
+      "published_at": "2026-08-20T13:42:25Z",
+      "effective_at": "2026-08-20T13:42:25Z",
+      "affected_product_ids": [
+        "ENCHANTED_MELON_BLOCK",
+        "MUTANT_NETHER_STALK",
+        "CROPIE",
+        "ENCHANTED_WHEAT",
+        "COMPOST",
+        "BOX_OF_SEEDS"
+      ],
+      "source_url": "https://hypixel.net/threads/august-20-skyblock-patch-notes.6141710/",
+      "source_title": "[August 20] SkyBlock Patch Notes",
+      "rationale": "The patch changed Greenhouse crop and mutation multipliers, including Wheat and Nether Wart, and added decay to base crops."
+    }
+  ]
+}

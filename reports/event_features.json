@@ -1,0 +1,4584 @@
+{
+  "comparison_to_baseline": {
+    "accuracy_difference": -0.005534725941796048,
+    "baseline_accuracy": 0.5411533654704517,
+    "baseline_macro_f1": 0.43683207078452524,
+    "baseline_ml_beats_plain_market_making": 6,
+    "baseline_ml_total_net_profit": 210406.1374999948,
+    "eligible_in_both": 20,
+    "event_accuracy": 0.5356186395286556,
+    "event_macro_f1": 0.41764087596890676,
+    "event_minus_baseline_ml_total_net_profit": 32425.648750000022,
+    "event_ml_beats_plain_market_making": 6,
+    "event_ml_minus_plain_excluding_largest_product": -117306.15250000358,
+    "event_ml_minus_plain_total_net_profit": 25931.732499996608,
+    "event_ml_total_net_profit": 242831.78624999482,
+    "event_model_beats_baseline_model": 8,
+    "event_model_loses_to_baseline_model": 3,
+    "event_model_ties_baseline_model": 9,
+    "largest_absolute_ml_vs_plain_product": "KISMET_FEATHER",
+    "largest_product_ml_minus_plain_net_profit": 143237.88500000018,
+    "macro_f1_difference": -0.019191194815618484,
+    "per_product": [
+      {
+        "baseline_macro_f1": 0.4425183398653401,
+        "baseline_ml_net_profit": -787839.197500005,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.4425183398653401,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": -787839.197500005,
+        "macro_f1_difference": 0.0,
+        "plain_market_making_net_profit": -741662.5937500016,
+        "product_id": "BOOSTER_COOKIE"
+      },
+      {
+        "baseline_macro_f1": 0.3987299407282552,
+        "baseline_ml_net_profit": 32291.71500000001,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.363387760520377,
+        "event_minus_baseline_ml_net_profit": 1.1999999999970896,
+        "event_ml_beats_plain_market_making": true,
+        "event_ml_net_profit": 32292.915000000008,
+        "macro_f1_difference": -0.03534218020787816,
+        "plain_market_making_net_profit": 30991.536249999986,
+        "product_id": "BOX_OF_SEEDS"
+      },
+      {
+        "baseline_macro_f1": 0.21043771043771042,
+        "baseline_ml_net_profit": 5635.053749999999,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.2681929458048861,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 5635.053749999999,
+        "macro_f1_difference": 0.057755235367175695,
+        "plain_market_making_net_profit": 5635.053749999999,
+        "product_id": "COMPOST"
+      },
+      {
+        "baseline_macro_f1": 0.44207815594415506,
+        "baseline_ml_net_profit": 9177.657499999992,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.3462190386797526,
+        "event_minus_baseline_ml_net_profit": 461.49125000000276,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 9639.148749999995,
+        "macro_f1_difference": -0.09585911726440244,
+        "plain_market_making_net_profit": 11543.503749999994,
+        "product_id": "CROPIE"
+      },
+      {
+        "baseline_macro_f1": 0.43640783640783637,
+        "baseline_ml_net_profit": 33195.20250000003,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.4200076225692924,
+        "event_minus_baseline_ml_net_profit": 761.8987500000003,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 33957.10125000003,
+        "macro_f1_difference": -0.016400213838543953,
+        "plain_market_making_net_profit": 74549.15125000001,
+        "product_id": "CRYSTAL_FRAGMENT"
+      },
+      {
+        "baseline_macro_f1": 0.398232901093313,
+        "baseline_ml_net_profit": 1696.9824999999805,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.398232901093313,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": true,
+        "event_ml_net_profit": 1696.9824999999805,
+        "macro_f1_difference": 0.0,
+        "plain_market_making_net_profit": 1124.8212500000095,
+        "product_id": "ENCHANTED_CLAY_BLOCK"
+      },
+      {
+        "baseline_macro_f1": 0.4265345993097874,
+        "baseline_ml_net_profit": -27403.397500000025,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.4265345993097874,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": -27403.397500000025,
+        "macro_f1_difference": 0.0,
+        "plain_market_making_net_profit": -26434.268749999977,
+        "product_id": "ENCHANTED_DIAMOND_BLOCK"
+      },
+      {
+        "baseline_macro_f1": 0.46903828197945846,
+        "baseline_ml_net_profit": 25517.026250000006,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.46903828197945846,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 25517.026250000006,
+        "macro_f1_difference": 0.0,
+        "plain_market_making_net_profit": 26510.58000000001,
+        "product_id": "ENCHANTED_GOLD_BLOCK"
+      },
+      {
+        "baseline_macro_f1": 0.44103517743685106,
+        "baseline_ml_net_profit": 41606.32999999997,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.39207039207039207,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 41606.32999999997,
+        "macro_f1_difference": -0.048964785366458985,
+        "plain_market_making_net_profit": 44389.16749999997,
+        "product_id": "ENCHANTED_IRON_BLOCK"
+      },
+      {
+        "baseline_macro_f1": 0.3808001861961336,
+        "baseline_ml_net_profit": -125.32625000000553,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.3908595396619348,
+        "event_minus_baseline_ml_net_profit": -151.02625000000592,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": -276.35250000001145,
+        "macro_f1_difference": 0.010059353465801224,
+        "plain_market_making_net_profit": -125.32625000000553,
+        "product_id": "ENCHANTED_MELON_BLOCK"
+      },
+      {
+        "baseline_macro_f1": 0.538127013115973,
+        "baseline_ml_net_profit": -5282.5524999999825,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.43823186803812736,
+        "event_minus_baseline_ml_net_profit": 2479.708749999971,
+        "event_ml_beats_plain_market_making": true,
+        "event_ml_net_profit": -2802.8437500000114,
+        "macro_f1_difference": -0.09989514507784564,
+        "plain_market_making_net_profit": -5868.809999999992,
+        "product_id": "ENCHANTED_SLIME_BLOCK"
+      },
+      {
+        "baseline_macro_f1": 0.46625208516394073,
+        "baseline_ml_net_profit": 141.88124999999968,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.46625208516394073,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": true,
+        "event_ml_net_profit": 141.88124999999968,
+        "macro_f1_difference": 0.0,
+        "plain_market_making_net_profit": 135.23624999999936,
+        "product_id": "ENCHANTED_SNOW_BLOCK"
+      },
+      {
+        "baseline_macro_f1": 0.4945982567933787,
+        "baseline_ml_net_profit": -557.7349999999797,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.5344940149344519,
+        "event_minus_baseline_ml_net_profit": 1550.5712499999827,
+        "event_ml_beats_plain_market_making": true,
+        "event_ml_net_profit": 992.836250000003,
+        "macro_f1_difference": 0.03989575814107321,
+        "plain_market_making_net_profit": -2170.319999999985,
+        "product_id": "ENCHANTED_SULPHUR_CUBE"
+      },
+      {
+        "baseline_macro_f1": 0.5717899603259784,
+        "baseline_ml_net_profit": 454.03374999999977,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.5304952169547065,
+        "event_minus_baseline_ml_net_profit": 4.052499999999952,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 458.0862499999997,
+        "macro_f1_difference": -0.041294743371271925,
+        "plain_market_making_net_profit": 465.4249999999996,
+        "product_id": "ENCHANTED_WHEAT"
+      },
+      {
+        "baseline_macro_f1": 0.3127536808792323,
+        "baseline_ml_net_profit": 32675.201250000067,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.3684493140877303,
+        "event_minus_baseline_ml_net_profit": 0.20000000001164153,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 32675.40125000008,
+        "macro_f1_difference": 0.05569563320849802,
+        "plain_market_making_net_profit": 32675.40125000008,
+        "product_id": "GRIFFIN_FEATHER"
+      },
+      {
+        "baseline_macro_f1": 0.3421575469942304,
+        "baseline_ml_net_profit": 420452.0137499998,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.3421575469942304,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": true,
+        "event_ml_net_profit": 420452.0137499998,
+        "macro_f1_difference": 0.0,
+        "plain_market_making_net_profit": 277214.1287499996,
+        "product_id": "KISMET_FEATHER"
+      },
+      {
+        "baseline_macro_f1": 0.4962962962962963,
+        "baseline_ml_net_profit": 17349.67,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.464975893096081,
+        "event_minus_baseline_ml_net_profit": -2933.616249999981,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 14416.053750000017,
+        "macro_f1_difference": -0.031320403200215285,
+        "plain_market_making_net_profit": 21939.106250000004,
+        "product_id": "MUTANT_NETHER_STALK"
+      },
+      {
+        "baseline_macro_f1": 0.3239135596810547,
+        "baseline_ml_net_profit": 102410.88499999998,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.3293359219434488,
+        "event_minus_baseline_ml_net_profit": -4360.111250000002,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 98050.77374999998,
+        "macro_f1_difference": 0.00542236226239412,
+        "plain_market_making_net_profit": 107078.88749999998,
+        "product_id": "SHARD_HIDEONLEAF"
+      },
+      {
+        "baseline_macro_f1": 0.37698798007353407,
+        "baseline_ml_net_profit": 285928.96874999994,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.3118660457161749,
+        "event_minus_baseline_ml_net_profit": 34611.28000000003,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 320540.24874999997,
+        "macro_f1_difference": -0.06512193435735919,
+        "plain_market_making_net_profit": 335827.6487500001,
+        "product_id": "SUMMONING_EYE"
+      },
+      {
+        "baseline_macro_f1": 0.3237727715199555,
+        "baseline_ml_net_profit": 23081.725000000028,
+        "eligible_in_both": true,
+        "event_macro_f1": 0.2492084241103849,
+        "event_minus_baseline_ml_net_profit": 0.0,
+        "event_ml_beats_plain_market_making": false,
+        "event_ml_net_profit": 23081.725000000028,
+        "macro_f1_difference": -0.07456434740957057,
+        "plain_market_making_net_profit": 23081.725000000028,
+        "product_id": "TARANTULA_SILK"
+      }
+    ],
+    "protocol_checks": {
+      "same_fold_boundaries_and_thresholds": true,
+      "same_model_config": true,
+      "same_plain_and_momentum_outputs": true,
+      "same_products": true,
+      "same_sell_tax": true,
+      "same_walk_forward_config": true
+    }
+  },
+  "event_calendar": {
+    "causal_rule": "published_at_ms <= feature row timestamp",
+    "event_count": 6,
+    "path": "data/events.json"
+  },
+  "experiment": "coflnet_long_history_event_features",
+  "feature_columns": [
+    "mid_price",
+    "spread",
+    "spread_pct",
+    "momentum_5t",
+    "momentum_20t",
+    "volatility_20t",
+    "volume_imbalance",
+    "event_days_since_last",
+    "event_days_until_next_known",
+    "event_count_30d",
+    "event_within_24h",
+    "last_event_is_content_release",
+    "last_event_is_farming_change",
+    "last_event_is_global_boost"
+  ],
+  "methodology_note": "The locked seven features plus publication-time-safe event features, evaluated with the exact Step 2 protocol and two-hour aggregate bars.",
+  "model_config": {
+    "backend": "LightGBM",
+    "early_stopping_rounds": 40,
+    "flat_band_quantile": 0.5,
+    "lightgbm_params": {
+      "bagging_fraction": 0.9,
+      "bagging_freq": 1,
+      "bagging_seed": 42,
+      "data_random_seed": 42,
+      "feature_fraction": 0.9,
+      "feature_fraction_seed": 42,
+      "lambda_l2": 1.0,
+      "learning_rate": 0.05,
+      "metric": "multi_logloss",
+      "min_data_in_leaf": 20,
+      "num_class": 3,
+      "num_leaves": 31,
+      "num_threads": 1,
+      "objective": "multiclass",
+      "seed": 42,
+      "verbosity": -1
+    },
+    "num_boost_round": 500
+  },
+  "products": [
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.00045465497344618355,
+          "mean_return_difference_ci_high": 0.0024466205048506266,
+          "mean_return_difference_ci_low": -0.0032785355206642114,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 162.48999999999995
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -9.520006241877342e-05,
+          "mean_return_difference_ci_high": 0.002580067399247335,
+          "mean_return_difference_ci_low": -0.0028052344618104755,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -7.338749999999891
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.005496538237936732,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5945945945945946,
+            "log_loss": 0.9754829091982239,
+            "macro_f1": 0.44835961140308966
+          },
+          "test_end_timestamp": 1785916800000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785312000000,
+          "trade_counts": {
+            "ml_gated": 27,
+            "momentum_following": 15,
+            "pure_market_making": 27
+          },
+          "train_end_timestamp": 1784505600000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785232800000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784584800000
+        },
+        {
+          "flat_band_pct": 0.005065803217046309,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.8305084745762712,
+            "log_loss": 0.725157101054816,
+            "macro_f1": 0.6326530612244898
+          },
+          "test_end_timestamp": 1786701600000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785960000000,
+          "trade_counts": {
+            "ml_gated": 17,
+            "momentum_following": 6,
+            "pure_market_making": 17
+          },
+          "train_end_timestamp": 1785196800000,
+          "train_rows": 391,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785880800000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785276000000
+        },
+        {
+          "flat_band_pct": 0.005002605523710219,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5942028985507246,
+            "log_loss": 0.8689359168478054,
+            "macro_f1": 0.4794741195420313
+          },
+          "test_end_timestamp": 1787904000000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786744800000,
+          "trade_counts": {
+            "ml_gated": 18,
+            "momentum_following": 13,
+            "pure_market_making": 18
+          },
+          "train_end_timestamp": 1785844800000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 59,
+          "validation_start_timestamp": 1785924000000
+        },
+        {
+          "flat_band_pct": 0.0044109050326831874,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5675675675675675,
+            "log_loss": 0.9252023992019577,
+            "macro_f1": 0.5414369256474519
+          },
+          "test_end_timestamp": 1788552000000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787947200000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 15,
+            "pure_market_making": 20
+          },
+          "train_end_timestamp": 1786586400000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 70,
+          "validation_start_timestamp": 1786708800000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.5760869565217391,
+        "log_loss": 14.641437819581693,
+        "macro_f1": 0.24367816091954023
+      },
+      "model_metrics": {
+        "accuracy": 0.6376811594202898,
+        "log_loss": 0.8818534784287904,
+        "macro_f1": 0.5304952169547065
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_WHEAT",
+      "rank": 1,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -173.4749999999998,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 7.389390243902441,
+          "mean_net_profit_ci_low": 3.9681402439024356,
+          "mean_net_profit_per_trade": 5.586417682926826,
+          "mean_return": 0.006008221672751075,
+          "mean_return_ci_high": 0.007928848798320887,
+          "mean_return_ci_low": 0.004270277044867603,
+          "minimum_trades": 30,
+          "n_failed": 46,
+          "n_filled": 36,
+          "n_trades": 82,
+          "product_id": "ENCHANTED_WHEAT",
+          "sharpe_like": 0.7089839519696846,
+          "total_net_profit": 458.0862499999997
+        },
+        "momentum_following": {
+          "buy_and_hold": -173.4749999999998,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 8.098290816326527,
+          "mean_net_profit_ci_low": 4.071301020408162,
+          "mean_net_profit_per_trade": 6.03257653061224,
+          "mean_return": 0.006462876646197258,
+          "mean_return_ci_high": 0.008778519097478378,
+          "mean_return_ci_low": 0.00444221929358237,
+          "minimum_trades": 30,
+          "n_failed": 23,
+          "n_filled": 26,
+          "n_trades": 49,
+          "product_id": "ENCHANTED_WHEAT",
+          "sharpe_like": 0.8255984066262666,
+          "total_net_profit": 295.59624999999977
+        },
+        "pure_market_making": {
+          "buy_and_hold": -173.4749999999998,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 7.574984756097562,
+          "mean_net_profit_ci_low": 4.072987804878044,
+          "mean_net_profit_per_trade": 5.675914634146337,
+          "mean_return": 0.006103421735169848,
+          "mean_return_ci_high": 0.008077488317501,
+          "mean_return_ci_low": 0.0043426523242712225,
+          "minimum_trades": 30,
+          "n_failed": 46,
+          "n_filled": 36,
+          "n_trades": 82,
+          "product_id": "ENCHANTED_WHEAT",
+          "sharpe_like": 0.6999614969180966,
+          "total_net_profit": 465.4249999999996
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.0024491127594881874,
+          "mean_return_difference_ci_high": 0.0023481289651209204,
+          "mean_return_difference_ci_low": -0.007140055906241669,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 14335.092499999995
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -0.0005176109373270683,
+          "mean_return_difference_ci_high": 0.0038446871605709015,
+          "mean_return_difference_ci_low": -0.004803684101213154,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -2782.837499999994
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.005446402314472433,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.8783783783783784,
+            "log_loss": 0.6722287347794523,
+            "macro_f1": 0.3117505995203837
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 25,
+            "momentum_following": 13,
+            "pure_market_making": 25
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.005329882157427066,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.7457627118644068,
+            "log_loss": 0.8510176294796455,
+            "macro_f1": 0.284789644012945
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 17,
+            "momentum_following": 8,
+            "pure_market_making": 17
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0043156645647983325,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5942028985507246,
+            "log_loss": 0.9684674688740778,
+            "macro_f1": 0.39873015873015866
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 24,
+            "momentum_following": 14,
+            "pure_market_making": 25
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.003935209271674182,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.8783783783783784,
+            "log_loss": 0.8591321586170626,
+            "macro_f1": 0.3117505995203837
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 10,
+            "pure_market_making": 20
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.7717391304347826,
+        "log_loss": 7.8838511336209125,
+        "macro_f1": 0.2903885480572597
+      },
+      "model_metrics": {
+        "accuracy": 0.7789855072463768,
+        "log_loss": 0.8346195710251899,
+        "macro_f1": 0.39207039207039207
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_IRON_BLOCK",
+      "rank": 2,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -11997.349999999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 635.8149709302321,
+          "mean_net_profit_ci_low": 347.3742877906973,
+          "mean_net_profit_per_trade": 483.7945348837206,
+          "mean_return": 0.009739704348687012,
+          "mean_return_ci_high": 0.012884260128886115,
+          "mean_return_ci_low": 0.0068565508554513,
+          "minimum_trades": 30,
+          "n_failed": 53,
+          "n_filled": 33,
+          "n_trades": 86,
+          "product_id": "ENCHANTED_IRON_BLOCK",
+          "sharpe_like": 0.6922355593542308,
+          "total_net_profit": 41606.32999999997
+        },
+        "momentum_following": {
+          "buy_and_hold": -11997.349999999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 797.7422777777772,
+          "mean_net_profit_ci_low": 423.838833333333,
+          "mean_net_profit_per_trade": 606.0274999999995,
+          "mean_return": 0.012188817108175199,
+          "mean_return_ci_high": 0.016003026429411617,
+          "mean_return_ci_low": 0.008670588902260981,
+          "minimum_trades": 30,
+          "n_failed": 20,
+          "n_filled": 25,
+          "n_trades": 45,
+          "product_id": "ENCHANTED_IRON_BLOCK",
+          "sharpe_like": 0.9548175665952837,
+          "total_net_profit": 27271.237499999977
+        },
+        "pure_market_making": {
+          "buy_and_hold": -11997.349999999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 663.8980316091954,
+          "mean_net_profit_ci_low": 361.6333333333333,
+          "mean_net_profit_per_trade": 510.22031609195363,
+          "mean_return": 0.01025731528601408,
+          "mean_return_ci_high": 0.013472243108170044,
+          "mean_return_ci_low": 0.007244978476825858,
+          "minimum_trades": 30,
+          "n_failed": 53,
+          "n_filled": 34,
+          "n_trades": 87,
+          "product_id": "ENCHANTED_IRON_BLOCK",
+          "sharpe_like": 0.6920714132091446,
+          "total_net_profit": 44389.16749999997
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 0.0006927625442271976,
+          "mean_return_difference_ci_high": 0.0028171762701195576,
+          "mean_return_difference_ci_low": -0.0014420123824075222,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 14885.92875000001
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.00022901208174095494,
+          "mean_return_difference_ci_high": 0.0022671147929135362,
+          "mean_return_difference_ci_low": -0.0017935520108427402,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 1301.3787500000217
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.002237143808041432,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6351351351351351,
+            "log_loss": 1.1897196705880468,
+            "macro_f1": 0.4551066217732884
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 21,
+            "momentum_following": 12,
+            "pure_market_making": 22
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.0024923936861994548,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5423728813559322,
+            "log_loss": 0.9063748636806905,
+            "macro_f1": 0.36071238702817654
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 27,
+            "momentum_following": 18,
+            "pure_market_making": 27
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0023839319812931927,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.42028985507246375,
+            "log_loss": 1.0311421870623358,
+            "macro_f1": 0.19727891156462585
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 27,
+            "momentum_following": 20,
+            "pure_market_making": 27
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.002237143808041432,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.7162162162162162,
+            "log_loss": 0.7328079101747706,
+            "macro_f1": 0.3875338753387534
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 21,
+            "momentum_following": 11,
+            "pure_market_making": 21
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.5978260869565217,
+        "log_loss": 13.890594854474939,
+        "macro_f1": 0.24943310657596374
+      },
+      "model_metrics": {
+        "accuracy": 0.5833333333333334,
+        "log_loss": 0.9669998871047476,
+        "macro_f1": 0.363387760520377
+      },
+      "prediction_count": 276,
+      "product_id": "BOX_OF_SEEDS",
+      "rank": 3,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -10437.674999999988,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 445.1231901041674,
+          "mean_net_profit_ci_low": 231.56768229166622,
+          "mean_net_profit_per_trade": 336.38453125000007,
+          "mean_return": 0.0045112470454344656,
+          "mean_return_ci_high": 0.006064883324910206,
+          "mean_return_ci_low": 0.003111586003071329,
+          "minimum_trades": 30,
+          "n_failed": 63,
+          "n_filled": 33,
+          "n_trades": 96,
+          "product_id": "BOX_OF_SEEDS",
+          "sharpe_like": 0.6083025689781177,
+          "total_net_profit": 32292.915000000008
+        },
+        "momentum_following": {
+          "buy_and_hold": -10437.674999999988,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 410.39620901639285,
+          "mean_net_profit_ci_low": 166.1433401639341,
+          "mean_net_profit_per_trade": 285.3604303278688,
+          "mean_return": 0.003818484501207268,
+          "mean_return_ci_high": 0.005496149149286023,
+          "mean_return_ci_low": 0.0022206358381934308,
+          "minimum_trades": 30,
+          "n_failed": 43,
+          "n_filled": 18,
+          "n_trades": 61,
+          "product_id": "BOX_OF_SEEDS",
+          "sharpe_like": 0.5842718852402602,
+          "total_net_profit": 17406.986249999998
+        },
+        "pure_market_making": {
+          "buy_and_hold": -10437.674999999988,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 434.25127577319563,
+          "mean_net_profit_ci_low": 219.4157603092782,
+          "mean_net_profit_per_trade": 319.50037371134005,
+          "mean_return": 0.004282234963693511,
+          "mean_return_ci_high": 0.005755544029474642,
+          "mean_return_ci_low": 0.0029844760587124253,
+          "minimum_trades": 30,
+          "n_failed": 64,
+          "n_filled": 33,
+          "n_trades": 97,
+          "product_id": "BOX_OF_SEEDS",
+          "sharpe_like": 0.5993833137446465,
+          "total_net_profit": 30991.536249999986
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -9.180467730489014e-07,
+          "mean_return_difference_ci_high": 0.0028134794041195566,
+          "mean_return_difference_ci_low": -0.0030026709364054348,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 5606.806250000045
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.0004727017754846364,
+          "mean_return_difference_ci_high": 0.0032548144779020044,
+          "mean_return_difference_ci_low": -0.002185640165363708,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -993.5537500000028
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.005975326935469594,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.35135135135135137,
+            "log_loss": 1.0600937440405538,
+            "macro_f1": 0.3099128540305011
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 27,
+            "momentum_following": 15,
+            "pure_market_making": 27
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.004531483962487194,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.8983050847457628,
+            "log_loss": 0.7391257328491145,
+            "macro_f1": 0.31547619047619047
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 22,
+            "momentum_following": 16,
+            "pure_market_making": 22
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.004290901211486416,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.7971014492753623,
+            "log_loss": 0.7180183439467702,
+            "macro_f1": 0.4902356902356902
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 18,
+            "momentum_following": 12,
+            "pure_market_making": 19
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.0032363775025310653,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.3783783783783784,
+            "log_loss": 1.2570475583519352,
+            "macro_f1": 0.3333333333333333
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 8,
+            "momentum_following": 15,
+            "pure_market_making": 19
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.6739130434782609,
+        "log_loss": 11.262644476601302,
+        "macro_f1": 0.2683982683982684
+      },
+      "model_metrics": {
+        "accuracy": 0.5869565217391305,
+        "log_loss": 0.9587686244473518,
+        "macro_f1": 0.46903828197945846
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_GOLD_BLOCK",
+      "rank": 4,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -10152.924999999988,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.9230769230769231,
+          "max_drawdown": 1053.7100000000064,
+          "mean_net_profit_ci_high": 482.6068666666673,
+          "mean_net_profit_ci_low": 202.91328333333277,
+          "mean_net_profit_per_trade": 340.22701666666677,
+          "mean_return": 0.004489265984252575,
+          "mean_return_ci_high": 0.0065087667104781815,
+          "mean_return_ci_low": 0.0027303538074527375,
+          "minimum_trades": 30,
+          "n_failed": 49,
+          "n_filled": 26,
+          "n_trades": 75,
+          "product_id": "ENCHANTED_GOLD_BLOCK",
+          "sharpe_like": 0.5228217919265139,
+          "total_net_profit": 25517.026250000006
+        },
+        "momentum_following": {
+          "buy_and_hold": -10152.924999999988,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.95,
+          "max_drawdown": 847.2224999999944,
+          "mean_net_profit_ci_high": 532.6406465517225,
+          "mean_net_profit_ci_low": 189.69821120689593,
+          "mean_net_profit_per_trade": 343.27965517241313,
+          "mean_return": 0.004490184031025624,
+          "mean_return_ci_high": 0.006897984343757425,
+          "mean_return_ci_low": 0.0023525665915878594,
+          "minimum_trades": 30,
+          "n_failed": 38,
+          "n_filled": 20,
+          "n_trades": 58,
+          "product_id": "ENCHANTED_GOLD_BLOCK",
+          "sharpe_like": 0.49806382518760994,
+          "total_net_profit": 19910.21999999996
+        },
+        "pure_market_making": {
+          "buy_and_hold": -10152.924999999988,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.8666666666666667,
+          "max_drawdown": 1410.6062500000044,
+          "mean_net_profit_ci_high": 443.7323132183912,
+          "mean_net_profit_ci_low": 176.72264367816075,
+          "mean_net_profit_per_trade": 304.7193103448277,
+          "mean_return": 0.004016564208767939,
+          "mean_return_ci_high": 0.005974240236433818,
+          "mean_return_ci_low": 0.0023176630245153817,
+          "minimum_trades": 30,
+          "n_failed": 57,
+          "n_filled": 30,
+          "n_trades": 87,
+          "product_id": "ENCHANTED_GOLD_BLOCK",
+          "sharpe_like": 0.45532904209605907,
+          "total_net_profit": 26510.58000000001
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 0.0013940866830140443,
+          "mean_return_difference_ci_high": 0.003304293331291693,
+          "mean_return_difference_ci_low": -0.000686437914129845,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 5000.882499999995
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 6.543826307636898e-05,
+          "mean_return_difference_ci_high": 0.0019022681481064931,
+          "mean_return_difference_ci_low": -0.0019095710789044677,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -1904.3549999999996
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.000924567485298361,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.44594594594594594,
+            "log_loss": 1.1404844965887304,
+            "macro_f1": 0.4219812925170068
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 18,
+            "pure_market_making": 32
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.000848037037713214,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.3898305084745763,
+            "log_loss": 1.180650512426815,
+            "macro_f1": 0.3395061728395062
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 28,
+            "momentum_following": 19,
+            "pure_market_making": 33
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0009989969255359925,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.21739130434782608,
+            "log_loss": 1.1527073074300773,
+            "macro_f1": 0.11904761904761905
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 36,
+            "momentum_following": 25,
+            "pure_market_making": 36
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.001045401458661812,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5405405405405406,
+            "log_loss": 0.9297247887117923,
+            "macro_f1": 0.45806824754193176
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 21,
+            "momentum_following": 18,
+            "pure_market_making": 27
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.38768115942028986,
+        "log_loss": 21.14874351717364,
+        "macro_f1": 0.18624891209747607
+      },
+      "model_metrics": {
+        "accuracy": 0.40217391304347827,
+        "log_loss": 1.0956183752104938,
+        "macro_f1": 0.3462190386797526
+      },
+      "prediction_count": 276,
+      "product_id": "CROPIE",
+      "rank": 5,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -3862.6562499999964,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 127.04059523809512,
+          "mean_net_profit_ci_low": 58.795107142857056,
+          "mean_net_profit_per_trade": 91.80141666666661,
+          "mean_return": 0.003787212286234132,
+          "mean_return_ci_high": 0.005295694202659241,
+          "mean_return_ci_low": 0.0024885181091851135,
+          "minimum_trades": 30,
+          "n_failed": 79,
+          "n_filled": 26,
+          "n_trades": 105,
+          "product_id": "CROPIE",
+          "sharpe_like": 0.5198274633736747,
+          "total_net_profit": 9639.148749999995
+        },
+        "momentum_following": {
+          "buy_and_hold": -3862.6562499999964,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 91.98992187499998,
+          "mean_net_profit_ci_low": 29.291312499999986,
+          "mean_net_profit_per_trade": 57.978328125,
+          "mean_return": 0.002393125603220088,
+          "mean_return_ci_high": 0.0037584179833309245,
+          "mean_return_ci_low": 0.001196408859455924,
+          "minimum_trades": 30,
+          "n_failed": 67,
+          "n_filled": 13,
+          "n_trades": 80,
+          "product_id": "CROPIE",
+          "sharpe_like": 0.39719096139862714,
+          "total_net_profit": 4638.26625
+        },
+        "pure_market_making": {
+          "buy_and_hold": -3862.6562499999964,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 121.92118164062494,
+          "mean_net_profit_ci_low": 59.948554687499986,
+          "mean_net_profit_per_trade": 90.18362304687496,
+          "mean_return": 0.003721774023157763,
+          "mean_return_ci_high": 0.005065084015712154,
+          "mean_return_ci_low": 0.002482705136076073,
+          "minimum_trades": 30,
+          "n_failed": 98,
+          "n_filled": 30,
+          "n_trades": 128,
+          "product_id": "CROPIE",
+          "sharpe_like": 0.5008728067349244,
+          "total_net_profit": 11543.503749999994
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.00013435678288474832,
+          "mean_return_difference_ci_high": 0.0014945957091767213,
+          "mean_return_difference_ci_low": -0.0017775059466356654,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 4189.396250000007
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -0.0005182973349554692,
+          "mean_return_difference_ci_high": 0.0010088511148283422,
+          "mean_return_difference_ci_low": -0.001963271071938927,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -7523.052499999987
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.0018836085058287508,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6081081081081081,
+            "log_loss": 0.8689461134035447,
+            "macro_f1": 0.42943409247757075
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 22,
+            "momentum_following": 13,
+            "pure_market_making": 19
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.001712218990441812,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5084745762711864,
+            "log_loss": 0.882002243250215,
+            "macro_f1": 0.3123123123123123
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 6,
+            "pure_market_making": 20
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0016855252068911964,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.7971014492753623,
+            "log_loss": 0.7911573967846248,
+            "macro_f1": 0.5007309941520468
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 18,
+            "momentum_following": 11,
+            "pure_market_making": 20
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.0015934834602229153,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.3918918918918919,
+            "log_loss": 1.5452624226650857,
+            "macro_f1": 0.2709330645838582
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 9,
+            "momentum_following": 16,
+            "pure_market_making": 25
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.605072463768116,
+        "log_loss": 13.640313866106021,
+        "macro_f1": 0.2513167795334838
+      },
+      "model_metrics": {
+        "accuracy": 0.5760869565217391,
+        "log_loss": 1.0336211028948565,
+        "macro_f1": 0.464975893096081
+      },
+      "prediction_count": 276,
+      "product_id": "MUTANT_NETHER_STALK",
+      "rank": 6,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -12575.188749999972,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.96,
+          "max_drawdown": 33.35624999999345,
+          "mean_net_profit_ci_high": 317.12050724637714,
+          "mean_net_profit_ci_low": 123.93411231884029,
+          "mean_net_profit_per_trade": 208.92831521739154,
+          "mean_return": 0.002083589965428492,
+          "mean_return_ci_high": 0.003152812473512681,
+          "mean_return_ci_low": 0.001170108046215668,
+          "minimum_trades": 30,
+          "n_failed": 44,
+          "n_filled": 25,
+          "n_trades": 69,
+          "product_id": "MUTANT_NETHER_STALK",
+          "sharpe_like": 0.5000620991933711,
+          "total_net_profit": 14416.053750000017
+        },
+        "momentum_following": {
+          "buy_and_hold": -12575.188749999972,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.9444444444444444,
+          "max_drawdown": 1180.035000000003,
+          "mean_net_profit_ci_high": 363.55654891304346,
+          "mean_net_profit_ci_low": 91.15217391304364,
+          "mean_net_profit_per_trade": 222.31864130434806,
+          "mean_return": 0.0022179467483132405,
+          "mean_return_ci_high": 0.0035594374150458817,
+          "mean_return_ci_low": 0.000920875886355053,
+          "minimum_trades": 30,
+          "n_failed": 28,
+          "n_filled": 18,
+          "n_trades": 46,
+          "product_id": "MUTANT_NETHER_STALK",
+          "sharpe_like": 0.48579792552060186,
+          "total_net_profit": 10226.65750000001
+        },
+        "pure_market_making": {
+          "buy_and_hold": -12575.188749999972,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.9375,
+          "max_drawdown": 1180.035000000003,
+          "mean_net_profit_ci_high": 376.5370684523816,
+          "mean_net_profit_ci_low": 153.7973660714284,
+          "mean_net_profit_per_trade": 261.17983630952386,
+          "mean_return": 0.0026018873003839614,
+          "mean_return_ci_high": 0.003748873800392112,
+          "mean_return_ci_low": 0.0015024810145582285,
+          "minimum_trades": 30,
+          "n_failed": 52,
+          "n_filled": 32,
+          "n_trades": 84,
+          "product_id": "MUTANT_NETHER_STALK",
+          "sharpe_like": 0.4914828647303667,
+          "total_net_profit": 21939.106250000004
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.00392765107072662,
+          "mean_return_difference_ci_high": 0.010464400859786196,
+          "mean_return_difference_ci_low": -0.0179783651070021,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 19891.249999999985
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.0007614019821751486,
+          "mean_return_difference_ci_high": 0.013601071997880503,
+          "mean_return_difference_ci_low": -0.011480794782874297,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -9028.113750000004
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.029645276068599513,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.36486486486486486,
+            "log_loss": 1.1600850073989795,
+            "macro_f1": 0.313761322103925
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 25,
+            "momentum_following": 18,
+            "pure_market_making": 26
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.02937349429532871,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.423728813559322,
+            "log_loss": 1.1155714973205224,
+            "macro_f1": 0.1984126984126984
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 15,
+            "momentum_following": 6,
+            "pure_market_making": 15
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.028655924943911934,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.34782608695652173,
+            "log_loss": 1.131374400637997,
+            "macro_f1": 0.17204301075268816
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 34,
+            "momentum_following": 18,
+            "pure_market_making": 34
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.029716932130063062,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4594594594594595,
+            "log_loss": 1.0107934334169848,
+            "macro_f1": 0.42236331569664903
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 25,
+            "momentum_following": 23,
+            "pure_market_making": 36
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.463768115942029,
+        "log_loss": 18.520793139299965,
+        "macro_f1": 0.21122112211221122
+      },
+      "model_metrics": {
+        "accuracy": 0.39855072463768115,
+        "log_loss": 1.103364335530123,
+        "macro_f1": 0.3293359219434488
+      },
+      "prediction_count": 276,
+      "product_id": "SHARD_HIDEONLEAF",
+      "rank": 7,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -59149.682499999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.9259259259259259,
+          "max_drawdown": 2740.9037499999986,
+          "mean_net_profit_ci_high": 1423.751893939394,
+          "mean_net_profit_ci_low": 607.550277777778,
+          "mean_net_profit_per_trade": 990.4118560606058,
+          "mean_return": 0.021465577292482385,
+          "mean_return_ci_high": 0.03133137001983045,
+          "mean_return_ci_low": 0.012552261050207146,
+          "minimum_trades": 30,
+          "n_failed": 72,
+          "n_filled": 27,
+          "n_trades": 99,
+          "product_id": "SHARD_HIDEONLEAF",
+          "sharpe_like": 0.4703185524545944,
+          "total_net_profit": 98050.77374999998
+        },
+        "momentum_following": {
+          "buy_and_hold": -59149.682499999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "mean_net_profit_ci_high": 1740.7244423076918,
+          "mean_net_profit_ci_low": 705.0626346153846,
+          "mean_net_profit_per_trade": 1202.4542115384613,
+          "mean_return": 0.025393228363209005,
+          "mean_return_ci_high": 0.03775397369699977,
+          "mean_return_ci_low": 0.014646892483807055,
+          "minimum_trades": 30,
+          "n_failed": 46,
+          "n_filled": 19,
+          "n_trades": 65,
+          "product_id": "SHARD_HIDEONLEAF",
+          "sharpe_like": 0.5666524228670543,
+          "total_net_profit": 78159.52375
+        },
+        "pure_market_making": {
+          "buy_and_hold": -59149.682499999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.9310344827586207,
+          "max_drawdown": 2740.9037499999986,
+          "mean_net_profit_ci_high": 1359.0544594594594,
+          "mean_net_profit_ci_low": 591.4743918918919,
+          "mean_net_profit_per_trade": 964.674662162162,
+          "mean_return": 0.020704175310307237,
+          "mean_return_ci_high": 0.02968455632627864,
+          "mean_return_ci_low": 0.01287228193654132,
+          "minimum_trades": 30,
+          "n_failed": 82,
+          "n_filled": 29,
+          "n_trades": 111,
+          "product_id": "SHARD_HIDEONLEAF",
+          "sharpe_like": 0.4689967275052284,
+          "total_net_profit": 107078.88749999998
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 0.0012639941131735786,
+          "mean_return_difference_ci_high": 0.004375051573301127,
+          "mean_return_difference_ci_low": -0.0016480048131931849,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 269770.00499999995
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.0010625307908044201,
+          "mean_return_difference_ci_high": 0.0035068836784505905,
+          "mean_return_difference_ci_low": -0.0012612298872146208,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 143237.88500000018
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.00918930106134399,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4594594594594595,
+            "log_loss": 1.179305053516487,
+            "macro_f1": 0.30678210678210677
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 31,
+            "momentum_following": 22,
+            "pure_market_making": 33
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.009834868599989869,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5084745762711864,
+            "log_loss": 1.040269945418594,
+            "macro_f1": 0.2247191011235955
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 7,
+            "pure_market_making": 20
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.009655603066377033,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5362318840579711,
+            "log_loss": 1.0126748313200538,
+            "macro_f1": 0.23270440251572325
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 21,
+            "momentum_following": 14,
+            "pure_market_making": 21
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.009655603066377033,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6486486486486487,
+            "log_loss": 0.935954540313609,
+            "macro_f1": 0.5227272727272727
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 24,
+            "momentum_following": 13,
+            "pure_market_making": 22
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.5217391304347826,
+        "log_loss": 16.518545232348597,
+        "macro_f1": 0.22857142857142856
+      },
+      "model_metrics": {
+        "accuracy": 0.5398550724637681,
+        "log_loss": 1.04268007276887,
+        "macro_f1": 0.3421575469942304
+      },
+      "prediction_count": 276,
+      "product_id": "KISMET_FEATHER",
+      "rank": 8,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -449370.13124999986,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.95,
+          "max_drawdown": 15649.916249999864,
+          "mean_net_profit_ci_high": 6736.379856770825,
+          "mean_net_profit_ci_low": 2382.0901822916658,
+          "mean_net_profit_per_trade": 4379.708476562498,
+          "mean_return": 0.0033395525846605253,
+          "mean_return_ci_high": 0.005032643887362562,
+          "mean_return_ci_low": 0.0018313560681102196,
+          "minimum_trades": 30,
+          "n_failed": 76,
+          "n_filled": 20,
+          "n_trades": 96,
+          "product_id": "KISMET_FEATHER",
+          "sharpe_like": 0.41559792876149676,
+          "total_net_profit": 420452.0137499998
+        },
+        "momentum_following": {
+          "buy_and_hold": -449370.13124999986,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.9090909090909091,
+          "max_drawdown": 67254.12125000014,
+          "mean_net_profit_ci_high": 5969.300624999994,
+          "mean_net_profit_ci_low": -1029.0086607143,
+          "mean_net_profit_per_trade": 2690.7501562499974,
+          "mean_return": 0.0020755584714869466,
+          "mean_return_ci_high": 0.004474682894050833,
+          "mean_return_ci_low": -0.00044500059126519043,
+          "minimum_trades": 30,
+          "n_failed": 45,
+          "n_filled": 11,
+          "n_trades": 56,
+          "product_id": "KISMET_FEATHER",
+          "sharpe_like": 0.19615976656512407,
+          "total_net_profit": 150682.00874999986
+        },
+        "pure_market_making": {
+          "buy_and_hold": -449370.13124999986,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.8888888888888888,
+          "max_drawdown": 67254.12125000014,
+          "mean_net_profit_ci_high": 5288.302526041668,
+          "mean_net_profit_ci_low": 451.4175390624964,
+          "mean_net_profit_per_trade": 2887.647174479163,
+          "mean_return": 0.002277021793856105,
+          "mean_return_ci_high": 0.004163871314024763,
+          "mean_return_ci_low": 0.0005598750984206387,
+          "minimum_trades": 30,
+          "n_failed": 78,
+          "n_filled": 18,
+          "n_trades": 96,
+          "product_id": "KISMET_FEATHER",
+          "sharpe_like": 0.23751682550495123,
+          "total_net_profit": 277214.1287499996
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 0.0004977893719697196,
+          "mean_return_difference_ci_high": 0.004365177813807529,
+          "mean_return_difference_ci_low": -0.0034352573075597994,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 45.17875000000032
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.0006964332974425105,
+          "mean_return_difference_ci_high": 0.004143953007678974,
+          "mean_return_difference_ci_low": -0.003024765981969688,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 6.645000000000323
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.008966619318181736,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5,
+            "log_loss": 1.0285197060328515,
+            "macro_f1": 0.44034425364348634
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 14,
+            "momentum_following": 13,
+            "pure_market_making": 15
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.008966619318181736,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5084745762711864,
+            "log_loss": 0.9019401958569234,
+            "macro_f1": 0.4553649167733675
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 14,
+            "momentum_following": 8,
+            "pure_market_making": 15
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.009023354564755677,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4927536231884058,
+            "log_loss": 0.927787985208758,
+            "macro_f1": 0.40667859272510437
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 16,
+            "momentum_following": 15,
+            "pure_market_making": 23
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.009040458288578712,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5945945945945946,
+            "log_loss": 0.8442171630661355,
+            "macro_f1": 0.5240192403798102
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 18,
+            "momentum_following": 12,
+            "pure_market_making": 18
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.4855072463768116,
+        "log_loss": 17.7699501741932,
+        "macro_f1": 0.21788617886178863
+      },
+      "model_metrics": {
+        "accuracy": 0.5253623188405797,
+        "log_loss": 0.9268636624937971,
+        "macro_f1": 0.46625208516394073
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_SNOW_BLOCK",
+      "rank": 9,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -84.60499999999968,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6486486486486487,
+          "max_drawdown": 12.55750000000019,
+          "mean_net_profit_ci_high": 3.894233870967739,
+          "mean_net_profit_ci_low": 0.9132056451612881,
+          "mean_net_profit_per_trade": 2.288407258064511,
+          "mean_return": 0.004139438634610186,
+          "mean_return_ci_high": 0.006914760047793526,
+          "mean_return_ci_low": 0.0015537440499917606,
+          "minimum_trades": 30,
+          "n_failed": 25,
+          "n_filled": 37,
+          "n_trades": 62,
+          "product_id": "ENCHANTED_SNOW_BLOCK",
+          "sharpe_like": 0.37150568587118693,
+          "total_net_profit": 141.88124999999968
+        },
+        "momentum_following": {
+          "buy_and_hold": -84.60499999999968,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6296296296296297,
+          "max_drawdown": 19.86625000000035,
+          "mean_net_profit_ci_high": 3.7771093749999896,
+          "mean_net_profit_ci_low": 0.4793749999999896,
+          "mean_net_profit_per_trade": 2.0146354166666534,
+          "mean_return": 0.0036416492626404665,
+          "mean_return_ci_high": 0.006838901889658505,
+          "mean_return_ci_low": 0.0008170956027811456,
+          "minimum_trades": 30,
+          "n_failed": 21,
+          "n_filled": 27,
+          "n_trades": 48,
+          "product_id": "ENCHANTED_SNOW_BLOCK",
+          "sharpe_like": 0.3429773289151863,
+          "total_net_profit": 96.70249999999936
+        },
+        "pure_market_making": {
+          "buy_and_hold": -84.60499999999968,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6190476190476191,
+          "max_drawdown": 28.786250000000322,
+          "mean_net_profit_ci_high": 3.2987499999999943,
+          "mean_net_profit_ci_low": 0.6629225352112614,
+          "mean_net_profit_per_trade": 1.9047359154929486,
+          "mean_return": 0.0034430053371676756,
+          "mean_return_ci_high": 0.0058795221301944445,
+          "mean_return_ci_low": 0.0011916287161969248,
+          "minimum_trades": 30,
+          "n_failed": 29,
+          "n_filled": 42,
+          "n_trades": 71,
+          "product_id": "ENCHANTED_SNOW_BLOCK",
+          "sharpe_like": 0.3284658310797069,
+          "total_net_profit": 135.23624999999936
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 0.0005587023715900082,
+          "mean_return_difference_ci_high": 0.002788583244587745,
+          "mean_return_difference_ci_low": -0.001964353612151682,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 3092.9387499999993
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.0,
+          "mean_return_difference_ci_high": 0.0021308826043803545,
+          "mean_return_difference_ci_low": -0.002135845929373879,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 0.0
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.009324211194827028,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6621621621621622,
+            "log_loss": 0.9300604969232787,
+            "macro_f1": 0.3142857142857143
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 27,
+            "momentum_following": 14,
+            "pure_market_making": 27
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.008893951975404404,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.3559322033898305,
+            "log_loss": 1.1279419715612355,
+            "macro_f1": 0.17500000000000002
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 26,
+            "momentum_following": 11,
+            "pure_market_making": 26
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.007960139609682813,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.40625,
+            "log_loss": 1.1630854255166116,
+            "macro_f1": 0.32834757834757833
+          },
+          "test_end_timestamp": 1787932800000,
+          "test_rows": 64,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 33,
+            "momentum_following": 16,
+            "pure_market_making": 33
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.008678070923110525,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.44594594594594594,
+            "log_loss": 1.0213369713037557,
+            "macro_f1": 0.205607476635514
+          },
+          "test_end_timestamp": 1788580800000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787976000000,
+          "trade_counts": {
+            "ml_gated": 45,
+            "momentum_following": 29,
+            "pure_market_making": 45
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787896800000,
+          "validation_rows": 64,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.4612546125461255,
+        "log_loss": 18.607606471058926,
+        "macro_f1": 0.21043771043771042
+      },
+      "model_metrics": {
+        "accuracy": 0.47601476014760147,
+        "log_loss": 1.0530976243689174,
+        "macro_f1": 0.2681929458048861
+      },
+      "prediction_count": 271,
+      "product_id": "COMPOST",
+      "rank": 10,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -3181.289999999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.88,
+          "max_drawdown": 77.62249999999892,
+          "mean_net_profit_ci_high": 65.20909351145043,
+          "mean_net_profit_ci_low": 24.729179389312957,
+          "mean_net_profit_per_trade": 43.015677480916025,
+          "mean_return": 0.0031409048676019563,
+          "mean_return_ci_high": 0.004746417257761694,
+          "mean_return_ci_low": 0.00176376626483353,
+          "minimum_trades": 30,
+          "n_failed": 106,
+          "n_filled": 25,
+          "n_trades": 131,
+          "product_id": "COMPOST",
+          "sharpe_like": 0.36677000536676774,
+          "total_net_profit": 5635.053749999999
+        },
+        "momentum_following": {
+          "buy_and_hold": -3181.289999999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.8571428571428571,
+          "max_drawdown": 55.126250000000255,
+          "mean_net_profit_ci_high": 64.8678571428571,
+          "mean_net_profit_ci_low": 14.258767857142825,
+          "mean_net_profit_per_trade": 36.31592857142857,
+          "mean_return": 0.002582202496011948,
+          "mean_return_ci_high": 0.004703742247120276,
+          "mean_return_ci_low": 0.0009368622653150779,
+          "minimum_trades": 30,
+          "n_failed": 56,
+          "n_filled": 14,
+          "n_trades": 70,
+          "product_id": "COMPOST",
+          "sharpe_like": 0.32772236875633504,
+          "total_net_profit": 2542.115
+        },
+        "pure_market_making": {
+          "buy_and_hold": -3181.289999999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.88,
+          "max_drawdown": 77.62249999999892,
+          "mean_net_profit_ci_high": 63.083673664122124,
+          "mean_net_profit_ci_low": 23.762843511450388,
+          "mean_net_profit_per_trade": 43.015677480916025,
+          "mean_return": 0.0031409048676019563,
+          "mean_return_ci_high": 0.004687649666998348,
+          "mean_return_ci_low": 0.00176248527548514,
+          "minimum_trades": 30,
+          "n_failed": 106,
+          "n_filled": 25,
+          "n_trades": 131,
+          "product_id": "COMPOST",
+          "sharpe_like": 0.36677000536676774,
+          "total_net_profit": 5635.053749999999
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.0009697148839719824,
+          "mean_return_difference_ci_high": 0.0032511190807546224,
+          "mean_return_difference_ci_low": -0.005726053475159654,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 72638.35000000015
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -6.874170461790763e-05,
+          "mean_return_difference_ci_high": 0.0031457651090037978,
+          "mean_return_difference_ci_low": -0.003269948286572789,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -15287.40000000014
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.023703354505165457,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6891891891891891,
+            "log_loss": 0.898637127460066,
+            "macro_f1": 0.27199999999999996
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 23,
+            "momentum_following": 14,
+            "pure_market_making": 23
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.024970790609219393,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5084745762711864,
+            "log_loss": 1.0302882629352523,
+            "macro_f1": 0.2247191011235955
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 16,
+            "momentum_following": 9,
+            "pure_market_making": 16
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.023471916103206703,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.36231884057971014,
+            "log_loss": 1.0851041549295404,
+            "macro_f1": 0.1773049645390071
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 25,
+            "momentum_following": 15,
+            "pure_market_making": 25
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.023703354505165457,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4189189189189189,
+            "log_loss": 1.178068449961969,
+            "macro_f1": 0.38832695082695085
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 26,
+            "momentum_following": 14,
+            "pure_market_making": 28
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.48188405797101447,
+        "log_loss": 17.895090668377662,
+        "macro_f1": 0.21678891605541972
+      },
+      "model_metrics": {
+        "accuracy": 0.4963768115942029,
+        "log_loss": 1.048316691784597,
+        "macro_f1": 0.3118660457161749
+      },
+      "prediction_count": 276,
+      "product_id": "SUMMONING_EYE",
+      "rank": 11,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -668589.6074999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.78125,
+          "max_drawdown": 44093.868749999994,
+          "mean_net_profit_ci_high": 6583.009541666665,
+          "mean_net_profit_ci_low": 867.63779166666,
+          "mean_net_profit_per_trade": 3561.558319444444,
+          "mean_return": 0.0028963247034165325,
+          "mean_return_ci_high": 0.0054655209283489894,
+          "mean_return_ci_low": 0.0005521280189464602,
+          "minimum_trades": 30,
+          "n_failed": 58,
+          "n_filled": 32,
+          "n_trades": 90,
+          "product_id": "SUMMONING_EYE",
+          "sharpe_like": 0.25225971882063347,
+          "total_net_profit": 320540.24874999997
+        },
+        "momentum_following": {
+          "buy_and_hold": -668589.6074999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6875,
+          "max_drawdown": 37428.56874999995,
+          "mean_net_profit_ci_high": 9532.562572115383,
+          "mean_net_profit_ci_low": 500.1194230769219,
+          "mean_net_profit_per_trade": 4767.344206730766,
+          "mean_return": 0.003866039587388515,
+          "mean_return_ci_high": 0.0077765604487585885,
+          "mean_return_ci_low": 0.000451381527564444,
+          "minimum_trades": 30,
+          "n_failed": 36,
+          "n_filled": 16,
+          "n_trades": 52,
+          "product_id": "SUMMONING_EYE",
+          "sharpe_like": 0.2806216483411454,
+          "total_net_profit": 247901.89874999982
+        },
+        "pure_market_making": {
+          "buy_and_hold": -668589.6074999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.78125,
+          "max_drawdown": 44093.868749999994,
+          "mean_net_profit_ci_high": 6594.470991847821,
+          "mean_net_profit_ci_low": 1168.3729755434813,
+          "mean_net_profit_per_trade": 3650.3005298913054,
+          "mean_return": 0.00296506640803444,
+          "mean_return_ci_high": 0.005257049423505751,
+          "mean_return_ci_low": 0.000840452859395189,
+          "minimum_trades": 30,
+          "n_failed": 60,
+          "n_filled": 32,
+          "n_trades": 92,
+          "product_id": "SUMMONING_EYE",
+          "sharpe_like": 0.26590553321203464,
+          "total_net_profit": 335827.6487500001
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.0005917195718541596,
+          "mean_return_difference_ci_high": 0.0018187473339822842,
+          "mean_return_difference_ci_low": -0.003118459137585816,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 666.073750000036
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 7.708849211134376e-05,
+          "mean_return_difference_ci_high": 0.002210392387085792,
+          "mean_return_difference_ci_low": -0.0019539482035060805,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 0.0
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.006154827077578278,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.36486486486486486,
+            "log_loss": 1.2506932756557425,
+            "macro_f1": 0.35862416953998827
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 15,
+            "momentum_following": 13,
+            "pure_market_making": 18
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.007022220282089215,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4745762711864407,
+            "log_loss": 1.0682746395526526,
+            "macro_f1": 0.21455938697318008
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 34,
+            "momentum_following": 22,
+            "pure_market_making": 34
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.007317521241347687,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6811594202898551,
+            "log_loss": 0.905237888599501,
+            "macro_f1": 0.4956353261795265
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 16,
+            "pure_market_making": 21
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.007335678938043207,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.33783783783783783,
+            "log_loss": 1.1986329972296397,
+            "macro_f1": 0.22175536881419236
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 17,
+            "momentum_following": 11,
+            "pure_market_making": 17
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.4673913043478261,
+        "log_loss": 18.395652645115504,
+        "macro_f1": 0.2123456790123457
+      },
+      "model_metrics": {
+        "accuracy": 0.4601449275362319,
+        "log_loss": 1.1113759501467055,
+        "macro_f1": 0.3684493140877303
+      },
+      "prediction_count": 276,
+      "product_id": "GRIFFIN_FEATHER",
+      "rank": 12,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -86041.76624999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6363636363636364,
+          "max_drawdown": 4429.87249999999,
+          "mean_net_profit_ci_high": 721.7774273255833,
+          "mean_net_profit_ci_low": 80.25658430232602,
+          "mean_net_profit_per_trade": 379.9465261627916,
+          "mean_return": 0.0017344910725052352,
+          "mean_return_ci_high": 0.003283442595655635,
+          "mean_return_ci_low": 0.0003084882439055373,
+          "minimum_trades": 30,
+          "n_failed": 64,
+          "n_filled": 22,
+          "n_trades": 86,
+          "product_id": "GRIFFIN_FEATHER",
+          "sharpe_like": 0.24478151400701523,
+          "total_net_profit": 32675.40125000008
+        },
+        "momentum_following": {
+          "buy_and_hold": -86041.76624999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6923076923076923,
+          "max_drawdown": 3542.311249999966,
+          "mean_net_profit_ci_high": 963.1049193548401,
+          "mean_net_profit_ci_low": 129.6708669354856,
+          "mean_net_profit_per_trade": 516.2794758064523,
+          "mean_return": 0.002326210644359395,
+          "mean_return_ci_high": 0.0044716239943996365,
+          "mean_return_ci_low": 0.0005596253442363636,
+          "minimum_trades": 30,
+          "n_failed": 49,
+          "n_filled": 13,
+          "n_trades": 62,
+          "product_id": "GRIFFIN_FEATHER",
+          "sharpe_like": 0.2955446839078443,
+          "total_net_profit": 32009.327500000043
+        },
+        "pure_market_making": {
+          "buy_and_hold": -86041.76624999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6363636363636364,
+          "max_drawdown": 4429.87249999999,
+          "mean_net_profit_ci_high": 690.9967361111128,
+          "mean_net_profit_ci_low": 84.77462500000068,
+          "mean_net_profit_per_trade": 363.0600138888898,
+          "mean_return": 0.0016574025803938915,
+          "mean_return_ci_high": 0.003224579110281593,
+          "mean_return_ci_low": 0.0003995619228451423,
+          "minimum_trades": 30,
+          "n_failed": 68,
+          "n_filled": 22,
+          "n_trades": 90,
+          "product_id": "GRIFFIN_FEATHER",
+          "sharpe_like": 0.23902086552409293,
+          "total_net_profit": 32675.40125000008
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.0005388643604009597,
+          "mean_return_difference_ci_high": 0.0015716751663553284,
+          "mean_return_difference_ci_low": -0.002746136384697506,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 4833.857500000002
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.0,
+          "mean_return_difference_ci_high": 0.0017994430001318014,
+          "mean_return_difference_ci_low": -0.0016240693845823951,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 0.0
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.007243712126345068,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6486486486486487,
+            "log_loss": 0.9100435463002767,
+            "macro_f1": 0.26229508196721313
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 19,
+            "momentum_following": 6,
+            "pure_market_making": 19
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.007613153601605024,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4745762711864407,
+            "log_loss": 1.0491046431054463,
+            "macro_f1": 0.21455938697318008
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 17,
+            "momentum_following": 9,
+            "pure_market_making": 17
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.007270928885296226,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5217391304347826,
+            "log_loss": 0.9812268232463879,
+            "macro_f1": 0.2577436771810173
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 21,
+            "momentum_following": 13,
+            "pure_market_making": 21
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.007576475487402271,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5405405405405406,
+            "log_loss": 0.9998561535636991,
+            "macro_f1": 0.23391812865497075
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 26,
+            "momentum_following": 17,
+            "pure_market_making": 26
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.5615942028985508,
+        "log_loss": 15.141999796319531,
+        "macro_f1": 0.2397525135344161
+      },
+      "model_metrics": {
+        "accuracy": 0.5507246376811594,
+        "log_loss": 0.9816463860041901,
+        "macro_f1": 0.2492084241103849
+      },
+      "prediction_count": 276,
+      "product_id": "TARANTULA_SILK",
+      "rank": 13,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -95630.34374999997,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6923076923076923,
+          "max_drawdown": 1799.8925000000008,
+          "mean_net_profit_ci_high": 567.018870481928,
+          "mean_net_profit_ci_low": 51.47423192771124,
+          "mean_net_profit_per_trade": 278.09307228915696,
+          "mean_return": 0.0013306877537535616,
+          "mean_return_ci_high": 0.002592323214493628,
+          "mean_return_ci_low": 0.00022570868028222386,
+          "minimum_trades": 30,
+          "n_failed": 70,
+          "n_filled": 13,
+          "n_trades": 83,
+          "product_id": "TARANTULA_SILK",
+          "sharpe_like": 0.23208529606665254,
+          "total_net_profit": 23081.725000000028
+        },
+        "momentum_following": {
+          "buy_and_hold": -95630.34374999997,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6666666666666666,
+          "max_drawdown": 1102.9149999999881,
+          "mean_net_profit_ci_high": 827.5114722222226,
+          "mean_net_profit_ci_low": 59.73244444444403,
+          "mean_net_profit_per_trade": 405.50816666666725,
+          "mean_return": 0.0018695521141545214,
+          "mean_return_ci_high": 0.003807252180011661,
+          "mean_return_ci_low": 0.0002696120985457491,
+          "minimum_trades": 30,
+          "n_failed": 36,
+          "n_filled": 9,
+          "n_trades": 45,
+          "product_id": "TARANTULA_SILK",
+          "sharpe_like": 0.30197182638155096,
+          "total_net_profit": 18247.867500000026
+        },
+        "pure_market_making": {
+          "buy_and_hold": -95630.34374999997,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6923076923076923,
+          "max_drawdown": 1799.8925000000008,
+          "mean_net_profit_ci_high": 554.46953313253,
+          "mean_net_profit_ci_low": 54.460617469879296,
+          "mean_net_profit_per_trade": 278.09307228915696,
+          "mean_return": 0.0013306877537535616,
+          "mean_return_ci_high": 0.002713931667403043,
+          "mean_return_ci_low": 0.0002882877201482876,
+          "minimum_trades": 30,
+          "n_failed": 70,
+          "n_filled": 13,
+          "n_trades": 83,
+          "product_id": "TARANTULA_SILK",
+          "sharpe_like": 0.23208529606665254,
+          "total_net_profit": 23081.725000000028
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.004986777583268177,
+          "mean_return_difference_ci_high": 0.0004800361488957361,
+          "mean_return_difference_ci_low": -0.011204359083034712,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -39078.40999999994
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -0.0017728111287915475,
+          "mean_return_difference_ci_high": 0.0018131711063800885,
+          "mean_return_difference_ci_low": -0.005499586808637736,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -40592.04999999998
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.02110829823119676,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5142857142857142,
+            "log_loss": 1.0435400375843522,
+            "macro_f1": 0.40488738314825273
+          },
+          "test_end_timestamp": 1785945600000,
+          "test_rows": 70,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 22,
+            "momentum_following": 13,
+            "pure_market_making": 25
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.02068289372632456,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5932203389830508,
+            "log_loss": 0.871104844988088,
+            "macro_f1": 0.24822695035460993
+          },
+          "test_end_timestamp": 1786730400000,
+          "test_rows": 59,
+          "test_start_timestamp": 1786068000000,
+          "trade_counts": {
+            "ml_gated": 29,
+            "momentum_following": 10,
+            "pure_market_making": 29
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785909600000,
+          "validation_rows": 70,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.02214021481672891,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5942028985507246,
+            "log_loss": 0.9701990746873239,
+            "macro_f1": 0.4506431308155446
+          },
+          "test_end_timestamp": 1787932800000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786773600000,
+          "trade_counts": {
+            "ml_gated": 29,
+            "momentum_following": 16,
+            "pure_market_making": 33
+          },
+          "train_end_timestamp": 1785873600000,
+          "train_rows": 466,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786694400000,
+          "validation_rows": 59,
+          "validation_start_timestamp": 1785952800000
+        },
+        {
+          "flat_band_pct": 0.02110829823119676,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6621621621621622,
+            "log_loss": 0.8478504878159289,
+            "macro_f1": 0.48733577136665307
+          },
+          "test_end_timestamp": 1788580800000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787976000000,
+          "trade_counts": {
+            "ml_gated": 42,
+            "momentum_following": 27,
+            "pure_market_making": 42
+          },
+          "train_end_timestamp": 1786586400000,
+          "train_rows": 531,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787896800000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1786737600000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.5257352941176471,
+        "log_loss": 16.380522628468675,
+        "macro_f1": 0.229718875502008
+      },
+      "model_metrics": {
+        "accuracy": 0.5919117647058824,
+        "log_loss": 0.9342928703566397,
+        "macro_f1": 0.4200076225692924
+      },
+      "prediction_count": 272,
+      "product_id": "CRYSTAL_FRAGMENT",
+      "rank": 14,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -3778.2562499999767,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.47058823529411764,
+          "max_drawdown": 3721.947500000024,
+          "mean_net_profit_ci_high": 670.9305635245905,
+          "mean_net_profit_ci_low": 0.9493442622949789,
+          "mean_net_profit_per_trade": 278.3368954918035,
+          "mean_return": 0.0017755640875660834,
+          "mean_return_ci_high": 0.004338219124250789,
+          "mean_return_ci_low": -1.5085028011416548e-05,
+          "minimum_trades": 30,
+          "n_failed": 105,
+          "n_filled": 17,
+          "n_trades": 122,
+          "product_id": "CRYSTAL_FRAGMENT",
+          "sharpe_like": 0.14414530587987096,
+          "total_net_profit": 33957.10125000003
+        },
+        "momentum_following": {
+          "buy_and_hold": -3778.2562499999767,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.8571428571428571,
+          "max_drawdown": 13.510000000023865,
+          "mean_net_profit_ci_high": 2129.0204734848476,
+          "mean_net_profit_ci_low": 301.1264583333327,
+          "mean_net_profit_per_trade": 1106.5986553030298,
+          "mean_return": 0.00676234167083426,
+          "mean_return_ci_high": 0.012589589307702955,
+          "mean_return_ci_low": 0.0018397964024506358,
+          "minimum_trades": 30,
+          "n_failed": 59,
+          "n_filled": 7,
+          "n_trades": 66,
+          "product_id": "CRYSTAL_FRAGMENT",
+          "sharpe_like": 0.28855052554058847,
+          "total_net_profit": 73035.51124999997
+        },
+        "pure_market_making": {
+          "buy_and_hold": -3778.2562499999767,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.5555555555555556,
+          "max_drawdown": 3525.370000000039,
+          "mean_net_profit_ci_high": 1130.7335852713188,
+          "mean_net_profit_ci_low": 140.02348837209308,
+          "mean_net_profit_per_trade": 577.9003972868218,
+          "mean_return": 0.003548375216357631,
+          "mean_return_ci_high": 0.006807472562340332,
+          "mean_return_ci_low": 0.0009501831388676792,
+          "minimum_trades": 30,
+          "n_failed": 111,
+          "n_filled": 18,
+          "n_trades": 129,
+          "product_id": "CRYSTAL_FRAGMENT",
+          "sharpe_like": 0.20235862232201093,
+          "total_net_profit": 74549.15125000001
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 1.6324248386544258e-05,
+          "mean_return_difference_ci_high": 0.000533523774275016,
+          "mean_return_difference_ci_low": -0.0005257087654739552,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 631.9874999999647
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 6.504467812158884e-05,
+          "mean_return_difference_ci_high": 0.0005555295482274869,
+          "mean_return_difference_ci_low": -0.00040002977957973653,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 572.161249999971
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 5,
+      "folds": [
+        {
+          "flat_band_pct": 0.0016825889682123309,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5,
+            "log_loss": 1.007645207819921,
+            "macro_f1": 0.2222222222222222
+          },
+          "test_end_timestamp": 1785319200000,
+          "test_rows": 74,
+          "test_start_timestamp": 1784714400000,
+          "trade_counts": {
+            "ml_gated": 33,
+            "momentum_following": 22,
+            "pure_market_making": 33
+          },
+          "train_end_timestamp": 1783951200000,
+          "train_rows": 335,
+          "train_start_timestamp": 1781229600000,
+          "validation_end_timestamp": 1784635200000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1784030400000
+        },
+        {
+          "flat_band_pct": 0.0016197310044776514,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4189189189189189,
+            "log_loss": 1.1304141438017838,
+            "macro_f1": 0.37924916152764254
+          },
+          "test_end_timestamp": 1785967200000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785362400000,
+          "trade_counts": {
+            "ml_gated": 27,
+            "momentum_following": 18,
+            "pure_market_making": 27
+          },
+          "train_end_timestamp": 1784599200000,
+          "train_rows": 414,
+          "train_start_timestamp": 1781229600000,
+          "validation_end_timestamp": 1785283200000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1784678400000
+        },
+        {
+          "flat_band_pct": 0.0016909508747456983,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5068493150684932,
+            "log_loss": 0.9821402805117521,
+            "macro_f1": 0.4485024154589372
+          },
+          "test_end_timestamp": 1786586400000,
+          "test_rows": 73,
+          "test_start_timestamp": 1786068000000,
+          "trade_counts": {
+            "ml_gated": 25,
+            "momentum_following": 19,
+            "pure_market_making": 28
+          },
+          "train_end_timestamp": 1785247200000,
+          "train_rows": 493,
+          "train_start_timestamp": 1781229600000,
+          "validation_end_timestamp": 1785931200000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785326400000
+        },
+        {
+          "flat_band_pct": 0.0017730777355302455,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5352112676056338,
+            "log_loss": 0.9378960709057319,
+            "macro_f1": 0.35786230596042184
+          },
+          "test_end_timestamp": 1787796000000,
+          "test_rows": 71,
+          "test_start_timestamp": 1786701600000,
+          "trade_counts": {
+            "ml_gated": 28,
+            "momentum_following": 17,
+            "pure_market_making": 29
+          },
+          "train_end_timestamp": 1785895200000,
+          "train_rows": 572,
+          "train_start_timestamp": 1781229600000,
+          "validation_end_timestamp": 1786579200000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785974400000
+        },
+        {
+          "flat_band_pct": 0.0017730777355302455,
+          "fold": 5,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.527027027027027,
+            "log_loss": 0.9297557831057369,
+            "macro_f1": 0.41614221446154215
+          },
+          "test_end_timestamp": 1788508800000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787904000000,
+          "trade_counts": {
+            "ml_gated": 19,
+            "momentum_following": 16,
+            "pure_market_making": 24
+          },
+          "train_end_timestamp": 1786543200000,
+          "train_rows": 651,
+          "train_start_timestamp": 1781229600000,
+          "validation_end_timestamp": 1787191200000,
+          "validation_rows": 73,
+          "validation_start_timestamp": 1786672800000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.48360655737704916,
+        "log_loss": 17.835597646552312,
+        "macro_f1": 0.21731123388581952
+      },
+      "model_metrics": {
+        "accuracy": 0.4972677595628415,
+        "log_loss": 0.9981015887472561,
+        "macro_f1": 0.398232901093313
+      },
+      "prediction_count": 366,
+      "product_id": "ENCHANTED_CLAY_BLOCK",
+      "rank": 15,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -10259.762499999983,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.5454545454545454,
+          "max_drawdown": 1302.9549999999858,
+          "mean_net_profit_ci_high": 40.170549242423824,
+          "mean_net_profit_ci_low": -11.743020833333217,
+          "mean_net_profit_per_trade": 12.855928030302882,
+          "mean_return": 0.0001733228508292932,
+          "mean_return_ci_high": 0.0005486864749793759,
+          "mean_return_ci_low": -0.0001662999817542529,
+          "minimum_trades": 30,
+          "n_failed": 99,
+          "n_filled": 33,
+          "n_trades": 132,
+          "product_id": "ENCHANTED_CLAY_BLOCK",
+          "sharpe_like": 0.0849244505665284,
+          "total_net_profit": 1696.9824999999805
+        },
+        "momentum_following": {
+          "buy_and_hold": -10259.762499999983,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6153846153846154,
+          "max_drawdown": 796.6562499999801,
+          "mean_net_profit_ci_high": 42.47277173913063,
+          "mean_net_profit_ci_low": -18.99947010869526,
+          "mean_net_profit_per_trade": 11.576032608695824,
+          "mean_return": 0.00015699860244274894,
+          "mean_return_ci_high": 0.0005795221415347384,
+          "mean_return_ci_low": -0.0002119689400552906,
+          "minimum_trades": 30,
+          "n_failed": 66,
+          "n_filled": 26,
+          "n_trades": 92,
+          "product_id": "ENCHANTED_CLAY_BLOCK",
+          "sharpe_like": 0.07783854468681176,
+          "total_net_profit": 1064.9950000000158
+        },
+        "pure_market_making": {
+          "buy_and_hold": -10259.762499999983,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.53125,
+          "max_drawdown": 1356.0649999999773,
+          "mean_net_profit_ci_high": 32.73138297872357,
+          "mean_net_profit_ci_low": -13.303058510637575,
+          "mean_net_profit_per_trade": 7.977455673758933,
+          "mean_return": 0.00010827817270770436,
+          "mean_return_ci_high": 0.00043863151698291436,
+          "mean_return_ci_low": -0.0001764320087651752,
+          "minimum_trades": 30,
+          "n_failed": 109,
+          "n_filled": 32,
+          "n_trades": 141,
+          "product_id": "ENCHANTED_CLAY_BLOCK",
+          "sharpe_like": 0.05714570635097317,
+          "total_net_profit": 1124.8212500000095
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -6.726638799373418e-05,
+          "mean_return_difference_ci_high": 0.00020632916736775575,
+          "mean_return_difference_ci_low": -0.000370631705678413,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -776.8999999999542
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.00014386831194859446,
+          "mean_return_difference_ci_high": 0.0004162402197015668,
+          "mean_return_difference_ci_low": -0.00014388419195813504,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 3163.156249999988
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.0017316621050735609,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6351351351351351,
+            "log_loss": 0.8097144067538757,
+            "macro_f1": 0.6380521828984759
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 15,
+            "momentum_following": 13,
+            "pure_market_making": 21
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.0014672254965818392,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.3050847457627119,
+            "log_loss": 1.2687409196685724,
+            "macro_f1": 0.21598877980364653
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 23,
+            "momentum_following": 12,
+            "pure_market_making": 24
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0014413851172896605,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.8985507246376812,
+            "log_loss": 0.7339628249083038,
+            "macro_f1": 0.3155216284987277
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 11,
+            "momentum_following": 10,
+            "pure_market_making": 11
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.001326796151776107,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.8378378378378378,
+            "log_loss": 0.7409739459032973,
+            "macro_f1": 0.5388171528774112
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 33,
+            "momentum_following": 26,
+            "pure_market_making": 34
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.717391304347826,
+        "log_loss": 9.760958546387796,
+        "macro_f1": 0.27848101265822783
+      },
+      "model_metrics": {
+        "accuracy": 0.6847826086956522,
+        "log_loss": 0.8704713307092385,
+        "macro_f1": 0.5344940149344519
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_SULPHUR_CUBE",
+      "rank": 16,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -23834.476249999978,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.5833333333333334,
+          "max_drawdown": 1476.992499999984,
+          "mean_net_profit_ci_high": 62.23495426829278,
+          "mean_net_profit_ci_low": -33.03278963414625,
+          "mean_net_profit_per_trade": 12.1077591463415,
+          "mean_return": 4.8848326006010535e-05,
+          "mean_return_ci_high": 0.00024752332805605626,
+          "mean_return_ci_low": -0.0001337887938148011,
+          "minimum_trades": 30,
+          "n_failed": 70,
+          "n_filled": 12,
+          "n_trades": 82,
+          "product_id": "ENCHANTED_SULPHUR_CUBE",
+          "sharpe_like": 0.05566329341441719,
+          "total_net_profit": 992.836250000003
+        },
+        "momentum_following": {
+          "buy_and_hold": -23834.476249999978,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.6363636363636364,
+          "max_drawdown": 887.9174999999832,
+          "mean_net_profit_ci_high": 92.4544262295073,
+          "mean_net_profit_ci_low": -21.5049385245905,
+          "mean_net_profit_per_trade": 29.012069672130444,
+          "mean_return": 0.00011611471399974471,
+          "mean_return_ci_high": 0.00035770152627991747,
+          "mean_return_ci_low": -7.613677851322511e-05,
+          "minimum_trades": 30,
+          "n_failed": 50,
+          "n_filled": 11,
+          "n_trades": 61,
+          "product_id": "ENCHANTED_SULPHUR_CUBE",
+          "sharpe_like": 0.13141180074517486,
+          "total_net_profit": 1769.7362499999572
+        },
+        "pure_market_making": {
+          "buy_and_hold": -23834.476249999978,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.46153846153846156,
+          "max_drawdown": 3027.1637499999724,
+          "mean_net_profit_ci_high": 24.653111111111144,
+          "mean_net_profit_ci_low": -80.88476388888918,
+          "mean_net_profit_per_trade": -24.1146666666665,
+          "mean_return": -9.501998594258394e-05,
+          "mean_return_ci_high": 9.376136071602758e-05,
+          "mean_return_ci_low": -0.00032206608664070164,
+          "minimum_trades": 30,
+          "n_failed": 77,
+          "n_filled": 13,
+          "n_trades": 90,
+          "product_id": "ENCHANTED_SULPHUR_CUBE",
+          "sharpe_like": -0.09395904430925875,
+          "total_net_profit": -2170.319999999985
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -6.785327268749237e-05,
+          "mean_return_difference_ci_high": 0.00035091735082129466,
+          "mean_return_difference_ci_low": -0.0004737342216258618,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -330.84874999999636
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -2.7680020887197095e-05,
+          "mean_return_difference_ci_high": 0.0003158320365449556,
+          "mean_return_difference_ci_low": -0.0003647801846208158,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -151.02625000000592
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.00138599040894637,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5540540540540541,
+            "log_loss": 0.973733477583777,
+            "macro_f1": 0.4216931216931217
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 37,
+            "momentum_following": 24,
+            "pure_market_making": 38
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.0014276731300842977,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4576271186440678,
+            "log_loss": 1.0430413342399152,
+            "macro_f1": 0.3695162101234208
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 23,
+            "momentum_following": 9,
+            "pure_market_making": 23
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0014382953536549563,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.463768115942029,
+            "log_loss": 1.0417675924631553,
+            "macro_f1": 0.255568283059692
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 24,
+            "momentum_following": 12,
+            "pure_market_making": 24
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.0014134129441048327,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.44594594594594594,
+            "log_loss": 1.1213260831328902,
+            "macro_f1": 0.3235010603431656
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 24,
+            "momentum_following": 19,
+            "pure_market_making": 26
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.4927536231884058,
+        "log_loss": 17.51966918582428,
+        "macro_f1": 0.22006472491909387
+      },
+      "model_metrics": {
+        "accuracy": 0.48188405797101447,
+        "log_loss": 1.045129746714298,
+        "macro_f1": 0.3908595396619348
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_MELON_BLOCK",
+      "rank": 17,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -5416.822499999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.52,
+          "max_drawdown": 1262.2050000000036,
+          "mean_net_profit_ci_high": 12.726643518518555,
+          "mean_net_profit_ci_low": -17.274212962963215,
+          "mean_net_profit_per_trade": -2.5588194444445502,
+          "mean_return": -4.96032791727929e-05,
+          "mean_return_ci_high": 0.00024756467516031343,
+          "mean_return_ci_low": -0.00033722320427317714,
+          "minimum_trades": 30,
+          "n_failed": 83,
+          "n_filled": 25,
+          "n_trades": 108,
+          "product_id": "ENCHANTED_MELON_BLOCK",
+          "sharpe_like": -0.03326322789716921,
+          "total_net_profit": -276.35250000001145
+        },
+        "momentum_following": {
+          "buy_and_hold": -5416.822499999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.631578947368421,
+          "max_drawdown": 397.5137500000136,
+          "mean_net_profit_ci_high": 15.841523437499607,
+          "mean_net_profit_ci_low": -15.37433593750033,
+          "mean_net_profit_per_trade": 0.8515039062497642,
+          "mean_return": 1.8249993514699463e-05,
+          "mean_return_ci_high": 0.00031816304819030504,
+          "mean_return_ci_low": -0.00029344102239703884,
+          "minimum_trades": 30,
+          "n_failed": 45,
+          "n_filled": 19,
+          "n_trades": 64,
+          "product_id": "ENCHANTED_MELON_BLOCK",
+          "sharpe_like": 0.013277306030998505,
+          "total_net_profit": 54.49624999998491
+        },
+        "pure_market_making": {
+          "buy_and_hold": -5416.822499999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.5833333333333334,
+          "max_drawdown": 729.9712499999964,
+          "mean_net_profit_ci_high": 8.189470720720685,
+          "mean_net_profit_ci_low": -10.640934684684723,
+          "mean_net_profit_per_trade": -1.1290653153153651,
+          "mean_return": -2.1923258285595806e-05,
+          "mean_return_ci_high": 0.00016337795515475738,
+          "mean_return_ci_low": -0.00020735567339317124,
+          "minimum_trades": 30,
+          "n_failed": 87,
+          "n_filled": 24,
+          "n_trades": 111,
+          "product_id": "ENCHANTED_MELON_BLOCK",
+          "sharpe_like": -0.02206221961848494,
+          "total_net_profit": -125.32625000000553
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 0.0005417066652242731,
+          "mean_return_difference_ci_high": 0.0012407799190094916,
+          "mean_return_difference_ci_low": -0.00013584540043946265,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 2307.896250000002
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": 0.0002113575366762499,
+          "mean_return_difference_ci_high": 0.0006971663709384069,
+          "mean_return_difference_ci_low": -0.0002843795763638397,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": 3065.966249999981
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.0015959201399188868,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.43243243243243246,
+            "log_loss": 1.004411706517523,
+            "macro_f1": 0.2012578616352201
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 22,
+            "momentum_following": 12,
+            "pure_market_making": 22
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.0014430179735334323,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5084745762711864,
+            "log_loss": 1.0745092087259303,
+            "macro_f1": 0.4462719298245614
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 23,
+            "momentum_following": 7,
+            "pure_market_making": 23
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0015239752048324213,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5362318840579711,
+            "log_loss": 0.9788723593188586,
+            "macro_f1": 0.5215450054159732
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 10,
+            "pure_market_making": 21
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.0014846145862395823,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4189189189189189,
+            "log_loss": 1.148307730234811,
+            "macro_f1": 0.41399147300786643
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 18,
+            "momentum_following": 21,
+            "pure_market_making": 31
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.40942028985507245,
+        "log_loss": 20.397900552066876,
+        "macro_f1": 0.19365895458440444
+      },
+      "model_metrics": {
+        "accuracy": 0.47101449275362317,
+        "log_loss": 1.0515922986503772,
+        "macro_f1": 0.43823186803812736
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_SLIME_BLOCK",
+      "rank": 18,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -69676.52374999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.48,
+          "max_drawdown": 3248.7962500000194,
+          "mean_net_profit_ci_high": 3.464834337349504,
+          "mean_net_profit_ci_low": -74.51316265060275,
+          "mean_net_profit_per_trade": -33.76920180722905,
+          "mean_return": -0.00026665623719837584,
+          "mean_return_ci_high": 3.227529900362689e-05,
+          "mean_return_ci_low": -0.0005753828066616796,
+          "minimum_trades": 30,
+          "n_failed": 58,
+          "n_filled": 25,
+          "n_trades": 83,
+          "product_id": "ENCHANTED_SLIME_BLOCK",
+          "sharpe_like": -0.1832596917598132,
+          "total_net_profit": -2802.8437500000114
+        },
+        "momentum_following": {
+          "buy_and_hold": -69676.52374999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.2857142857142857,
+          "max_drawdown": 5110.740000000013,
+          "mean_net_profit_ci_high": -31.977499999998695,
+          "mean_net_profit_ci_low": -181.55310000000037,
+          "mean_net_profit_per_trade": -102.21480000000027,
+          "mean_return": -0.000808362902422649,
+          "mean_return_ci_high": -0.000232444259949621,
+          "mean_return_ci_low": -0.0014670313451320693,
+          "minimum_trades": 30,
+          "n_failed": 36,
+          "n_filled": 14,
+          "n_trades": 50,
+          "product_id": "ENCHANTED_SLIME_BLOCK",
+          "sharpe_like": -0.3536019388043317,
+          "total_net_profit": -5110.740000000013
+        },
+        "pure_market_making": {
+          "buy_and_hold": -69676.52374999995,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.43333333333333335,
+          "max_drawdown": 5868.809999999991,
+          "mean_net_profit_ci_high": -16.939407216494402,
+          "mean_net_profit_ci_low": -110.52954896907202,
+          "mean_net_profit_per_trade": -60.50319587628858,
+          "mean_return": -0.00047801377387462574,
+          "mean_return_ci_high": -0.00013321531254901922,
+          "mean_return_ci_low": -0.0008813840005752194,
+          "minimum_trades": 30,
+          "n_failed": 67,
+          "n_filled": 30,
+          "n_trades": 97,
+          "product_id": "ENCHANTED_SLIME_BLOCK",
+          "sharpe_like": -0.25424600908296463,
+          "total_net_profit": -5868.809999999992
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": 0.0003545330758892855,
+          "mean_return_difference_ci_high": 0.002179840847490722,
+          "mean_return_difference_ci_low": -0.0013395641408349627,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -123387.68500000681
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -4.374930595208728e-05,
+          "mean_return_difference_ci_high": 0.001459760633115574,
+          "mean_return_difference_ci_low": -0.0015702090455640973,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -46176.603750003385
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.013944180040164534,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6081081081081081,
+            "log_loss": 0.9518764304225014,
+            "macro_f1": 0.25210084033613445
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 17,
+            "momentum_following": 9,
+            "pure_market_making": 17
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.012833928991854234,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5084745762711864,
+            "log_loss": 1.0823065881286869,
+            "macro_f1": 0.4201071997682167
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 14,
+            "momentum_following": 7,
+            "pure_market_making": 14
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.01223801287093246,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.5072463768115942,
+            "log_loss": 1.033577893741921,
+            "macro_f1": 0.4416513513794142
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 17,
+            "momentum_following": 13,
+            "pure_market_making": 20
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.012833928991854234,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.3918918918918919,
+            "log_loss": 1.2130395621046808,
+            "macro_f1": 0.4002949084916298
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 17,
+            "momentum_following": 12,
+            "pure_market_making": 13
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.5,
+        "log_loss": 17.26938819745536,
+        "macro_f1": 0.2222222222222222
+      },
+      "model_metrics": {
+        "accuracy": 0.5036231884057971,
+        "log_loss": 1.0702056044014367,
+        "macro_f1": 0.4425183398653401
+      },
+      "prediction_count": 276,
+      "product_id": "BOOSTER_COOKIE",
+      "rank": 19,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -1930140.9187499993,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.3548387096774194,
+          "max_drawdown": 1050866.6350000054,
+          "mean_net_profit_ci_high": 913.2448076922858,
+          "mean_net_profit_ci_low": -25959.160115384693,
+          "mean_net_profit_per_trade": -12120.603038461615,
+          "mean_return": -0.0010171333424434936,
+          "mean_return_ci_high": 0.00010979941800846483,
+          "mean_return_ci_low": -0.0022520340607363023,
+          "minimum_trades": 30,
+          "n_failed": 34,
+          "n_filled": 31,
+          "n_trades": 65,
+          "product_id": "BOOSTER_COOKIE",
+          "sharpe_like": -0.21827861723169695,
+          "total_net_profit": -787839.197500005
+        },
+        "momentum_following": {
+          "buy_and_hold": -1930140.9187499993,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.2631578947368421,
+          "max_drawdown": 684964.7387500018,
+          "mean_net_profit_ci_high": -2742.0960670731806,
+          "mean_net_profit_ci_low": -32127.2680182928,
+          "mean_net_profit_per_trade": -16206.134451219468,
+          "mean_return": -0.0013716664183327791,
+          "mean_return_ci_high": -0.00022691768018742435,
+          "mean_return_ci_low": -0.00279301615811051,
+          "minimum_trades": 30,
+          "n_failed": 22,
+          "n_filled": 19,
+          "n_trades": 41,
+          "product_id": "BOOSTER_COOKIE",
+          "sharpe_like": -0.31802399755437166,
+          "total_net_profit": -664451.5124999982
+        },
+        "pure_market_making": {
+          "buy_and_hold": -1930140.9187499993,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.3103448275862069,
+          "max_drawdown": 930921.7412500002,
+          "mean_net_profit_ci_high": 984.6558984374151,
+          "mean_net_profit_ci_low": -24679.58093749987,
+          "mean_net_profit_per_trade": -11588.478027343775,
+          "mean_return": -0.0009733840364914063,
+          "mean_return_ci_high": 8.274043413969892e-05,
+          "mean_return_ci_low": -0.002085485971369076,
+          "minimum_trades": 30,
+          "n_failed": 35,
+          "n_filled": 29,
+          "n_trades": 64,
+          "product_id": "BOOSTER_COOKIE",
+          "sharpe_like": -0.22190416625721657,
+          "total_net_profit": -741662.5937500016
+        }
+      }
+    },
+    {
+      "comparisons": {
+        "ml_vs_momentum_following": {
+          "mean_return_difference": -0.0007048527986457671,
+          "mean_return_difference_ci_high": 0.00036410058078373904,
+          "mean_return_difference_ci_low": -0.0017365238786526437,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -16500.09000000007
+        },
+        "ml_vs_pure_market_making": {
+          "mean_return_difference": -0.00013089666461525078,
+          "mean_return_difference_ci_high": 0.00087553107128002,
+          "mean_return_difference_ci_low": -0.0011449060183420403,
+          "statistically_negative": false,
+          "statistically_positive": false,
+          "total_net_profit_difference": -969.1287500000471
+        }
+      },
+      "features": [
+        "mid_price",
+        "spread",
+        "spread_pct",
+        "momentum_5t",
+        "momentum_20t",
+        "volatility_20t",
+        "volume_imbalance",
+        "event_days_since_last",
+        "event_days_until_next_known",
+        "event_count_30d",
+        "event_within_24h",
+        "last_event_is_content_release",
+        "last_event_is_farming_change",
+        "last_event_is_global_boost"
+      ],
+      "fold_count": 4,
+      "folds": [
+        {
+          "flat_band_pct": 0.0013960625188302396,
+          "fold": 1,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.4594594594594595,
+            "log_loss": 1.0790205641703114,
+            "macro_f1": 0.39013431013431016
+          },
+          "test_end_timestamp": 1785902400000,
+          "test_rows": 74,
+          "test_start_timestamp": 1785297600000,
+          "trade_counts": {
+            "ml_gated": 20,
+            "momentum_following": 13,
+            "pure_market_making": 20
+          },
+          "train_end_timestamp": 1784491200000,
+          "train_rows": 317,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785218400000,
+          "validation_rows": 69,
+          "validation_start_timestamp": 1784570400000
+        },
+        {
+          "flat_band_pct": 0.001407813832936289,
+          "fold": 2,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.6101694915254238,
+            "log_loss": 0.8972789174796245,
+            "macro_f1": 0.5616438356164384
+          },
+          "test_end_timestamp": 1786687200000,
+          "test_rows": 59,
+          "test_start_timestamp": 1785945600000,
+          "trade_counts": {
+            "ml_gated": 15,
+            "momentum_following": 5,
+            "pure_market_making": 15
+          },
+          "train_end_timestamp": 1785110400000,
+          "train_rows": 392,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1785866400000,
+          "validation_rows": 74,
+          "validation_start_timestamp": 1785261600000
+        },
+        {
+          "flat_band_pct": 0.0015017165277097187,
+          "fold": 3,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.43478260869565216,
+            "log_loss": 1.0874971869274763,
+            "macro_f1": 0.3926984126984127
+          },
+          "test_end_timestamp": 1787889600000,
+          "test_rows": 69,
+          "test_start_timestamp": 1786730400000,
+          "trade_counts": {
+            "ml_gated": 19,
+            "momentum_following": 18,
+            "pure_market_making": 21
+          },
+          "train_end_timestamp": 1785830400000,
+          "train_rows": 470,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1786586400000,
+          "validation_rows": 61,
+          "validation_start_timestamp": 1785909600000
+        },
+        {
+          "flat_band_pct": 0.0014697888723835004,
+          "fold": 4,
+          "majority_class": "flat",
+          "model_metrics": {
+            "accuracy": 0.44594594594594594,
+            "log_loss": 1.0959579083284603,
+            "macro_f1": 0.38155642806805595
+          },
+          "test_end_timestamp": 1788537600000,
+          "test_rows": 74,
+          "test_start_timestamp": 1787932800000,
+          "trade_counts": {
+            "ml_gated": 21,
+            "momentum_following": 13,
+            "pure_market_making": 22
+          },
+          "train_end_timestamp": 1786572000000,
+          "train_rows": 539,
+          "train_start_timestamp": 1781308800000,
+          "validation_end_timestamp": 1787796000000,
+          "validation_rows": 72,
+          "validation_start_timestamp": 1786694400000
+        }
+      ],
+      "majority_baseline_metrics": {
+        "accuracy": 0.38405797101449274,
+        "log_loss": 21.2738840113581,
+        "macro_f1": 0.1849912739965096
+      },
+      "model_metrics": {
+        "accuracy": 0.48188405797101447,
+        "log_loss": 1.0468303224427649,
+        "macro_f1": 0.4265345993097874
+      },
+      "prediction_count": 276,
+      "product_id": "ENCHANTED_DIAMOND_BLOCK",
+      "rank": 20,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -19109.14499999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.05714285714285714,
+          "max_drawdown": 29143.622500000005,
+          "mean_net_profit_ci_high": -220.00530000000128,
+          "mean_net_profit_ci_low": -513.2441666666668,
+          "mean_net_profit_per_trade": -365.37863333333365,
+          "mean_return": -0.0018023895518588648,
+          "mean_return_ci_high": -0.0011064272388083107,
+          "mean_return_ci_low": -0.002508295878199843,
+          "minimum_trades": 30,
+          "n_failed": 40,
+          "n_filled": 35,
+          "n_trades": 75,
+          "product_id": "ENCHANTED_DIAMOND_BLOCK",
+          "sharpe_like": -0.5639130484833239,
+          "total_net_profit": -27403.397500000025
+        },
+        "momentum_following": {
+          "buy_and_hold": -19109.14499999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.1875,
+          "max_drawdown": 10903.307499999959,
+          "mean_net_profit_ci_high": -87.17808673469416,
+          "mean_net_profit_ci_low": -380.2088520408159,
+          "mean_net_profit_per_trade": -222.51647959183586,
+          "mean_return": -0.0010975367532130977,
+          "mean_return_ci_high": -0.0004029776652282488,
+          "mean_return_ci_low": -0.0018587857476026807,
+          "minimum_trades": 30,
+          "n_failed": 33,
+          "n_filled": 16,
+          "n_trades": 49,
+          "product_id": "ENCHANTED_DIAMOND_BLOCK",
+          "sharpe_like": -0.40881426118487607,
+          "total_net_profit": -10903.307499999957
+        },
+        "pure_market_making": {
+          "buy_and_hold": -19109.14499999999,
+          "confidence_level": 0.95,
+          "eligible": true,
+          "hit_rate": 0.11764705882352941,
+          "max_drawdown": 28174.493749999965,
+          "mean_net_profit_ci_high": -195.99418269230787,
+          "mean_net_profit_ci_low": -486.91155448717836,
+          "mean_net_profit_per_trade": -338.90088141025615,
+          "mean_return": -0.001671492887243614,
+          "mean_return_ci_high": -0.0009709174084879083,
+          "mean_return_ci_low": -0.0024026433123965057,
+          "minimum_trades": 30,
+          "n_failed": 44,
+          "n_filled": 34,
+          "n_trades": 78,
+          "product_id": "ENCHANTED_DIAMOND_BLOCK",
+          "sharpe_like": -0.5157121676026678,
+          "total_net_profit": -26434.268749999977
+        }
+      }
+    }
+  ],
+  "sell_tax_pct": 0.0125,
+  "summary": {
+    "eligible_products": 20,
+    "majority_baseline_metrics": {
+      "accuracy": 0.5277628994822353,
+      "log_loss": 16.310491620164225,
+      "macro_f1": 0.23029878072533208
+    },
+    "ml_beats_momentum": 15,
+    "ml_beats_plain_market_making": 6,
+    "ml_significantly_beats_plain_market_making": 0,
+    "ml_significantly_loses_to_plain_market_making": 0,
+    "model_metrics": {
+      "accuracy": 0.5356186395286556,
+      "log_loss": 1.0027014019053149,
+      "macro_f1": 0.41764087596890676
+    },
+    "prediction_count": 5601,
+    "products": 20,
+    "strategy_total_net_profit": {
+      "ml_gated": 242831.78624999482,
+      "momentum_following": 4847.5862500014355,
+      "pure_market_making": 216900.05374999822
+    }
+  },
+  "walk_forward_config": {
+    "bootstrap_samples": 2000,
+    "confidence_level": 0.95,
+    "horizon_ticks": 5,
+    "initial_train_rows": 360,
+    "max_gap_ms": 10800000,
+    "min_trades": 30,
+    "purge_ticks": 5,
+    "seed": 42,
+    "step_rows": 84,
+    "test_rows": 84,
+    "validation_rows": 84
+  }
+}

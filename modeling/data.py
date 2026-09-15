@@ -87,14 +87,19 @@ def chronological_split(
     )
 
 
-def rows_to_matrix(rows: Sequence[Mapping[str, Any]]) -> tuple[list[list[float]], list[int]]:
+def rows_to_matrix(
+    rows: Sequence[Mapping[str, Any]],
+    feature_columns: Sequence[str] = MODEL_FEATURES,
+) -> tuple[list[list[float]], list[int]]:
+    if not feature_columns or len(feature_columns) != len(set(feature_columns)):
+        raise ValueError("feature_columns must be non-empty and unique")
     matrix: list[list[float]] = []
     labels: list[int] = []
     for row in rows:
         matrix.append(
             [
                 float("nan") if row[name] is None else float(row[name])
-                for name in MODEL_FEATURES
+                for name in feature_columns
             ]
         )
         try:

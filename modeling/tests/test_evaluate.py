@@ -9,6 +9,7 @@ from modeling.evaluate import (
     _strategy_trades,
     bootstrap_mean_difference_interval,
     bootstrap_mean_interval,
+    enrich_rows_without_reordering,
     materialize_gap_safe_rows,
     split_ticks_at_gaps,
     walk_forward_splits,
@@ -137,3 +138,16 @@ def test_minimum_trade_filter_excludes_item_from_ranking() -> None:
 
     assert products[0]["rank"] is None
     assert products[1]["rank"] == 1
+
+
+def test_enrichment_cannot_filter_or_reorder_evaluation_rows() -> None:
+    rows = _rows(3)
+
+    with pytest.raises(ValueError, match="preserve product, timestamp, and order"):
+        enrich_rows_without_reordering(rows, lambda values: list(reversed(values)))
+
+    enriched = enrich_rows_without_reordering(
+        rows,
+        lambda values: [dict(value, event_flag=1.0) for value in values],
+    )
+    assert [row["event_flag"] for row in enriched] == [1.0, 1.0, 1.0]

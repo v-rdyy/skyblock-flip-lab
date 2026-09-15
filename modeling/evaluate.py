@@ -8,7 +8,7 @@ import json
 import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from backtest.engine import DEFAULT_SELL_TAX_PCT, Tick, Trade
 from backtest.metrics import buy_and_hold_return, compute_leaderboard_row
@@ -27,6 +27,10 @@ from modeling.train import LightGBMBackend, ModelConfig
 
 
 STRATEGIES = ("pure_market_making", "momentum_following", "ml_gated")
+RowEnricher = Callable[
+    [Sequence[Mapping[str, Any]]],
+    list[dict[str, Any]],
+]
 
 
 @dataclass(frozen=True)
@@ -136,6 +140,25 @@ def materialize_gap_safe_rows(
     for segment in split_ticks_at_gaps(ticks, max_gap_ms):
         rows.extend(compute_rows(segment, flat_band_pct=0.0, max_gap_ms=max_gap_ms))
     return rows
+
+
+def enrich_rows_without_reordering(
+    rows: Sequence[Mapping[str, Any]],
+    row_enricher: RowEnricher | None,
+) -> list[dict[str, Any]]:
+    original = [dict(row) for row in rows]
+    if row_enricher is None:
+        return original
+    enriched = row_enricher(original)
+    original_keys = [
+        (str(row["product_id"]), int(row["timestamp"])) for row in original
+    ]
+    enriched_keys = [
+        (str(row["product_id"]), int(row["timestamp"])) for row in enriched
+    ]
+    if enriched_keys != original_keys:
+        raise ValueError("row enrichment must preserve product, timestamp, and order")
+    return [dict(row) for row in enriched]
 
 
 def bootstrap_mean_interval(
@@ -279,10 +302,15 @@ def evaluate_product(
     config: WalkForwardConfig,
     model_config: ModelConfig,
     sell_tax_pct: float = DEFAULT_SELL_TAX_PCT,
+    feature_columns: Sequence[str] = MODEL_FEATURES,
+    row_enricher: RowEnricher | None = None,
 ) -> dict[str, Any]:
-    rows = materialize_gap_safe_rows(ticks, config.max_gap_ms)
+    rows = enrich_rows_without_reordering(
+        materialize_gap_safe_rows(ticks, config.max_gap_ms),
+        row_enricher,
+    )
     folds = walk_forward_splits(rows, config)
-    backend = LightGBMBackend()
+    backend = LightGBMBackend(feature_names=feature_columns)
     all_actual: list[int] = []
     all_probabilities: list[list[float]] = []
     all_majority_probabilities: list[list[float]] = []
@@ -317,9 +345,9 @@ def evaluate_product(
             horizon_ticks=config.horizon_ticks,
             max_gap_ms=config.max_gap_ms,
         )
-        train_x, train_y = rows_to_matrix(train_rows)
-        validation_x, validation_y = rows_to_matrix(validation_rows)
-        test_x, test_y = rows_to_matrix(test_rows)
+        train_x, train_y = rows_to_matrix(train_rows, feature_columns)
+        validation_x, validation_y = rows_to_matrix(validation_rows, feature_columns)
+        test_x, test_y = rows_to_matrix(test_rows, feature_columns)
         if len(set(train_y)) != 3:
             raise ValueError(
                 f"{product_id} fold {fold.fold} training data lacks a class: "
@@ -443,7 +471,7 @@ def evaluate_product(
         comparisons[f"ml_vs_{baseline}"] = comparison
     return {
         "product_id": product_id,
-        "features": list(MODEL_FEATURES),
+        "features": list(feature_columns),
         "fold_count": len(folds),
         "prediction_count": len(all_actual),
         "model_metrics": classification_metrics(all_actual, all_probabilities),
@@ -485,6 +513,13 @@ def evaluate_all(
     config: WalkForwardConfig | None = None,
     model_config: ModelConfig | None = None,
     sell_tax_pct: float = DEFAULT_SELL_TAX_PCT,
+    feature_columns: Sequence[str] = MODEL_FEATURES,
+    row_enricher: RowEnricher | None = None,
+    experiment: str = "coflnet_long_history_seven_feature_baseline",
+    methodology_note: str = (
+        "Unchanged seven features and LightGBM approach on fixed two-hour "
+        "aggregate bars; results are not directly comparable to a 20-second horizon."
+    ),
 ) -> dict[str, Any]:
     config = config or WalkForwardConfig()
     model_config = model_config or ModelConfig(max_label_gap_ms=config.max_gap_ms)
@@ -503,6 +538,8 @@ def evaluate_all(
             config,
             model_config,
             sell_tax_pct,
+            feature_columns,
+            row_enricher,
         )
         overall_actual.extend(product.pop("_actual"))
         overall_probabilities.extend(product.pop("_probabilities"))
@@ -550,12 +587,9 @@ def evaluate_all(
         },
     }
     report = {
-        "experiment": "coflnet_long_history_seven_feature_baseline",
-        "methodology_note": (
-            "Unchanged seven features and LightGBM approach on fixed two-hour "
-            "aggregate bars; results are not directly comparable to a 20-second horizon."
-        ),
-        "feature_columns": list(MODEL_FEATURES),
+        "experiment": experiment,
+        "methodology_note": methodology_note,
+        "feature_columns": list(feature_columns),
         "walk_forward_config": asdict(config),
         "model_config": {
             "backend": "LightGBM",
