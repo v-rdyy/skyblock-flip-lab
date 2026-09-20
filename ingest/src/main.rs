@@ -3,7 +3,7 @@ mod publish;
 mod tick;
 
 use std::env;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tracing::{error, info, warn};
 
 const DEFAULT_REDIS_URL: &str = "redis://127.0.0.1:6379";
@@ -82,6 +82,8 @@ async fn main() -> anyhow::Result<()> {
         anyhow::bail!("heartbeat TTL and API failure limit must be positive");
     }
     let poll_interval = Duration::from_secs(poll_interval_seconds);
+    let mut poll_timer = tokio::time::interval(poll_interval);
+    poll_timer.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
 
     let http = reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
@@ -99,6 +101,8 @@ async fn main() -> anyhow::Result<()> {
     let mut consecutive_api_failures: u32 = 0;
 
     loop {
+        poll_timer.tick().await;
+        let poll_started = Instant::now();
         match api::fetch_bazaar(&http).await {
             Err(e) => {
                 consecutive_api_failures += 1;
@@ -116,33 +120,35 @@ async fn main() -> anyhow::Result<()> {
                     );
                 } else {
                     let ts = resp.last_updated;
-                    let mut published: u32 = 0;
                     let mut skipped: u32 = 0;
-
-                    for product in resp.products.values() {
-                        match tick::Tick::from_product(product, ts) {
-                            None => skipped += 1,
-                            Some(t) => {
-                                if let Err(e) = publish::publish_tick(&mut redis_conn, &t).await {
-                                    warn!("Redis publish failed for {}: {e}", t.product_id);
-                                    return Err(e.into());
-                                } else {
-                                    published += 1;
-                                }
+                    let ticks: Vec<_> = resp
+                        .products
+                        .values()
+                        .filter_map(|product| match tick::Tick::from_product(product, ts) {
+                            Some(tick) => Some(tick),
+                            None => {
+                                skipped += 1;
+                                None
                             }
+                        })
+                        .collect();
+                    let published = match publish::publish_ticks(&mut redis_conn, &ticks).await {
+                        Ok(count) => count,
+                        Err(error) => {
+                            warn!("Redis batch publish failed: {error}");
+                            return Err(error.into());
                         }
-                    }
+                    };
 
                     info!(
-                        "Poll ts={ts}: published={published} skipped={skipped} \
+                        "Poll ts={ts}: published={published} skipped={skipped} poll_ms={} \
                          stream={}",
+                        poll_started.elapsed().as_millis(),
                         publish::STREAM_KEY
                     );
                 }
                 mark_heartbeat(&mut redis_conn, &heartbeat_key, heartbeat_ttl_seconds).await?;
             }
         }
-
-        tokio::time::sleep(poll_interval).await;
     }
 }

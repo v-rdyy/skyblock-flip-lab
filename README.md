@@ -34,11 +34,13 @@ or after that cutover are collected directly from Hypixel by this repository's
 Rust ingestor. Source provenance is stored with each TimescaleDB tick.
 
 The current candidate start for a gap-clean native live window is
-`2026-09-15T05:52:01.037Z`, recorded separately from the source cutover in
+`2026-09-20T22:37:01.025Z`, recorded separately from the source cutover in
 `data/data_sources.json`. Earlier live ticks remain durable, but the continuity
-gate found host-level outages and excludes them from a future continuous-window
-claim. If the host or Docker stops again, this candidate must be reset to the
-first complete snapshot after the latest outage.
+gate found collection outages and excludes them from a future continuous-window
+claim. The candidate was reset after replacing sequential per-product Redis
+publishes with one pipelined batch per API snapshot. If the host, Docker, or the
+upstream API stops long enough to breach the gate, this candidate must be reset
+to the first complete snapshot after the latest outage.
 
 Coflnet's public history response is not equivalent to a native raw Hypixel
 snapshot: for the requested historical range it is aggregated to two-hour
@@ -188,8 +190,9 @@ REDIS_URL=redis://127.0.0.1:6380 \
 ```
 
 It polls the Bazaar API every 20 seconds and appends Layer 2 messages to
-`stream:bazaar`. The feature consumer archives selected raw ticks in the
-`bazaar_ticks` hypertable before acknowledging their eventual feature rows, so
+`stream:bazaar` in one Redis pipeline per snapshot. The feature consumer
+archives selected raw ticks in the `bazaar_ticks` hypertable before acknowledging
+their eventual feature rows, so
 history survives Redis stream trimming. Export the durable history when enough
 ticks are available:
 
