@@ -1,0 +1,113 @@
+{
+  "product_id": "SYNTHETIC_GOLDEN",
+  "policy": {
+    "decision_at_ms": 1000000,
+    "quantity": 1000,
+    "entry_delay_ms": 0,
+    "horizon_ms": 300000,
+    "max_quote_age_ms": 30000,
+    "max_gap_ms": 60000,
+    "close_grace_ms": 60000,
+    "price_step_millis": 0,
+    "sell_tax_bps": 125,
+    "assumed_trade_share_bps": 10000
+  },
+  "books": [
+    {
+      "source_at_ms": 1000000,
+      "available_at_ms": 1000000,
+      "bids": [
+        {
+          "price_millis": 100000,
+          "quantity": 300
+        }
+      ],
+      "asks": [
+        {
+          "price_millis": 106000,
+          "quantity": 100
+        }
+      ]
+    },
+    {
+      "source_at_ms": 1060000,
+      "available_at_ms": 1060000,
+      "bids": [
+        {
+          "price_millis": 100000,
+          "quantity": 1000
+        }
+      ],
+      "asks": [
+        {
+          "price_millis": 106000,
+          "quantity": 100
+        }
+      ]
+    },
+    {
+      "source_at_ms": 1120000,
+      "available_at_ms": 1120000,
+      "bids": [
+        {
+          "price_millis": 99000,
+          "quantity": 650
+        }
+      ],
+      "asks": [
+        {
+          "price_millis": 106000,
+          "quantity": 100
+        }
+      ]
+    },
+    {
+      "source_at_ms": 1180000,
+      "available_at_ms": 1180000,
+      "bids": [
+        {
+          "price_millis": 99000,
+          "quantity": 650
+        }
+      ],
+      "asks": [
+        {
+          "price_millis": 106000,
+          "quantity": 600
+        }
+      ]
+    },
+    {
+      "source_at_ms": 1240000,
+      "available_at_ms": 1240000,
+      "bids": [
+        {
+          "price_millis": 99000,
+          "quantity": 650
+        }
+      ],
+      "asks": [
+        {
+          "price_millis": 107000,
+          "quantity": 600
+        }
+      ]
+    },
+    {
+      "source_at_ms": 1300000,
+      "available_at_ms": 1300000,
+      "bids": [
+        {
+          "price_millis": 99000,
+          "quantity": 650
+        }
+      ],
+      "asks": [
+        {
+          "price_millis": 107000,
+          "quantity": 600
+        }
+      ]
+    }
+  ]
+}

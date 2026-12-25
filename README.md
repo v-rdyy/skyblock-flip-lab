@@ -6,6 +6,13 @@ market-making strategies, and reviewing held-out results in a read-only dashboar
 
 This is a research and backtesting system. It does not place live orders.
 
+## Flip Lab v2
+
+The experimental v2 path records visible book levels, replays one paper flip
+through four fill scenarios, and tracks prospective fill predictions. It runs
+locally without Redis, TimescaleDB, or Docker. See [the v2 quickstart](flip_lab/README.md)
+and [the reproduced v1 audit](reports/v1_replay_audit.md).
+
 ## Project status
 
 All eight stages in `SPEC.md` have implementation scaffolding:

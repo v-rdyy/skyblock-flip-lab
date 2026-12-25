@@ -2,6 +2,7 @@
 name = "bazaar-ingest"
 version = "0.1.0"
 edition = "2021"
+default-run = "ingest"
 
 # Payload format: JSON (not MessagePack).
 # Rationale: at ~1500 items/poll and a 20s interval, each snapshot is ~300 KB

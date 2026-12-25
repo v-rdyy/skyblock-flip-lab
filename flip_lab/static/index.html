@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Bazaar Flip Lab</title>
+  <link rel="stylesheet" href="/static/lab.css">
+  <script src="/static/lab.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <a href="/" class="brand"><span class="brand-mark" aria-hidden="true"></span>Bazaar Flip Lab</a>
+      <span id="archive-status" class="archive-status">Checking archive</span>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>Execution replay</h1>
+        <p>Run one hypothetical Bazaar flip across four fill scenarios.</p>
+      </section>
+      <form id="controls">
+        <label>Data source
+          <select name="source"><option value="fixture">Synthetic example</option><option value="archive">Observed Bazaar quotes</option></select>
+        </label>
+        <label>Product
+          <input name="product" list="products" placeholder="e.g. ENCHANTED_IRON_BLOCK" disabled>
+          <datalist id="products"></datalist>
+        </label>
+        <label>Units<input type="number" name="quantity" value="1000" min="1" max="100000000" required></label>
+        <label>Entry delay (s)<input type="number" name="delay" value="0" min="0" max="86400" required></label>
+        <label>Horizon (min)<input type="number" name="horizon" value="5" min="1" max="1440" required></label>
+        <label>Sell fee (bps)<input type="number" name="fee" value="125" min="0" max="10000" required></label>
+        <label>Depth treated as trades (%)<input type="number" name="flow" value="100" min="0" max="100" required></label>
+        <button type="submit" class="primary">Run replay</button>
+      </form>
+      <div id="status" role="status" aria-live="polite"></div>
+      <section class="report" aria-labelledby="comparison-title">
+        <div class="section-header"><h2 id="comparison-title">Scenario comparison</h2><span id="report-info"></span></div>
+        <div id="scenarios" class="scenarios"></div>
+      </section>
+      <section class="ledger-section">
+        <div class="section-header"><h2 id="fill-title">Fill log</h2><span id="fill-info"></span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time <small>UTC for observed data</small></th><th>Side</th><th>Mechanism</th><th>Price (coins)</th><th>Units</th><th>Fee (coins)</th></tr></thead>
+            <tbody id="fills"><tr><td colspan="6">Run a replay to see the fill log.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <details>
+        <summary>Observed order-book timeline</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Available time</th><th>Best bid (coins)</th><th>Bid units</th><th>Best ask (coins)</th><th>Ask units</th></tr></thead>
+            <tbody id="books"></tbody>
+          </table>
+        </div>
+      </details>
+      <details id="ledger-details">
+        <summary>Local forecast ledger</summary>
+        <p id="ledger-info">Open to verify recorded forecasts.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sequence</th><th>Recorded (UTC)</th><th>Trial</th><th>Event</th><th>Provenance</th></tr></thead>
+            <tbody id="forecast-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </main>
+  </div>
+</body>
+</html>
