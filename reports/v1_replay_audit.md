@@ -1,6 +1,6 @@
 # Did the original ML filter lose to plain flipping on 19 of 20 items?
 
-**Yes, on the July leaderboard. When both strategies get the same entry opportunities, ML loses on nine items, ties on eleven and wins on none.** The filter showed no advantage in this sample. The original comparison overstated the number of items it hurt.
+**Yes, on the July leaderboard. When both strategies get the same entry opportunities, ML loses on nine items, ties on eleven and wins on none.** The filter showed no advantage in this sample. Matching uses future label availability, so this comparison is retrospective.
 
 ## Evidence • 25 December 2026
 
@@ -17,7 +17,7 @@ The comparison uses per-item simulated net coin profit. Summing single units acr
 
 ## What changed the answer
 
-The original runner gave plain flipping all 12,655 held-out item timestamps. It treated 6,275 missing ML predictions as “down,” blocking entry. Matching permits both to start only on the 6,380 prediction timestamps and keeps every intervening quote for fills. On 11 items the model never predicted down, so the two strategies became identical. Even the original sole winner, ENCHANTED_DIAMOND_BLOCK, predicted flat all 319 times. It lost 3,378 coins versus plain’s 25,079 loss.
+The original runner gave plain flipping all 12,655 held-out item timestamps. It treated 6,275 missing ML predictions as “down,” blocking entry. Matching permits both to start only on the 6,380 prediction timestamps and keeps every intervening quote for fills. On ten items the model never predicted down. BOOSTER_COOKIE’s only down arrived while a prior order was pending. [All eleven trade histories matched](phase0/july_findings.md). Even the original sole winner, ENCHANTED_DIAMOND_BLOCK, predicted flat all 319 times. It lost 3,378 coins versus plain’s 25,079 loss.
 
 The later [two-hour Coflnet study](baseline_7feature.md) used different data and walk-forward tests. Its separate result of 6 wins, 3 ties and 11 losses also reproduces. My first audit covered only that study.
 
