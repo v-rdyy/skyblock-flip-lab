@@ -1,23 +1,30 @@
-# Flip Lab starting audit
+# Did the original ML filter lose to plain flipping on 19 of 20 items?
 
-December 25, 2026
+**Yes, on the July leaderboard. When both strategies get the same entry opportunities, ML loses on nine items, ties on eleven and wins on none.** The filter showed no advantage in this sample. The original comparison overstated the number of items it hurt.
 
-## Reproduced result
+## Evidence • 25 December 2026
 
-The existing seven-feature evaluation was rerun from the saved v1 evaluation inputs. Its JSON result matched the checked-in baseline exactly.
+I reran the original leaderboard at commit `74e1190` with its raw tick CSVs, saved model metadata and held-out predictions from July 2–3 UTC. Both summary files and all 20 item histories matched the August artifacts byte for byte. This reproduces the trading evaluation from frozen predictions. No model was retrained. Mean item macro-F1 was 0.2512.
 
-- 20 eligible products and 5,601 held-out predictions.
-- Against plain market making, the ML-gated strategy won on 6 products, tied on 3 and lost on 11.
-- Macro-F1 was 0.4368. No item had a positive reported 95% interval for the ML-minus-plain mean return.
-- The 19-of-20 claim in the newer project notes is not the result reproduced by this protocol. A separate run that produced that claim has not been established.
+| July protocol | ML wins / ties / losses | ML / plain attempts | ML minus plain, coins |
+|---|---:|---:|---:|
+| Original | 1 / 0 / 19 | 1,723 / 3,660 | −14,422,275 |
+| Same eligible timestamps | 0 / 11 / 9 | 1,723 / 2,062 | −1,920,420 |
+| Split on gaps over 60 s only | 1 / 0 / 19 | 1,729 / 4,827 | −10,320,594 |
+| Both controls | 0 / 11 / 9 | 1,729 / 2,073 | −2,049,519 |
 
-See [the original baseline protocol and report](baseline_7feature.md). The historical input used here is a two-hour aggregate. It cannot validate minute-scale execution or individual orders.
+The comparison uses per-item simulated net coin profit. Summing single units across differently priced items illustrates sensitivity only. It does not measure a funded portfolio return.
 
-## Material execution assumptions
+## What changed the answer
 
-1. A crossing quote triggers a full one-unit fill. The v1 engine does not model the quantity available at each price, queue position or partial completion.
-2. After a buy fills, the exit gets its own look-ahead window. This differs from the fixed one-window policy in v2.
-3. A buy followed by an exit timeout contributes zero P&L in v1. A v2 position retains the units purchased and the associated cash debit. A later visible-depth close may liquidate all, some or none of those units.
-4. The original Rust pipeline publishes aggregate quick-status fields. V2 archives the actual visible book levels separately. A recorded level still does not establish what trades occurred between polls.
+The original runner gave plain flipping all 12,655 held-out item timestamps. It treated 6,275 missing ML predictions as “down,” blocking entry. Matching permits both to start only on the 6,380 prediction timestamps and keeps every intervening quote for fills. On 11 items the model never predicted down, so the two strategies became identical. Even the original sole winner, ENCHANTED_DIAMOND_BLOCK, predicted flat all 319 times. It lost 3,378 coins versus plain’s 25,079 loss.
 
-These are differences in simulation assumptions. They do not establish a measured profit gap on live data. The first v2 numerical comparison is the documented synthetic fixture. The real-order pilot tests whether its underlying queue assumptions can be calibrated.
+The later [two-hour Coflnet study](baseline_7feature.md) used different data and walk-forward tests. Its separate result of 6 wins, 3 ties and 11 losses also reproduces. My first audit covered only that study.
+
+## What v1 counted as a fill
+
+The runner sorts and deduplicates timestamps. Up or flat posts one unit at the current sell-price proxy. Any of the next five rows at or below it buys the unit at the posted price. The buy row’s buy-price proxy sets the ask. Any of the next five rows at or above it sells at that ask, less 1.25% tax. Equality suffices. Neither test requires a trade or an opposite-side cross. There is no queue, partial size, latency, slippage or capital constraint.
+
+A missed buy retries next row. A sale resumes after exit. A missed sale skips the exit window and erases the inventory at zero P&L, affecting 210 ML and 532 plain positions. The original windows bridge outages and truncate at sample end. **The next question is how much apparent profit survives realistic execution.** This study cannot establish actual fills.
+
+[Per-item comparisons](phase0/sensitivity.csv) · [Exact leaderboard](phase0/leaderboard.json) · [Settings and file hashes](phase0/manifest.json) · [Reproduction and code trace](phase0/README.md)

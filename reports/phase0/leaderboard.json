@@ -1,0 +1,1151 @@
+{
+  "horizon_ticks": 5,
+  "items": [
+    {
+      "flat_band_pct": 3.924585502518715e-10,
+      "model_diagnostics": {
+        "accuracy": 0.5768025078369906,
+        "log_loss": 1.0620390521837226,
+        "macro_f1": 0.24631860776439088
+      },
+      "model_run_id": "0523860d303f40f49ae96c8173d4135e",
+      "product_id": "ENCHANTED_SULPHUR_CUBE",
+      "rank": 1,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -14087.938362277637,
+          "failed_buy_count": 0,
+          "failed_exit_count": 0,
+          "fill_rate": 1.0,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 0,
+          "n_filled": 8,
+          "n_trades": 8,
+          "product_id": "ENCHANTED_SULPHUR_CUBE",
+          "sharpe_like": 11.830682564740624,
+          "total_net_profit": 58455.80108630269
+        },
+        "momentum_following": {
+          "buy_and_hold": -14087.938362277637,
+          "failed_buy_count": 11,
+          "failed_exit_count": 10,
+          "fill_rate": 0.7123287671232876,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 21,
+          "n_filled": 52,
+          "n_trades": 73,
+          "product_id": "ENCHANTED_SULPHUR_CUBE",
+          "sharpe_like": 1.500469745186633,
+          "total_net_profit": 330056.8525267868
+        },
+        "pure_market_making": {
+          "buy_and_hold": -14087.938362277637,
+          "failed_buy_count": 17,
+          "failed_exit_count": 18,
+          "fill_rate": 0.8195876288659794,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 35,
+          "n_filled": 159,
+          "n_trades": 194,
+          "product_id": "ENCHANTED_SULPHUR_CUBE",
+          "sharpe_like": 2.004291726429408,
+          "total_net_profit": 1052873.181592837
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 4.4814723645742196e-07,
+      "model_diagnostics": {
+        "accuracy": 0.6865203761755486,
+        "log_loss": 0.8888108602770612,
+        "macro_f1": 0.27137546468401486
+      },
+      "model_run_id": "bcf243581d154859bf4b70581ec6b962",
+      "product_id": "CROPIE",
+      "rank": 2,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -955.762667828043,
+          "failed_buy_count": 4,
+          "failed_exit_count": 4,
+          "fill_rate": 0.9259259259259259,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 8,
+          "n_filled": 100,
+          "n_trades": 108,
+          "product_id": "CROPIE",
+          "sharpe_like": 3.119342288648331,
+          "total_net_profit": 42285.30764697458
+        },
+        "momentum_following": {
+          "buy_and_hold": -955.762667828043,
+          "failed_buy_count": 4,
+          "failed_exit_count": 9,
+          "fill_rate": 0.8828828828828829,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 13,
+          "n_filled": 98,
+          "n_trades": 111,
+          "product_id": "CROPIE",
+          "sharpe_like": 2.591103159057531,
+          "total_net_profit": 41232.6667096797
+        },
+        "pure_market_making": {
+          "buy_and_hold": -955.762667828043,
+          "failed_buy_count": 8,
+          "failed_exit_count": 16,
+          "fill_rate": 0.8681318681318682,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 24,
+          "n_filled": 158,
+          "n_trades": 182,
+          "product_id": "CROPIE",
+          "sharpe_like": 2.41259586022647,
+          "total_net_profit": 66668.32618702382
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 2.494015146609132e-07,
+      "model_diagnostics": {
+        "accuracy": 0.5987460815047022,
+        "log_loss": 0.966991078090758,
+        "macro_f1": 0.2496732026143791
+      },
+      "model_run_id": "b9a99a2831ac462fa5bb44ac54a84ff5",
+      "product_id": "BOX_OF_SEEDS",
+      "rank": 3,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -3174.632828454327,
+          "failed_buy_count": 5,
+          "failed_exit_count": 5,
+          "fill_rate": 0.9074074074074074,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 10,
+          "n_filled": 98,
+          "n_trades": 108,
+          "product_id": "BOX_OF_SEEDS",
+          "sharpe_like": 2.7649406501675715,
+          "total_net_profit": 118828.45143539444
+        },
+        "momentum_following": {
+          "buy_and_hold": -3174.632828454327,
+          "failed_buy_count": 11,
+          "failed_exit_count": 10,
+          "fill_rate": 0.8205128205128205,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 21,
+          "n_filled": 96,
+          "n_trades": 117,
+          "product_id": "BOX_OF_SEEDS",
+          "sharpe_like": 1.9385154094914823,
+          "total_net_profit": 113738.91703314205
+        },
+        "pure_market_making": {
+          "buy_and_hold": -3174.632828454327,
+          "failed_buy_count": 14,
+          "failed_exit_count": 15,
+          "fill_rate": 0.8388888888888889,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 29,
+          "n_filled": 151,
+          "n_trades": 180,
+          "product_id": "BOX_OF_SEEDS",
+          "sharpe_like": 2.073213545818129,
+          "total_net_profit": 181866.0620733182
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 7.593848053545514e-07,
+      "model_diagnostics": {
+        "accuracy": 0.5642633228840125,
+        "log_loss": 0.9704459792009286,
+        "macro_f1": 0.2484406438631791
+      },
+      "model_run_id": "3ee80c37843546cf83dafba66cb11a73",
+      "product_id": "SHARD_HIDEONLEAF",
+      "rank": 4,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -9526.559316384322,
+          "failed_buy_count": 6,
+          "failed_exit_count": 8,
+          "fill_rate": 0.8727272727272727,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 14,
+          "n_filled": 96,
+          "n_trades": 110,
+          "product_id": "SHARD_HIDEONLEAF",
+          "sharpe_like": 2.469407466446792,
+          "total_net_profit": 283956.98519989976
+        },
+        "momentum_following": {
+          "buy_and_hold": -9526.559316384322,
+          "failed_buy_count": 6,
+          "failed_exit_count": 12,
+          "fill_rate": 0.775,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 18,
+          "n_filled": 62,
+          "n_trades": 80,
+          "product_id": "SHARD_HIDEONLEAF",
+          "sharpe_like": 1.7494091593904075,
+          "total_net_profit": 182239.44570990812
+        },
+        "pure_market_making": {
+          "buy_and_hold": -9526.559316384322,
+          "failed_buy_count": 9,
+          "failed_exit_count": 28,
+          "fill_rate": 0.7861271676300579,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 37,
+          "n_filled": 136,
+          "n_trades": 173,
+          "product_id": "SHARD_HIDEONLEAF",
+          "sharpe_like": 1.7993665385978563,
+          "total_net_profit": 402285.2974063523
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 7.551729759275487e-08,
+      "model_diagnostics": {
+        "accuracy": 0.54858934169279,
+        "log_loss": 1.0168333679884212,
+        "macro_f1": 0.23616734143049933
+      },
+      "model_run_id": "519670d2b53a4cd89dcbb1d3a048e590",
+      "product_id": "ENCHANTED_IRON_BLOCK",
+      "rank": 5,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -5526.242037551201,
+          "failed_buy_count": 4,
+          "failed_exit_count": 6,
+          "fill_rate": 0.908256880733945,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 10,
+          "n_filled": 99,
+          "n_trades": 109,
+          "product_id": "ENCHANTED_IRON_BLOCK",
+          "sharpe_like": 2.3675376663310335,
+          "total_net_profit": 514464.72851423087
+        },
+        "momentum_following": {
+          "buy_and_hold": -5526.242037551201,
+          "failed_buy_count": 9,
+          "failed_exit_count": 4,
+          "fill_rate": 0.8839285714285714,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 13,
+          "n_filled": 99,
+          "n_trades": 112,
+          "product_id": "ENCHANTED_IRON_BLOCK",
+          "sharpe_like": 2.072947584405063,
+          "total_net_profit": 459269.245280587
+        },
+        "pure_market_making": {
+          "buy_and_hold": -5526.242037551201,
+          "failed_buy_count": 12,
+          "failed_exit_count": 11,
+          "fill_rate": 0.882051282051282,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 23,
+          "n_filled": 172,
+          "n_trades": 195,
+          "product_id": "ENCHANTED_IRON_BLOCK",
+          "sharpe_like": 2.064821979933312,
+          "total_net_profit": 825175.4727758977
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 1.3737575578829714e-05,
+      "model_diagnostics": {
+        "accuracy": 0.322884012539185,
+        "log_loss": 1.163207486411255,
+        "macro_f1": 0.1627172195892575
+      },
+      "model_run_id": "36634b01229740f39464215ab62a86af",
+      "product_id": "ENCHANTED_SNOW_BLOCK",
+      "rank": 6,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -52.54439964559674,
+          "failed_buy_count": 8,
+          "failed_exit_count": 8,
+          "fill_rate": 0.8571428571428571,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 16,
+          "n_filled": 96,
+          "n_trades": 112,
+          "product_id": "ENCHANTED_SNOW_BLOCK",
+          "sharpe_like": 2.096223640517828,
+          "total_net_profit": 3824.4894668335405
+        },
+        "momentum_following": {
+          "buy_and_hold": -52.54439964559674,
+          "failed_buy_count": 15,
+          "failed_exit_count": 9,
+          "fill_rate": 0.8,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 24,
+          "n_filled": 96,
+          "n_trades": 120,
+          "product_id": "ENCHANTED_SNOW_BLOCK",
+          "sharpe_like": 1.4884156766927779,
+          "total_net_profit": 3275.4105482791233
+        },
+        "pure_market_making": {
+          "buy_and_hold": -52.54439964559674,
+          "failed_buy_count": 24,
+          "failed_exit_count": 17,
+          "fill_rate": 0.7918781725888325,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 41,
+          "n_filled": 156,
+          "n_trades": 197,
+          "product_id": "ENCHANTED_SNOW_BLOCK",
+          "sharpe_like": 1.5073437374130245,
+          "total_net_profit": 5532.695181385607
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 1.9745256435848962e-07,
+      "model_diagnostics": {
+        "accuracy": 0.29780564263322884,
+        "log_loss": 1.33161609652874,
+        "macro_f1": 0.15297906602254427
+      },
+      "model_run_id": "408ec867e69b4fe2bd876791fa9a8d01",
+      "product_id": "ENCHANTED_CLAY_BLOCK",
+      "rank": 7,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -2256.77848007009,
+          "failed_buy_count": 10,
+          "failed_exit_count": 13,
+          "fill_rate": 0.7578947368421053,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 23,
+          "n_filled": 72,
+          "n_trades": 95,
+          "product_id": "ENCHANTED_CLAY_BLOCK",
+          "sharpe_like": 1.6098032720640456,
+          "total_net_profit": 48552.91627081037
+        },
+        "momentum_following": {
+          "buy_and_hold": -2256.77848007009,
+          "failed_buy_count": 21,
+          "failed_exit_count": 17,
+          "fill_rate": 0.6237623762376238,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 38,
+          "n_filled": 63,
+          "n_trades": 101,
+          "product_id": "ENCHANTED_CLAY_BLOCK",
+          "sharpe_like": 1.2079638146805143,
+          "total_net_profit": 44029.32685843374
+        },
+        "pure_market_making": {
+          "buy_and_hold": -2256.77848007009,
+          "failed_buy_count": 38,
+          "failed_exit_count": 27,
+          "fill_rate": 0.6428571428571429,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 65,
+          "n_filled": 117,
+          "n_trades": 182,
+          "product_id": "ENCHANTED_CLAY_BLOCK",
+          "sharpe_like": 1.247646486788541,
+          "total_net_profit": 80774.57712394228
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 1.1380974931513263e-05,
+      "model_diagnostics": {
+        "accuracy": 0.5047021943573667,
+        "log_loss": 0.9805910829535764,
+        "macro_f1": 0.427795203831848
+      },
+      "model_run_id": "d84a9b8362d64a86aa8977fa5e144c98",
+      "product_id": "ENCHANTED_GOLD_BLOCK",
+      "rank": 8,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -4962.244716114088,
+          "failed_buy_count": 23,
+          "failed_exit_count": 6,
+          "fill_rate": 0.7184466019417476,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 29,
+          "n_filled": 74,
+          "n_trades": 103,
+          "product_id": "ENCHANTED_GOLD_BLOCK",
+          "sharpe_like": 1.552013839865936,
+          "total_net_profit": 190171.90662541075
+        },
+        "momentum_following": {
+          "buy_and_hold": -4962.244716114088,
+          "failed_buy_count": 34,
+          "failed_exit_count": 11,
+          "fill_rate": 0.6785714285714286,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 45,
+          "n_filled": 95,
+          "n_trades": 140,
+          "product_id": "ENCHANTED_GOLD_BLOCK",
+          "sharpe_like": 1.4058663449495046,
+          "total_net_profit": 244520.4091032714
+        },
+        "pure_market_making": {
+          "buy_and_hold": -4962.244716114088,
+          "failed_buy_count": 51,
+          "failed_exit_count": 14,
+          "fill_rate": 0.675,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 65,
+          "n_filled": 135,
+          "n_trades": 200,
+          "product_id": "ENCHANTED_GOLD_BLOCK",
+          "sharpe_like": 1.3210485406977273,
+          "total_net_profit": 360443.28983057337
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 2.9329352397107136e-07,
+      "model_diagnostics": {
+        "accuracy": 0.32601880877742945,
+        "log_loss": 1.141437084099252,
+        "macro_f1": 0.16390858944050432
+      },
+      "model_run_id": "07c2906d43834bc9ae53850d22273a73",
+      "product_id": "MUTANT_NETHER_STALK",
+      "rank": 9,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -3164.440479756391,
+          "failed_buy_count": 8,
+          "failed_exit_count": 15,
+          "fill_rate": 0.77,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 23,
+          "n_filled": 77,
+          "n_trades": 100,
+          "product_id": "MUTANT_NETHER_STALK",
+          "sharpe_like": 1.4932331033606998,
+          "total_net_profit": 137137.98234715138
+        },
+        "momentum_following": {
+          "buy_and_hold": -3164.440479756391,
+          "failed_buy_count": 13,
+          "failed_exit_count": 15,
+          "fill_rate": 0.711340206185567,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 28,
+          "n_filled": 69,
+          "n_trades": 97,
+          "product_id": "MUTANT_NETHER_STALK",
+          "sharpe_like": 1.394143978669989,
+          "total_net_profit": 119266.61065576928
+        },
+        "pure_market_making": {
+          "buy_and_hold": -3164.440479756391,
+          "failed_buy_count": 19,
+          "failed_exit_count": 30,
+          "fill_rate": 0.7134502923976608,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 49,
+          "n_filled": 122,
+          "n_trades": 171,
+          "product_id": "MUTANT_NETHER_STALK",
+          "sharpe_like": 1.330233086360321,
+          "total_net_profit": 215902.69859563652
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 2.1769757756733247e-06,
+      "model_diagnostics": {
+        "accuracy": 0.5172413793103449,
+        "log_loss": 1.047673086059307,
+        "macro_f1": 0.4306444645462521
+      },
+      "model_run_id": "d194dee8761d450c80e6717c6079bca5",
+      "product_id": "ENCHANTED_MELON_BLOCK",
+      "rank": 10,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -1613.4772587371626,
+          "failed_buy_count": 30,
+          "failed_exit_count": 11,
+          "fill_rate": 0.6238532110091743,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 41,
+          "n_filled": 68,
+          "n_trades": 109,
+          "product_id": "ENCHANTED_MELON_BLOCK",
+          "sharpe_like": 1.230715384484967,
+          "total_net_profit": 44568.37788072838
+        },
+        "momentum_following": {
+          "buy_and_hold": -1613.4772587371626,
+          "failed_buy_count": 54,
+          "failed_exit_count": 14,
+          "fill_rate": 0.5342465753424658,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 68,
+          "n_filled": 78,
+          "n_trades": 146,
+          "product_id": "ENCHANTED_MELON_BLOCK",
+          "sharpe_like": 1.0040972426725887,
+          "total_net_profit": 53313.22765944054
+        },
+        "pure_market_making": {
+          "buy_and_hold": -1613.4772587371626,
+          "failed_buy_count": 82,
+          "failed_exit_count": 18,
+          "fill_rate": 0.5391705069124424,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 100,
+          "n_filled": 117,
+          "n_trades": 217,
+          "product_id": "ENCHANTED_MELON_BLOCK",
+          "sharpe_like": 1.0089926867054018,
+          "total_net_profit": 79732.0402517446
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 6.438018493435992e-05,
+      "model_diagnostics": {
+        "accuracy": 0.786833855799373,
+        "log_loss": 0.7326165370273722,
+        "macro_f1": 0.5343099491228915
+      },
+      "model_run_id": "7261656438224f6e87fbc20d47853c24",
+      "product_id": "ENCHANTED_WHEAT",
+      "rank": 11,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -134.170253262477,
+          "failed_buy_count": 11,
+          "failed_exit_count": 4,
+          "fill_rate": 0.8611111111111112,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 15,
+          "n_filled": 93,
+          "n_trades": 108,
+          "product_id": "ENCHANTED_WHEAT",
+          "sharpe_like": 1.217842409038631,
+          "total_net_profit": 1817.3373771845722
+        },
+        "momentum_following": {
+          "buy_and_hold": -134.170253262477,
+          "failed_buy_count": 9,
+          "failed_exit_count": 7,
+          "fill_rate": 0.875968992248062,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 16,
+          "n_filled": 113,
+          "n_trades": 129,
+          "product_id": "ENCHANTED_WHEAT",
+          "sharpe_like": 0.9273058722950542,
+          "total_net_profit": 3020.8848258892835
+        },
+        "pure_market_making": {
+          "buy_and_hold": -134.170253262477,
+          "failed_buy_count": 20,
+          "failed_exit_count": 19,
+          "fill_rate": 0.7914438502673797,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 39,
+          "n_filled": 148,
+          "n_trades": 187,
+          "product_id": "ENCHANTED_WHEAT",
+          "sharpe_like": 0.8501478479972213,
+          "total_net_profit": 3755.173252476846
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 0.00010221658701978987,
+      "model_diagnostics": {
+        "accuracy": 0.3573667711598746,
+        "log_loss": 1.1491845886391643,
+        "macro_f1": 0.2916884048818082
+      },
+      "model_run_id": "9129549a684b4e0a82c04953a7c51b18",
+      "product_id": "SUMMONING_EYE",
+      "rank": 12,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -131233.25709340652,
+          "failed_buy_count": 8,
+          "failed_exit_count": 14,
+          "fill_rate": 0.6507936507936508,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 22,
+          "n_filled": 41,
+          "n_trades": 63,
+          "product_id": "SUMMONING_EYE",
+          "sharpe_like": 1.0507681557242294,
+          "total_net_profit": 2898707.9690371077
+        },
+        "momentum_following": {
+          "buy_and_hold": -131233.25709340652,
+          "failed_buy_count": 27,
+          "failed_exit_count": 26,
+          "fill_rate": 0.45918367346938777,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 53,
+          "n_filled": 45,
+          "n_trades": 98,
+          "product_id": "SUMMONING_EYE",
+          "sharpe_like": 0.7849514218791711,
+          "total_net_profit": 3359661.7199117937
+        },
+        "pure_market_making": {
+          "buy_and_hold": -131233.25709340652,
+          "failed_buy_count": 34,
+          "failed_exit_count": 40,
+          "fill_rate": 0.5256410256410257,
+          "hit_rate": 0.9878048780487805,
+          "max_drawdown": 5008.090630042367,
+          "n_failed": 74,
+          "n_filled": 82,
+          "n_trades": 156,
+          "product_id": "SUMMONING_EYE",
+          "sharpe_like": 0.8551729592794207,
+          "total_net_profit": 5616526.698120051
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 2.449274089996027e-07,
+      "model_diagnostics": {
+        "accuracy": 0.5862068965517241,
+        "log_loss": 0.9793115280488699,
+        "macro_f1": 0.4323863331771704
+      },
+      "model_run_id": "4ffd158ae72246efa991097094a71ad2",
+      "product_id": "KISMET_FEATHER",
+      "rank": 13,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -107519.91930600209,
+          "failed_buy_count": 10,
+          "failed_exit_count": 21,
+          "fill_rate": 0.48333333333333334,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 31,
+          "n_filled": 29,
+          "n_trades": 60,
+          "product_id": "KISMET_FEATHER",
+          "sharpe_like": 0.8833253227093569,
+          "total_net_profit": 1187495.8371204406
+        },
+        "momentum_following": {
+          "buy_and_hold": -107519.91930600209,
+          "failed_buy_count": 53,
+          "failed_exit_count": 21,
+          "fill_rate": 0.3508771929824561,
+          "hit_rate": 0.95,
+          "max_drawdown": 3917.999106556992,
+          "n_failed": 74,
+          "n_filled": 40,
+          "n_trades": 114,
+          "product_id": "KISMET_FEATHER",
+          "sharpe_like": 0.641198487881783,
+          "total_net_profit": 1821528.28439385
+        },
+        "pure_market_making": {
+          "buy_and_hold": -107519.91930600209,
+          "failed_buy_count": 77,
+          "failed_exit_count": 47,
+          "fill_rate": 0.2994350282485876,
+          "hit_rate": 0.9622641509433962,
+          "max_drawdown": 3917.999106556992,
+          "n_failed": 124,
+          "n_filled": 53,
+          "n_trades": 177,
+          "product_id": "KISMET_FEATHER",
+          "sharpe_like": 0.5814215411236747,
+          "total_net_profit": 2379883.0905169114
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 9.913054777669627e-07,
+      "model_diagnostics": {
+        "accuracy": 0.20376175548589343,
+        "log_loss": 1.2159826994359009,
+        "macro_f1": 0.11284722222222222
+      },
+      "model_run_id": "b3662389557c415db2aec64df302d103",
+      "product_id": "GRIFFIN_FEATHER",
+      "rank": 14,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -18666.72211397247,
+          "failed_buy_count": 49,
+          "failed_exit_count": 9,
+          "fill_rate": 0.5433070866141733,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 58,
+          "n_filled": 69,
+          "n_trades": 127,
+          "product_id": "GRIFFIN_FEATHER",
+          "sharpe_like": 0.8735817587833741,
+          "total_net_profit": 880694.2393231603
+        },
+        "momentum_following": {
+          "buy_and_hold": -18666.72211397247,
+          "failed_buy_count": 107,
+          "failed_exit_count": 13,
+          "fill_rate": 0.4146341463414634,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 120,
+          "n_filled": 85,
+          "n_trades": 205,
+          "product_id": "GRIFFIN_FEATHER",
+          "sharpe_like": 0.7197304991030594,
+          "total_net_profit": 1138287.4031047085
+        },
+        "pure_market_making": {
+          "buy_and_hold": -18666.72211397247,
+          "failed_buy_count": 127,
+          "failed_exit_count": 18,
+          "fill_rate": 0.4246031746031746,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 145,
+          "n_filled": 107,
+          "n_trades": 252,
+          "product_id": "GRIFFIN_FEATHER",
+          "sharpe_like": 0.7262752128207998,
+          "total_net_profit": 1392052.5419010578
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 1.678721850945279e-07,
+      "model_diagnostics": {
+        "accuracy": 0.09717868338557993,
+        "log_loss": 1.8168078735676152,
+        "macro_f1": 0.05904761904761904
+      },
+      "model_run_id": "5b1597a4dbba45df9dae9f0da82e00a5",
+      "product_id": "TARANTULA_SILK",
+      "rank": 15,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -16342.770146873547,
+          "failed_buy_count": 11,
+          "failed_exit_count": 30,
+          "fill_rate": 0.4675324675324675,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 41,
+          "n_filled": 36,
+          "n_trades": 77,
+          "product_id": "TARANTULA_SILK",
+          "sharpe_like": 0.815506289870332,
+          "total_net_profit": 408212.7892513049
+        },
+        "momentum_following": {
+          "buy_and_hold": -16342.770146873547,
+          "failed_buy_count": 17,
+          "failed_exit_count": 18,
+          "fill_rate": 0.5512820512820513,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 35,
+          "n_filled": 43,
+          "n_trades": 78,
+          "product_id": "TARANTULA_SILK",
+          "sharpe_like": 0.9371379648847178,
+          "total_net_profit": 515981.19671763014
+        },
+        "pure_market_making": {
+          "buy_and_hold": -16342.770146873547,
+          "failed_buy_count": 26,
+          "failed_exit_count": 46,
+          "fill_rate": 0.5068493150684932,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 72,
+          "n_filled": 74,
+          "n_trades": 146,
+          "product_id": "TARANTULA_SILK",
+          "sharpe_like": 0.884744264990806,
+          "total_net_profit": 839795.0603748055
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 7.295537523903549e-06,
+      "model_diagnostics": {
+        "accuracy": 0.1724137931034483,
+        "log_loss": 1.2189154102866735,
+        "macro_f1": 0.0990990990990991
+      },
+      "model_run_id": "69a5a101af81478b88a71695df7ed246",
+      "product_id": "COMPOST",
+      "rank": 16,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -2198.7513659300657,
+          "failed_buy_count": 22,
+          "failed_exit_count": 18,
+          "fill_rate": 0.6039603960396039,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 40,
+          "n_filled": 61,
+          "n_trades": 101,
+          "product_id": "COMPOST",
+          "sharpe_like": 0.7802260781956124,
+          "total_net_profit": 69046.48449118408
+        },
+        "momentum_following": {
+          "buy_and_hold": -2198.7513659300657,
+          "failed_buy_count": 30,
+          "failed_exit_count": 19,
+          "fill_rate": 0.5420560747663551,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 49,
+          "n_filled": 58,
+          "n_trades": 107,
+          "product_id": "COMPOST",
+          "sharpe_like": 0.6885907139533876,
+          "total_net_profit": 62049.216288833435
+        },
+        "pure_market_making": {
+          "buy_and_hold": -2198.7513659300657,
+          "failed_buy_count": 59,
+          "failed_exit_count": 25,
+          "fill_rate": 0.5692307692307692,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 84,
+          "n_filled": 111,
+          "n_trades": 195,
+          "product_id": "COMPOST",
+          "sharpe_like": 0.6247253209602768,
+          "total_net_profit": 102768.54267975906
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 4.841768285652526e-07,
+      "model_diagnostics": {
+        "accuracy": 0.7617554858934169,
+        "log_loss": 0.7841650863185272,
+        "macro_f1": 0.36644775704506755
+      },
+      "model_run_id": "8a724774c05f4bc18e89f0dbf91cfb14",
+      "product_id": "CRYSTAL_FRAGMENT",
+      "rank": 17,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -3043.618827158556,
+          "failed_buy_count": 0,
+          "failed_exit_count": 9,
+          "fill_rate": 0.5,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 9,
+          "n_filled": 9,
+          "n_trades": 18,
+          "product_id": "CRYSTAL_FRAGMENT",
+          "sharpe_like": 0.6961548630809012,
+          "total_net_profit": 165058.13153249072
+        },
+        "momentum_following": {
+          "buy_and_hold": -3043.618827158556,
+          "failed_buy_count": 6,
+          "failed_exit_count": 20,
+          "fill_rate": 0.4090909090909091,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 26,
+          "n_filled": 18,
+          "n_trades": 44,
+          "product_id": "CRYSTAL_FRAGMENT",
+          "sharpe_like": 0.6606575348154174,
+          "total_net_profit": 296434.1805336696
+        },
+        "pure_market_making": {
+          "buy_and_hold": -3043.618827158556,
+          "failed_buy_count": 11,
+          "failed_exit_count": 65,
+          "fill_rate": 0.392,
+          "hit_rate": 0.9591836734693877,
+          "max_drawdown": 397.6467423608992,
+          "n_failed": 76,
+          "n_filled": 49,
+          "n_trades": 125,
+          "product_id": "CRYSTAL_FRAGMENT",
+          "sharpe_like": 0.6510306441162228,
+          "total_net_profit": 900328.7818937819
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 6.63503581855999e-05,
+      "model_diagnostics": {
+        "accuracy": 0.10344827586206896,
+        "log_loss": 1.487722313926486,
+        "macro_f1": 0.0768825187653125
+      },
+      "model_run_id": "710b7fe8396b45058ad6f503f32deca0",
+      "product_id": "BOOSTER_COOKIE",
+      "rank": 18,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -1258141.0619640797,
+          "failed_buy_count": 44,
+          "failed_exit_count": 16,
+          "fill_rate": 0.4339622641509434,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 60,
+          "n_filled": 46,
+          "n_trades": 106,
+          "product_id": "BOOSTER_COOKIE",
+          "sharpe_like": 0.5905656396955921,
+          "total_net_profit": 16413542.997632064
+        },
+        "momentum_following": {
+          "buy_and_hold": -1258141.0619640797,
+          "failed_buy_count": 53,
+          "failed_exit_count": 22,
+          "fill_rate": 0.4140625,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 75,
+          "n_filled": 53,
+          "n_trades": 128,
+          "product_id": "BOOSTER_COOKIE",
+          "sharpe_like": 0.593325130691073,
+          "total_net_profit": 18746741.12793614
+        },
+        "pure_market_making": {
+          "buy_and_hold": -1258141.0619640797,
+          "failed_buy_count": 80,
+          "failed_exit_count": 30,
+          "fill_rate": 0.40217391304347827,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 110,
+          "n_filled": 74,
+          "n_trades": 184,
+          "product_id": "BOOSTER_COOKIE",
+          "sharpe_like": 0.5647176376175888,
+          "total_net_profit": 23309945.934123542
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 2.5074545254388087e-07,
+      "model_diagnostics": {
+        "accuracy": 0.5705329153605015,
+        "log_loss": 1.128299383759025,
+        "macro_f1": 0.24218230206254157
+      },
+      "model_run_id": "04f556ef081f420684df1522ff48872f",
+      "product_id": "ENCHANTED_SLIME_BLOCK",
+      "rank": 19,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -3568.100919521152,
+          "failed_buy_count": 0,
+          "failed_exit_count": 0,
+          "fill_rate": 0.0,
+          "hit_rate": 0.0,
+          "max_drawdown": 0.0,
+          "n_failed": 0,
+          "n_filled": 0,
+          "n_trades": 0,
+          "product_id": "ENCHANTED_SLIME_BLOCK",
+          "sharpe_like": 0.0,
+          "total_net_profit": 0.0
+        },
+        "momentum_following": {
+          "buy_and_hold": -3568.100919521152,
+          "failed_buy_count": 8,
+          "failed_exit_count": 14,
+          "fill_rate": 0.7441860465116279,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 22,
+          "n_filled": 64,
+          "n_trades": 86,
+          "product_id": "ENCHANTED_SLIME_BLOCK",
+          "sharpe_like": 1.5349365231636125,
+          "total_net_profit": 45976.756943381515
+        },
+        "pure_market_making": {
+          "buy_and_hold": -3568.100919521152,
+          "failed_buy_count": 18,
+          "failed_exit_count": 24,
+          "fill_rate": 0.7640449438202247,
+          "hit_rate": 1.0,
+          "max_drawdown": 0.0,
+          "n_failed": 42,
+          "n_filled": 136,
+          "n_trades": 178,
+          "product_id": "ENCHANTED_SLIME_BLOCK",
+          "sharpe_like": 1.5823743763377822,
+          "total_net_profit": 94490.24117914708
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    },
+    {
+      "flat_band_pct": 4.62312104142883e-06,
+      "model_diagnostics": {
+        "accuracy": 0.4890282131661442,
+        "log_loss": 1.0472592203703455,
+        "macro_f1": 0.21894736842105264
+      },
+      "model_run_id": "365c659522a04dc5bf2450b50339e8c2",
+      "product_id": "ENCHANTED_DIAMOND_BLOCK",
+      "rank": 20,
+      "strategies": {
+        "ml_gated": {
+          "buy_and_hold": -5079.507218539249,
+          "failed_buy_count": 8,
+          "failed_exit_count": 13,
+          "fill_rate": 0.7920792079207921,
+          "hit_rate": 0.7125,
+          "max_drawdown": 14274.736725749814,
+          "n_failed": 21,
+          "n_filled": 80,
+          "n_trades": 101,
+          "product_id": "ENCHANTED_DIAMOND_BLOCK",
+          "sharpe_like": -0.09366451448142309,
+          "total_net_profit": -3377.5772359473176
+        },
+        "momentum_following": {
+          "buy_and_hold": -5079.507218539249,
+          "failed_buy_count": 3,
+          "failed_exit_count": 23,
+          "fill_rate": 0.6790123456790124,
+          "hit_rate": 0.4727272727272727,
+          "max_drawdown": 18085.78870196327,
+          "n_failed": 26,
+          "n_filled": 55,
+          "n_trades": 81,
+          "product_id": "ENCHANTED_DIAMOND_BLOCK",
+          "sharpe_like": -0.405618167670567,
+          "total_net_profit": -13055.991112698262
+        },
+        "pure_market_making": {
+          "buy_and_hold": -5079.507218539249,
+          "failed_buy_count": 14,
+          "failed_exit_count": 24,
+          "fill_rate": 0.7751479289940828,
+          "hit_rate": 0.5190839694656488,
+          "max_drawdown": 37951.23730923391,
+          "n_failed": 38,
+          "n_filled": 131,
+          "n_trades": 169,
+          "product_id": "ENCHANTED_DIAMOND_BLOCK",
+          "sharpe_like": -0.36699309495911514,
+          "total_net_profit": -25079.32591341166
+        }
+      },
+      "test_end_timestamp": 1783053616240,
+      "test_start_timestamp": 1782999336278
+    }
+  ],
+  "ranking_basis": [
+    "ml_gated.sharpe_like desc",
+    "ml_gated.total_net_profit desc",
+    "ml_gated.max_drawdown asc"
+  ],
+  "sell_tax_pct": 0.0125
+}
