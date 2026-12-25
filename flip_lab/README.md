@@ -16,15 +16,26 @@ Open [the local replay](http://127.0.0.1:8018/). The default input is the synthe
 
 If the binaries are built into a separate target directory, set `FLIP_REPLAY_BIN` to the absolute path of the replay executable before starting Python. Install the root `requirements-dev.txt` to run the Python tests. `test_replay.py` uses the built Rust CLI to check both language layers together.
 
-## Capture and replay observed quotes
+## Phase 0 capture and coverage
+
+Use one collector. The following local supervisor restarts the Rust worker after failure and runs until stopped. The Mac must remain awake and the session must stay open. See the [Linux deployment and operating notes](../deploy/README.md) for automatic startup after reboot, storage sizing, and [the v1 audit](../reports/v1_replay_audit.md) for the comparison design.
 
 ```sh
-ingest/target/debug/flip-capture artifacts/flip-lab/live 4 60
-python -m flip_lab replay --archive artifacts/flip-lab/live --product ENCHANTED_IRON_BLOCK \
-  --entry-delay-ms 0 --horizon-ms 60000
+deploy/run-local.sh ingest/target/debug/flip-capture artifacts/flip-lab/live
 ```
 
-The capture command makes a finite number of requests, waits at least 60 seconds between responses, and ends the run if it is throttled. It archives the response body with the local receipt time and writes it atomically as one file per distinct source timestamp. The archived API response includes the visible order summaries, not trade prints. Follow the [Hypixel API policy](https://developer.hypixel.net/policies/) when operating the collector.
+In a second terminal, measure the first 48 hours. Use `--verify` instead of `--watch` for a single check, writing to a separate output directory.
+
+```sh
+python3 scripts/coverage_48h.py artifacts/flip-lab/live artifacts/phase0 --watch
+```
+
+The collector makes a single public request per minute, holds off after throttling, and persists compressed responses and per-poll logs. The replay accepts existing JSON and new gzip files. Its real-data gap limit is 90 seconds on either clock. A one-minute, zero-delay run only tests plumbing. After at least 65 minutes plus close grace, use a decision timestamp from a covered period and the default five-minute entry delay and 60-minute horizon. Check gaps, stale quotes and incomplete windows before interpreting any output.
+
+```sh
+python -m flip_lab replay --archive artifacts/flip-lab/live --product ENCHANTED_IRON_BLOCK \
+  --decision-at-ms "$DECISION_MS"
+```
 
 Replay decodes `sell_summary` as bids and `buy_summary` as asks, consolidates equal price levels, and uses receipt times to avoid replaying updates before they were available. It skips invalid or crossed books and suppresses flow assumptions across a data gap. The CLI reads all selected capture files. The UI previews the most recent 120 files.
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
@@ -10,7 +11,14 @@ from typing import Any
 FIXTURE = Path(__file__).parent / "fixtures" / "golden.json"
 
 
+def archive_paths(directory: Path) -> list[Path]:
+    return sorted([*directory.glob("*.json"), *directory.glob("*.json.gz")])
+
+
 def read_json(path: Path) -> dict[str, Any]:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as source:
+            return json.load(source, parse_float=Decimal)
     return json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
 
 

@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import ledger
-from .market import read_json
+from .market import archive_paths, read_json
 from .replay import ROOT, archive_request, execute, golden_request
 
 STATIC = Path(__file__).parent / "static"
@@ -26,7 +26,7 @@ def page():
 
 @app.get("/api/archive")
 def archive_status():
-    paths = sorted(LIVE.glob("*.json"))
+    paths = archive_paths(LIVE)
     if not paths:
         return {"snapshots": 0, "products": [], "latest_source_at_ms": None}
     latest = read_json(paths[-1])
@@ -60,7 +60,7 @@ def replay(
         else:
             if not product:
                 raise ValueError("Choose an archived product")
-            paths = sorted(LIVE.glob("*.json"))[-120:]
+            paths = archive_paths(LIVE)[-120:]
             request, coverage = archive_request(paths, product, **changes)
             provenance = "observed_quotes"
         return {

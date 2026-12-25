@@ -1,0 +1,21 @@
+[Unit]
+Description=Measure the first 48 hours of Bazaar collection
+After=flip-capture.service
+
+[Service]
+Type=simple
+User=fliplab
+Group=fliplab
+StateDirectory=flip-lab
+StateDirectoryMode=0750
+ExecStart=/usr/bin/python3 /usr/local/lib/flip-lab/coverage_48h.py /var/lib/flip-lab/live /var/lib/flip-lab/reports --watch
+Restart=on-failure
+RestartSec=30s
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

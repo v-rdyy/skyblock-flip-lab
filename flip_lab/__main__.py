@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 
 from . import fill_model, ledger
-from .market import normalize, read_json
+from .market import archive_paths, normalize, read_json
 from .replay import archive_request, execute, golden_request
 
 DATA_HOME = Path("artifacts/flip-lab")
@@ -76,7 +76,7 @@ def replay_command(args: argparse.Namespace) -> dict:
         if not args.product:
             raise ValueError("--product is required with --archive")
         request, coverage = archive_request(
-            sorted(args.archive.glob("*.json")), args.product, args.decision_at_ms, **changes
+            archive_paths(args.archive), args.product, args.decision_at_ms, **changes
         )
         provenance = "observed_quotes"
     else:

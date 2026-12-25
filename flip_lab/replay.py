@@ -13,7 +13,7 @@ DEFAULT_POLICY = {
     "entry_delay_ms": 5 * 60_000,
     "horizon_ms": 60 * 60_000,
     "max_quote_age_ms": 120_000,
-    "max_gap_ms": 180_000,
+    "max_gap_ms": 90_000,
     "close_grace_ms": 180_000,
     "price_step_millis": 100,
     "sell_tax_bps": 125,

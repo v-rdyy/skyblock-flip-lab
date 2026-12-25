@@ -45,3 +45,17 @@ def test_late_arrival_does_not_rewrite_the_available_book(tmp_path: Path):
     assert [book["source_at_ms"] for book in books] == [200, 300]
     assert [book["available_at_ms"] for book in books] == [201, 350]
     assert counts["duplicate_or_late_books"] == 2
+
+
+def test_mixed_archives_are_discovered_and_read(tmp_path):
+    import gzip
+    import json
+    from flip_lab.market import archive_paths
+
+    (tmp_path / "100.json").write_text(json.dumps(envelope(100, 101)))
+    with gzip.open(tmp_path / "200.json.gz", "wt") as out:
+        json.dump(envelope(200, 210), out)
+    (tmp_path / ".x.part").touch()
+    books, counts = load_archive(archive_paths(tmp_path), "TEST_ITEM")
+    assert counts["files"] == 2
+    assert [book["available_at_ms"] for book in books] == [101, 210]

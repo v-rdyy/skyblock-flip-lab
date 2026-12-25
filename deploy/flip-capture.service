@@ -1,0 +1,22 @@
+[Unit]
+Description=Bazaar Phase 0 snapshot collector
+Wants=network-online.target
+After=network-online.target time-sync.target
+
+[Service]
+Type=simple
+User=fliplab
+Group=fliplab
+StateDirectory=flip-lab
+StateDirectoryMode=0750
+ExecStart=/usr/local/bin/flip-capture /var/lib/flip-lab/live --continuous 60
+Restart=always
+RestartSec=15s
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
