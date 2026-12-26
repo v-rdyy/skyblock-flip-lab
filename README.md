@@ -9,13 +9,13 @@ This is a research and backtesting system. It does not place live orders.
 ## Flip Lab v2
 
 The experimental v2 path records visible book levels, replays one paper flip
-through four fill scenarios, and tracks prospective fill predictions. It runs
+through five fill scenarios, and tracks prospective fill predictions. It runs
 locally without Redis, TimescaleDB, or Docker. See [the v2 quickstart](flip_lab/README.md)
 and [the reproduced v1 audit](reports/v1_replay_audit.md).
 
 ## Project status
 
-All eight stages in `SPEC.md` have implementation scaffolding:
+All eight stages in the [historical spec](reports/phase0/v1_spec.md) have implementation scaffolding:
 
 1. Tradability screening
 2. Backtest and fill simulation
@@ -356,17 +356,15 @@ publish command.
 
 ## Backtest limitation
 
-The fill model is deliberately optimistic, as required by `SPEC.md`: crossing
-volume at an order's price is treated as sufficient for a fill, queue position
-is ignored, partial fills are not modeled, and the same tick cannot fill both
-entry and exit. Reported returns are research estimates, not executable profit
-forecasts. The configurable sell tax defaults to 1.25%.
+July v1 fills on same-side quick-status comparisons, including equality. It
+does not check crossing quantity, exact best quotes or queue position. A timed-out
+sale books zero. See the [active protocol](SPEC.md) for the new matched replay.
 
-## Spec clarifications
+## Historical v1 spec clarifications
 
 Three contradictions or omissions are implemented explicitly rather than hidden:
 
-- `SPEC.md` Section 3 writes spread as `sell_price - buy_price`, while Section 2
+- The [original spec](reports/phase0/v1_spec.md) Section 3 writes spread as `sell_price - buy_price`, while Section 2
   establishes `sell_price < buy_price`. The implementation uses the positive
   spread `buy_price - sell_price`, consistent with the locked screening logic.
 - Section 4 locks `min_volume = 100,000`, but its rationale says 100 million and

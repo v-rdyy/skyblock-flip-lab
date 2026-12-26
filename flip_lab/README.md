@@ -18,30 +18,33 @@ If the binaries are built into a separate target directory, set `FLIP_REPLAY_BIN
 
 ## Phase 0 capture and coverage
 
-Use one collector. The following local supervisor restarts the Rust worker after failure and runs until stopped. The Mac must remain awake and the session must stay open. See the [Linux deployment and operating notes](../deploy/README.md) for automatic startup after reboot, storage sizing, and [the v1 audit](../reports/v1_replay_audit.md) for the comparison design.
+Use one collector. The following command starts or resumes the local archive, coverage reporter and comparison worker together. It checks for existing workers before starting them. The session must remain open, and the Mac must remain awake. Keep it plugged in with its lid open. For Linux, see the [deployment guide](../deploy/README.md). The [July audit](../reports/v1_replay_audit.md) describes the earlier dataset.
 
 ```sh
-deploy/run-local.sh ingest/target/debug/flip-capture artifacts/flip-lab/live
+deploy/watch-local.sh
 ```
 
-In a second terminal, measure the first 48 hours. Use `--verify` instead of `--watch` for a single check, writing to a separate output directory.
+The current local run lives in `artifacts/phase0/local-run`. The first attempt, under `artifacts/flip-lab/live`, stopped after 54 polls. It is excluded from the fresh window. In a second terminal, open the UI on the current archive or run an independent file check.
 
 ```sh
-python3 scripts/coverage_48h.py artifacts/flip-lab/live artifacts/phase0 --watch
+FLIP_ARCHIVE=artifacts/phase0/local-run/live python -m flip_lab serve --port 8018
+python -m scripts.coverage_48h artifacts/phase0/local-run/live artifacts/phase0/local-check --verify
 ```
 
 The collector makes a single public request per minute, holds off after throttling, and persists compressed responses and per-poll logs. The replay accepts existing JSON and new gzip files. Its real-data gap limit is 90 seconds on either clock. A one-minute, zero-delay run only tests plumbing. After at least 65 minutes plus close grace, use a decision timestamp from a covered period and the default five-minute entry delay and 60-minute horizon. Check gaps, stale quotes and incomplete windows before interpreting any output.
 
 ```sh
-python -m flip_lab replay --archive artifacts/flip-lab/live --product ENCHANTED_IRON_BLOCK \
+python -m flip_lab replay --archive artifacts/phase0/local-run/live --product ENCHANTED_IRON_BLOCK \
   --decision-at-ms "$DECISION_MS"
 ```
 
 Replay decodes `sell_summary` as bids and `buy_summary` as asks, consolidates equal price levels, and uses receipt times to avoid replaying updates before they were available. It skips invalid or crossed books and suppresses flow assumptions across a data gap. The CLI reads all selected capture files. The UI previews the most recent 120 files.
 
-All cash accounting uses thousandths of a coin as integer units. Sales fees round to the nearest thousandth per fill in the paper simulator. The fee is a configurable assumption. Quote crossing uses the visible counterparty depth under the designated scenario, while optimistic and queue scenarios can attribute a configurable fraction of observed depth declines to trades. A quote snapshot cannot prove that our hypothetical resting order would have received any fill. Scenario results are sensitivity estimates, and their profits are not guaranteed bounds.
+Book-based cash accounting uses thousandths of a coin as integer units. Sales fees round to the nearest thousandth per fill in the paper simulator. The fee is a configurable assumption. Quote crossing uses the visible counterparty depth under the designated scenario, while optimistic and queue scenarios can attribute a configurable fraction of observed depth declines to trades. A quote snapshot cannot prove that our hypothetical resting order would have received any fill. Scenario results are sensitivity estimates, and their profits are not guaranteed bounds.
 
 The horizon starts at the first eligible clock time even if delayed data shortens the time left to enter. The first fresh book at or after the deadline is used for a visible-depth-only close if it falls within the close grace period. Any residual inventory stays open. Its lowest-visible-bid reference value, zero-value stress cash result, and closed-trade P&L are shown separately.
+
+The Python replay adds v1 as a separate scenario using the original simulator and the archived quick-status prices. The golden fixture supplies synthetic quick-status values. The UI scales v1 as identical one-unit copies when quantity exceeds one. The matched study always uses one unit. See [the comparison protocol](../SPEC.md).
 
 ## Prediction ledger and later manual trials
 

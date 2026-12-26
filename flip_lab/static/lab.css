@@ -32,7 +32,7 @@ button { cursor: pointer; }
 #status { font-size: .88rem; color: var(--muted); min-height: 30px; padding: 8px 1px 0; }
 #status.error { color: #ff9c96; }
 .section-header { margin: 13px 0 10px; }
-.scenarios { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.scenarios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .scenario { background: var(--panel); text-align: left; padding: 13px 14px; border-radius: 8px; }
 .scenario[aria-pressed="true"] { border-color: var(--accent); }
 .scenario span { display: block; }

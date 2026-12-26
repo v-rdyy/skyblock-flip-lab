@@ -1,6 +1,7 @@
 """Read-only local UI for execution replay and forecast verification."""
 
 import json
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
@@ -12,8 +13,8 @@ from .market import archive_paths, read_json
 from .replay import ROOT, archive_request, execute, golden_request
 
 STATIC = Path(__file__).parent / "static"
-LIVE = ROOT / "artifacts" / "flip-lab" / "live"
-LEDGER = LIVE.parent / "ledger.sqlite"
+LIVE = Path(os.environ.get("FLIP_ARCHIVE", ROOT / "artifacts" / "flip-lab" / "live"))
+LEDGER = ROOT / "artifacts" / "flip-lab" / "ledger.sqlite"
 
 app = FastAPI(title="Bazaar Flip Lab", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

@@ -1,250 +1,43 @@
-# Skyblock ML Trading Platform — Locked Spec
+# SkyBlock Bazaar Flip Lab • Active research protocol
 
-Status: design locked. Implementation (Claude Code) comes next.
+Updated December 25, 2026. This supersedes the [historical v1 specification](reports/phase0/v1_spec.md). The current work covers collection and offline execution comparisons only. Model fitting, order placement and the manual pilot are outside this phase.
 
-## 1. Architecture & Build Order
+## Collection and coverage
 
-1. Data contract (this doc)
-2. Tradability screening (standalone Python script, no Rust/Redis needed)
-3. Backtest framework (standalone, runs against static historical CSVs first)
-4. Rust ingestion → Redis Streams (can build in parallel with 2/3)
-5. Feature engineering (Python, consumes Redis Streams → writes TimescaleDB)
-6. Per-item LightGBM models + MLflow tracking
-7. Leaderboard assembly (ranks items by backtested performance, not model confidence)
-8. Dashboard (read-only, see Section 6)
+One local worker requests the keyless [Bazaar feed](https://api.hypixel.net/#tag/SkyBlock/paths/~1v2~1skyblock~1bazaar/get) every **60 seconds** for all items. The interval is an operating choice under [Hypixel’s API policy](https://developer.hypixel.net/policies/). Cache the entire response, including quick status and the visible levels. The feed does not expose the entire exchange queue, the identity of traders, or a trade tape. Use local receipt time for availability, source time for age, and one archive per distinct increasing source timestamp for analysis.
 
-Rationale: the backtest harness is the project's actual differentiator, so it must
-exist and be trusted before any model is built against it.
+Allow up to 90 seconds between adjacent source times and between adjacent receipts. A longer gap prevents attributing depth changes to executions across that interval. Exclude quotes older than 120 seconds on receipt. Keep missing slots, stale time and interrupted attempts in coverage reporting. Respect Retry-After, back off after errors and retain the last deadline across restarts. See [operations](deploy/README.md).
 
-## 2. Bazaar Mechanics (ground truth, do not deviate)
+## Findings that motivate the comparison
 
-- Insta-buy fills the cheapest *sell offer* in the book. Hypixel quotes ~4% above
-  the cheapest offer as a buffer against fast-changing books.
-- Insta-sell fills the highest *buy order* in the book.
-- `buy_price` (API field) = price to insta-buy = top of sell-offer book.
-- `sell_price` (API field) = price to insta-sell = top of buy-order book.
-- Naive insta-flip (insta-buy then insta-sell same item) reliably loses money —
-  spread + tax eat the margin. This is NOT the strategy we model.
-- Real strategy: **market-making via placed orders** — place a buy order near
-  `buy_price`, wait for fill, then place a sell order near `sell_price`, wait for
-  fill. Profit = spread captured minus sell tax.
-- Tax mechanics (verified, do not confuse these):
-  - The insta-buy "4% above cheapest offer" is NOT a tax — it's a price buffer/
-    quote so the purchase doesn't get derailed by a small mid-transaction price
-    change. If the actual fill comes in below the buffer, the difference is
-    refunded. Irrelevant to this project anyway since the strategy never
-    insta-buys.
-  - The real Bazaar tax is sell-side only: 1.25% base, reducible to 1% with the
-    "Bazaar Flipper" Community Center perk. Applies identically whether exiting
-    via insta-sell or via a filled sell order — there is no separate/higher
-    tax rate for sell orders specifically.
-  - Buy orders (and the buy side generally) are never taxed.
-  - Tax rate is NOT a fixed constant — it can spike under certain Mayor
-    perks (e.g. Mayor Aura raises it to 2.25%). Implement `sell_tax_pct` as a
-    configurable parameter, default 1.25%, not a hardcoded value.
-  - Applies ONLY on the sell leg of a simulated trade.
-- Tick granularity is effectively ~20s (API poll-limited server-side update
-  interval). Don't poll faster — duplicate data, no value. All window-based
-  features (momentum, volatility) are defined in tick counts, not wall-clock
-  time, because of this.
+The [July reproduction](reports/v1_replay_audit.md) retained 20 items. Plain had 12,655 item timestamps, while ML could act at 6,380. The future label-gap check removed 6,075 and two end-of-series filters removed another 200. Matching the entry sets reduced the simulated profit gap from 14.42 million to 1.92 million coins, or 86.7%. ML went from 1 win and 19 losses to 0 wins, 11 ties and 9 losses. Since the timestamp filter uses future information, matching is a diagnostic only. The new schedule is independent of predictions and future observations.
 
-## 3. Data Contract
+| July plain flipping | All attempts | Closed | Losses | Losses per closed trade | Missed buys | Missed sales |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 3,660 | 2,388 | 68 | 2.85% | 740 | 532 |
+| Equal eligibility | 2,062 | 1,487 | 23 | 1.55% | 298 | 277 |
 
-### Layer 1 — Raw tick (Rust ingestion, per item per poll)
-```
-product_id: string
-buy_price: f64      // insta-buy price (top sell offer + ~4%)
-sell_price: f64     // insta-sell price (top buy order)
-buy_volume: u64
-sell_volume: u64
-buy_orders: u32
-sell_orders: u32
-timestamp: i64 (unix ms)
-```
+All 23 matched losses were on ENCHANTED_DIAMOND_BLOCK. Its 319 ML outputs were flat. A filter on the fixed list could recover at most 14,274.74 coins by skipping every loser and keeping every winner, about 0.056% of plain net coins. This hindsight calculation excludes rescheduling. A skipped trade can free a later entry in the real runner. Failed sales were scored at zero, so the recorded loss rate understates unresolved exposure. Reproduce with `python -m scripts.plain_loss_check`. See [per-item counts](reports/phase0/plain_losses.csv) and [prediction audit](reports/phase0/july_findings.md).
 
-### Layer 2 — Redis Streams message
-- Single shared stream (`stream:bazaar`), not per-item streams. One consumer
-  group, filter by `product_id` downstream. Revisit only if item count scales
-  into the thousands.
-- Payload: Layer 1 tick, JSON or MessagePack.
+## Fixed 48-hour comparison
 
-### Layer 3 — Feature row (Python → TimescaleDB)
-```
-product_id, timestamp,
-mid_price            // (buy_price + sell_price) / 2
-spread                // buy_price - sell_price (positive bid-ask spread:
-                       // cost to insta-buy minus proceeds from insta-sell)
-spread_pct            // spread / mid_price
-momentum_5t, momentum_20t     // % change in mid_price over N ticks, backward-only
-volatility_20t                // rolling stddev of mid_price returns, backward-only
-volume_imbalance               // (buy_volume - sell_volume) / (buy_volume + sell_volume)
-label_direction_5t              // up / down / flat — ONLY forward-looking column
-```
+Run `deploy/watch-local.sh` from the project root to start the collector and both reports on the same local archive. The previous interrupted 54-poll run is preserved separately. The first logged poll sets the anchor. Require 48 elapsed hours and at least 2,736 of the 2,880 minute slots with fresh, distinct, verified archives. If insufficient, move forward one hour at a time until the earliest qualifying window. Do not select windows by simulated profit. The coverage report separately preserves the first 48 hours, even if that period fails.
 
-**Hard rule:** every column except `label_*` must be computable using only data
-at or before `timestamp`. This needs an explicit test/assertion in the pipeline,
-not just a convention — lookahead bugs silently inflate backtest performance and
-are easy to introduce by accident (e.g. a centered rolling window).
+- Use the 20 historical [products](data/products.json), with hourly decisions at offsets 0 through 46 and a fixed five-minute entry delay. This creates 940 independent one-unit opportunities. Reserve the remaining time for exits. No strategy chooses its own next start.
+- Use the first fresh, valid two-sided book within 90 seconds of each planned entry. All four scenarios must start on that exact receipt. Require actual quick status for v1. No replacement with top-of-book prices. If the closing observation or a scenario is missing, mark the whole opportunity unresolved, retain its reason, and omit it equally from all four scored samples. Report planned, paired, missing and gapped windows and a separate gap-free sensitivity check.
+- Charge 125 basis points on sales. For the three book scenarios join the best bid and ask without a price improvement. The deadline is 60 minutes after planned entry. At the first valid book within three minutes after the deadline, attempt to close against visible bids only. Keep unliquidated units. The Rust engine uses thousandths of a coin and rounds fees per fill. V1 retains its original floating-point arithmetic.
 
-### Label definition
-- Target: **mid-price direction**, not raw spread-capture. Classify whether
-  `mid_price` moves up / down / flat over the next 5 ticks (~100s), using a
-  flat-band threshold (e.g. ±0.5% — exact threshold to be tuned empirically per
-  item during modeling, not hardcoded blind).
-- Why mid-price and not spread-capture directly: cleaner, more standard ML
-  classification problem; spread-capture economics are modeled in the backtest
-  layer instead, where order mechanics and tax actually live. Keeps the
-  label/feature pipeline simple and the "is this profitable" complexity
-  isolated to the harness.
+### Four reported scenarios
 
-## 4. Tradability Screening
+1. **V1.** Call the original [simulate_trade](backtest/engine.py) independently for each shared entry. Post at quick-status sellPrice. The first of the next five valid observations with sellPrice at or below the posted price buys one unit at that price. Set the ask at the buy row's quick-status buyPrice. The first of the following five rows with buyPrice at or above the ask sells at that ask. The two windows are independent and use ticks. Equality suffices. Missed purchases and timed-out sales book zero. Also report outstanding inventory and actual simulated cash debits separately. The frozen-book test earns 3.6875 coins at 100/105 without evidence of any trade.
+2. **Naive.** Fill the buy immediately and the resting exit at its limit on the next eligible observation. Ignore queue and depth for these fills.
+3. **Queue.** Track visible size ahead at placement. When a known price level shrinks, assume 50% of the decline was executed, round down to whole units, consume the queue ahead first, then allocate any remainder. Also permit visible opposing quotes crossing the limit, without counting depletion twice. This fraction is an uncalibrated assumption.
+4. **Quote crossing.** Require a later opposing ask at or below the bid to buy, or an opposing bid at or above the ask to sell. Limit quantity to visible size. No inference from same-side depletion.
 
-- Standalone Python script, runs against historical or live Bazaar API data.
-  No dependency on Rust/Redis/TimescaleDB — can be built and run first.
-- Ranks all 100+ bazaar items down to a working set of top 10–20.
-- Screening criteria (liquidity/spread based): leaning **mid-liquidity** items
-  over highly illiquid ones — illiquid items have wider, noisier spreads and
-  fewer ticks with real volume, which hurts both feature quality and the
-  validity of the fill-simulation assumption in the backtest.
-- Exact numeric thresholds (min volume, max spread_pct, etc.) to be determined
-  empirically once real data is pulled — don't lock specific cutoffs blind.
+Optimistic depletion remains an optional fifth UI scenario. It is excluded from the four-way report.
 
-### Locked thresholds (Stage 1 output, derived from live snapshot of 1,537 items)
-- `max_spread_pct = 0.05` — bazaar spread_pct is heavily bifurcated (median
-  39%, only 27% of items under 17%); 5% isolates the tier where round-trip
-  cost can plausibly beat tax + execution risk.
-- `min_volume = 100000` (weekly) — eliminates thin/dead items; 97% of all
-  bazaar items fall below 100M/week, so this is a meaningful floor, not a
-  trivial one.
-- `min_side_orders = 30` (both buy and sell side) — **independent signal from
-  volume, not redundant**: empirically `corr(weekly_volume, order_count) =
-  0.030` across the filtered set. High weekly volume does NOT imply a deep
-  order book; thin-book items make the optimistic top-of-queue fill assumption
-  in Section 5 meaningfully worse, so this is filtered separately rather than
-  inferred from volume.
-- Result: 19 items survive all three filters (within the Section 4 target of
-  10–20), excluding e.g. ENCHANTED_HUGE_MUSHROOM_1/2 which have high weekly
-  volume but thin books (13–32 orders/side).
-- Price tick granularity checked and is NOT an issue — bazaar prices are
-  fractional, not integer-coin, so spread_pct is a genuine signal even for
-  low-mid-price items (e.g. ENCHANTED_SNOW_BLOCK's 1.2% spread on a ~573-coin
-  item is real, not a rounding artifact).
+## Reporting
 
-## 5. Backtest / Fill Simulation Logic
+Write `comparison.md`, `comparison.json` and `entries.json` under  `artifacts/phase0/local-run/comparison/`. Report booked profit, net cash, buy fill rate, completed round trips before forced sales, forced sales and residual units. Both rates use all paired opportunities. Include forced exits in booked profit and show the net cash debit of remaining inventory. V1 preserves its historical zero for timed-out sales in the booked column. The differences reflect prices, horizons and accounting as well as fill rules. They are sensitivity estimates, neither measured overstatement of actual profit nor returns on a funded portfolio.
 
-### Order fill model (deliberate simplification — state this in the README)
-No real order-book depth/queue-position data is available from the API, so fills
-are approximated by price crossing alone:
-
-- A placed **buy order** is placed at `sell_price` (the bid) — this is where a
-  buy order actually sits in the market. It fills at the first tick within the
-  holding window where `sell_price <= order_price`.
-- A placed **sell order** is placed at `buy_price` (the ask) — this is where a
-  sell order actually sits. It fills at the first tick within the holding
-  window where `buy_price >= order_price`.
-- **Correctness note (caught during Stage 2 build, do not regress):** an
-  earlier draft of this spec had buy orders placed at `buy_price` and sell
-  orders at `sell_price` — i.e. buy at the ask, sell at the bid. Since
-  `buy_price >= sell_price` always, that ordering structurally inverts the
-  spread and makes positive gross profit impossible in any tick sequence,
-  regardless of model quality. The corrected placement above (buy at bid,
-  sell at ask) is the only version that allows the strategy to capture the
-  spread at all — gross_profit = ask_at_sell_fill - bid_at_buy_fill, which can
-  be positive.
-- This is optimistic (assumes top-of-queue position) but never shows a
-  physically-impossible fill, since it requires the price to actually cross the
-  level. This tradeoff is acceptable and should be documented, not hidden.
-
-### Order placement strategy (v1)
-- **Aggressive / match-current-best**: place buy order at current `sell_price`
-  (bid), sell order at current `buy_price` (ask) — i.e. tie for best queue
-  position rather than trying to model a `tick_size` undercut (which varies
-  per item and isn't well documented). Simpler and avoids a fragile per-item
-  assumption.
-
-### Trade simulation (one full round trip)
-```
-def simulate_trade(ticks, entry_idx, model_prediction, horizon_ticks, sell_tax_pct):
-    if model_prediction == "down":
-        return None  # don't trade against own signal
-
-    buy_fill = simulate_buy_order(ticks, entry_idx, ticks[entry_idx].sell_price, horizon_ticks)
-    if not buy_fill.filled:
-        return Trade(filled=False)
-
-    sell_fill = simulate_sell_order(ticks, buy_fill.fill_tick, ticks[buy_fill.fill_tick].buy_price, horizon_ticks)
-    if not sell_fill.filled:
-        return Trade(filled=False)  # bought but couldn't exit — must still count as a loss/timeout
-
-    gross_profit = sell_fill.fill_price - buy_fill.fill_price
-    net_profit = gross_profit - (sell_fill.fill_price * sell_tax_pct)
-    return Trade(filled=True, net_profit=net_profit, ticks_held=sell_fill.fill_tick - buy_fill.fill_tick)
-```
-
-### Critical correctness rules
-1. **Failed-exit trades count as losses/timeouts**, never silently dropped —
-   dropping them would cause survivorship bias and inflate Sharpe-like ratio.
-2. **Tax applies only on the sell leg.**
-3. **No lookahead** anywhere in feature computation (see Section 3).
-4. Backtest must use strict train/test time splits — no shuffling across time.
-
-### Leaderboard metrics (per item, computed from simulated trades)
-- Sharpe-like ratio (return distribution of trades, risk-adjusted)
-- Max drawdown
-- Hit rate (fraction of filled trades that were net-profitable)
-- vs. buy-and-hold baseline
-- Ranking is by backtested performance — NOT by raw model confidence/accuracy.
-
-## 6. Dashboard (locked scope)
-
-- **In scope:** read-only dashboard. Item selector (from the screened top
-  10–20) → price chart with model predictions overlaid → backtest equity curve
-  / drawdown chart for that item. 2–3 hardcoded strategies shown side-by-side
-  for comparison (e.g. pure market-making baseline, momentum-following
-  baseline, ML-gated strategy).
-- **Out of scope (explicit future work, not built now):** open-ended
-  user-authored strategy builder / DSL / sandboxed custom strategy execution.
-  This is a separate, much larger project (strategy DSL, sandboxing, general
-  backtest engine) and shifts the resume story from "ML systems + rigorous
-  backtesting" toward "full-stack trading product," which overlaps with
-  4mPointer's role in the portfolio. Noting it as future work is itself a
-  legitimate resume line (shows deliberate scoping).
-
-## 7. Open Items (intentionally deferred, not blocking implementation start)
-
-- Exact flat-band threshold for `label_direction_5t` — tune empirically.
-- Sell tax rate is verified (Section 2) but should be re-checked if Mayor
-  perks/events are active during a given data-collection window, since it can
-  spike (e.g. to 2.25% under Mayor Aura).
-
-## 8. Implementation Process Rules (for Claude Code)
-
-- Build in the order given in Section 1, one stage at a time. Do not start a
-  stage until the previous one has been shown to and confirmed by the user.
-- When implementation requires a decision that touches an open item (Section
-  7), stop and surface the underlying data (e.g. a histogram, a distribution,
-  a computed value) rather than silently picking a number.
-- When something in this spec turns out to be wrong, underspecified, or
-  contradicted by real data/API behavior once you're building against it,
-  stop and flag it explicitly rather than quietly working around it or
-  reinterpreting it.
-- `sell_tax_pct` must be a configurable parameter (default 0.0125), never a
-  hardcoded literal in trade logic.
-- Don't build the strategy-builder / DSL (explicitly out of scope, Section 6).
-  Don't add scope (auth, polish, extra strategies) ahead of finishing stages
-  1–4 solidly.
-
-## 9. Testing Requirements (for Claude Code)
-
-- **No-lookahead test**: write an automated test that perturbs/masks future
-  ticks relative to a given timestamp and confirms computed feature values
-  (Section 3, Layer 3) for that timestamp are unchanged. This must be a real
-  test, not a manual/visual check.
-- **Tax correctness tests**: unit tests confirming (a) tax is applied only to
-  the sell leg, (b) the buy leg is never taxed, (c) changing `sell_tax_pct`
-  actually changes computed `net_profit`. See the formula in Section 5.
-- **Survivorship bias test**: confirm failed-exit trades (bought but never
-  filled the sell leg within the horizon) are still counted as losses/timeouts
-  in the leaderboard metrics, not dropped from the trade set.
-- **Fill-physicality test**: confirm the fill simulation never returns a fill
-  at a tick where the relevant price did not actually cross the order price.
+A dated in-game screenshot with the same item, instant-buy and instant-sell quotes, quantity and time is still required for a direct side check. This protocol requires no real order.

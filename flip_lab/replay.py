@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 
+from .v1 import replay_v1
 from .market import FIXTURE, load_archive, read_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,9 @@ def execute(request: dict) -> dict:
         raise RuntimeError("replay exceeded the local request timeout") from exc
     if process.returncode:
         raise ValueError(process.stderr.strip() or "Rust replay failed")
-    return json.loads(process.stdout)
+    report = json.loads(process.stdout)
+    report["scenarios"].insert(0, replay_v1(request))
+    return report
 
 
 def archive_request(

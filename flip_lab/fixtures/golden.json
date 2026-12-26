@@ -27,7 +27,11 @@
           "price_millis": 106000,
           "quantity": 100
         }
-      ]
+      ],
+      "quick": {
+        "bid": 100,
+        "ask": 106
+      }
     },
     {
       "source_at_ms": 1060000,
@@ -43,7 +47,11 @@
           "price_millis": 106000,
           "quantity": 100
         }
-      ]
+      ],
+      "quick": {
+        "bid": 100,
+        "ask": 106
+      }
     },
     {
       "source_at_ms": 1120000,
@@ -59,7 +67,11 @@
           "price_millis": 106000,
           "quantity": 100
         }
-      ]
+      ],
+      "quick": {
+        "bid": 99,
+        "ask": 106
+      }
     },
     {
       "source_at_ms": 1180000,
@@ -75,7 +87,11 @@
           "price_millis": 106000,
           "quantity": 600
         }
-      ]
+      ],
+      "quick": {
+        "bid": 99,
+        "ask": 106
+      }
     },
     {
       "source_at_ms": 1240000,
@@ -91,7 +107,11 @@
           "price_millis": 107000,
           "quantity": 600
         }
-      ]
+      ],
+      "quick": {
+        "bid": 99,
+        "ask": 107
+      }
     },
     {
       "source_at_ms": 1300000,
@@ -107,7 +127,11 @@
           "price_millis": 107000,
           "quantity": 600
         }
-      ]
+      ],
+      "quick": {
+        "bid": 99,
+        "ask": 107
+      }
     }
   ]
 }

@@ -5,7 +5,7 @@ calendar. The complete machine-readable result is `reports/baseline_7feature.jso
 
 ## Protocol
 
-- Inputs: the unchanged seven features from `SPEC.md` Section 3
+- Inputs: the unchanged seven features from [v1 spec](phase0/v1_spec.md) Section 3
 - Model: one LightGBM multiclass model per product with the existing parameters
 - Data: 19,118 Coflnet observations from 2026-06-12 through the live-source
   cutover on 2026-09-09

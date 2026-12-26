@@ -4,7 +4,7 @@ const form = document.querySelector("#controls");
 const statusNode = document.querySelector("#status");
 const source = form.elements.namedItem("source");
 const product = form.elements.namedItem("product");
-const labels = {naive: "Naive", optimistic: "Optimistic", queue: "Queue estimate", quote_crossing: "Quote crossing"};
+const labels = {v1: "V1 · quick status", naive: "Naive", optimistic: "Optimistic", queue: "Queue estimate", quote_crossing: "Quote crossing"};
 const formatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 });
 let current = null;
 let selected = "queue";
@@ -51,7 +51,8 @@ function showScenario() {
   }
   document.querySelector("#fill-title").textContent = labels[selected] + " fill log";
   document.querySelector("#fill-info").textContent =
-    formatter.format(scenario.inventory) + " units still held · " + formatCoins(scenario.tax_millis) + " coins in fees";
+    formatter.format(scenario.inventory) + " units still held · " + formatCoins(scenario.tax_millis) + " coins in fees"
+    + (scenario.mode === "v1" ? " · Five ticks per leg. V1 scores timed-out sales at zero." : "");
   rows("#fills", scenario.fills.map((fill) => [
     showTime(fill.available_at_ms), fill.side, fill.mechanism.replaceAll("_", " "),
     formatCoins(fill.price_millis), formatter.format(fill.quantity), formatCoins(fill.fee_millis)
@@ -71,7 +72,7 @@ function showReport() {
     const pnl = scenario.closed_pnl_millis;
     button.append(
       span("span", labels[scenario.mode], "scenario-name"),
-      span("strong", pnl === null ? "Unresolved" : formatCoins(pnl) + " coins", pnl > 0 ? "positive" : pnl < 0 ? "negative" : ""),
+      span("strong", scenario.status === "quick_status_unavailable" ? "No quick data" : pnl === null ? "Unresolved" : formatCoins(pnl) + " coins", pnl > 0 ? "positive" : pnl < 0 ? "negative" : ""),
       span("span", formatter.format(scenario.bought) + " bought · " + formatter.format(scenario.sold) + " sold", "scenario-meta"),
       span("span", scenario.status.replaceAll("_", " "), "scenario-meta")
     );

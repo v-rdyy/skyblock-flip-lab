@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
@@ -71,6 +72,20 @@ def normalize(envelope: dict, product_id: str) -> dict | None:
     }
 
 
+def replay_book(envelope: dict, product_id: str) -> dict | None:
+    book = normalize(envelope, product_id)
+    if book is None:
+        return None
+    qs = envelope["payload"]["products"][product_id].get("quick_status") or {}
+    try:
+        bid, ask = float(qs["sellPrice"]), float(qs["buyPrice"])
+    except (KeyError, ValueError, TypeError, OverflowError):
+        return book
+    if 0 < bid < ask and math.isfinite(ask):
+        book["quick"] = {"bid": bid, "ask": ask}
+    return book
+
+
 def load_archive(paths: list[Path], product_id: str) -> tuple[list[dict], dict[str, int]]:
     """Replay one product in the original order information became available."""
     candidates = []
@@ -81,7 +96,7 @@ def load_archive(paths: list[Path], product_id: str) -> tuple[list[dict], dict[s
     }
     for path in paths:
         try:
-            book = normalize(read_json(path), product_id)
+            book = replay_book(read_json(path), product_id)
         except (KeyError, TypeError, ValueError, ArithmeticError) as exc:
             raise ValueError(f"{path.name}: {exc}") from exc
         if book is None:
